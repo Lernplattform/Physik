@@ -509,6 +509,19 @@ svg.gfx.fluss, svg.gfx.vgit{width:100%; height:auto; display:block}
 /* v0.6 (17.11.2026, LE 2.3b) senkrechte Szenen für freien Fall und Würfe (lib_kin_fall.js) */
 svg.gfx.fall{width:100%; height:auto; display:block}
 @media (max-width:520px){ svg.gfx.big.fall .lbl-s{font-size:16px} }
+/* v0.7 (24.12.2026, LE 2.3e) Szenen mit hellem Himmel behalten auch im Dunkelmodus die hellen Farben (sonst helle Maßlinien und Achsen auf hellem Grund) */
+svg.gfx.hell{--surface:#FFFFFF; --surface2:#F1F7FB; --ink:#1D1D1B; --muted:#56616B; --line:#A9B4BD; --border:#E1E4E7; --blue:#0C77B7; --ok:#2C7A4B; --err:#B3261E; --maybe:#8A6A12; --rust:#0A5A8C}
+svg.gfx.hell .lbl, svg.gfx.hell .lbl-s{fill:var(--ink)}
+/* v0.8 (24.12.2026, LE 2.3e) Simulation mit Szene in voller Breite: Szene, direkt darunter Zeitleiste (.zeitz), dann Diagramme (.neben) und Regler (.ctrl zweispaltig) */
+.sim.breit{grid-template-columns:minmax(0,1fr); gap:12px}
+.sim.breit .ctrl:not(.zeitz){display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px 22px; align-items:start}
+.sim.breit .ctrl.eine{grid-template-columns:minmax(0,1fr)}
+.sim.breit .ctrl > .ganz{grid-column:1/-1}
+.sim.breit .neben{display:grid; grid-template-columns:minmax(0,440px) minmax(0,1fr); gap:16px; align-items:start}
+.sim.breit .neben.gleich{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.ctrl.zeitz{flex-direction:row; flex-wrap:wrap; align-items:center; gap:6px 14px}
+.ctrl.zeitz label{flex:1 1 220px; min-width:0}
+@media (max-width:799px){ .sim.breit .ctrl:not(.zeitz), .sim.breit .neben, .sim.breit .neben.gleich{grid-template-columns:minmax(0,1fr)} .sim.breit{gap:8px} }
 /* LE 2.3b Freier Fall: gemeinsame Stile in lib_kin.css */
 #ctrl-rf .readout, #ctrl-ft .readout, #ctrl-zk .readout, #ctrl-br .readout{font-size:14px}
 #fig-a114{max-width:480px}
@@ -2535,7 +2548,12 @@ Object.assign(window.KIN, {mini});
    KIN.wszene(host, o) Seitenansicht mit gleichem Maßstab in x und y (Winkel stimmen), Ursprung im Abwurfpunkt, y nach unten; o = {w, h, x0, x1 (m), h0, top (m über dem Abwurfpunkt),
      boden: "boden" | "wasser" | "rasen", aria} → {svg, defs, X(x), Y(y), k, yb, layer, w, h};
    KIN.sockel(p, defs, xa, xe, y0, yb, typ) Unterbau des Abwurfpunkts: "tisch", "turm", "fels", "mauer", "rutsche";
-   KIN.ksxy(p, x0, y0, lx, ly, col) Achsenkreuz x nach rechts, y nach unten mit „0“. */
+   KIN.ksxy(p, x0, y0, lx, ly, col) Achsenkreuz x nach rechts, y nach unten mit „0“.
+   v0.4 (24.12.2026, LE 2.3e Waagrechter Wurf – Anwendungen): KIN.RTB (Rampe → Tisch → Flug, exakt aus den Gleichungen, reine Kinematik mit vorgegebenem a),
+   Seitenansichten im Maßstab k (px je m): KIN.rampe, KIN.paket, KIN.ftfS (Transportfahrzeug mit Behälter), KIN.motorradS, KIN.deckboot, KIN.steg, KIN.wand,
+   KIN.flammen, KIN.leiter (Drehleiterfahrzeug mit Korb), KIN.flugzeugS.
+   v0.5 (24.12.2026): KIN.wszene schneidet alles am Bildrand ab (clip-path je Ebene; svg.gfx hat overflow:visible), KIN.ftfS mit hW = 0 als flacher Rollwagen,
+   KIN.puppe (sitzende Crashtest-Puppe mit Gelenkmarken und Gurt). */
 (function(){
 "use strict";
 const {el, lin, rad, shadow} = LM.G;
@@ -2635,7 +2653,7 @@ function koerper(p, defs, typ, x, y, r=8, o={}){
 function vszene(host, o){
   host.innerHTML = "";
   const w = o.w || 420, h = o.h || 300, Tp = o.T != null ? o.T : 22, B = o.B != null ? o.B : h - 26, H = o.H, U = o.U || 0;
-  const svg = el("svg", {viewBox:`0 0 ${w} ${h}`, role:"img", "aria-label":o.aria || "", class:"gfx big fall"});
+  const svg = el("svg", {viewBox:`0 0 ${w} ${h}`, role:"img", "aria-label":o.aria || "", class:"gfx big fall hell"});
   const defs = el("defs"); svg.appendChild(defs); host.appendChild(svg);
   const k = (B - Tp)/(H - U), Y = m => B - (m - U)*k, yb = Y(0);
   add(svg, "rect", {x:0, y:0, width:w, height:yb, fill:lin(defs, [[0,"#cfe6f7"],[1,"#eef6fc"]], 0, 0, 0, 1), class:"himmel"});
@@ -2694,25 +2712,27 @@ function bruecke(p, defs, x1, x2, y, xp, yb){
   for(let x = x1 + 6; x <= x2 - 2; x += 14) add(p, "line", {x1:x, x2:x, y1:y - 14, y2:y, style:"stroke:#5c656d;stroke-width:1.4"});
 }
 /* v0.3 Seitenansicht mit gleichem Maßstab (waagrechter Wurf): Ursprung im Abwurfpunkt, y nach unten */
+let nClip = 0;
 function wszene(host, o){
   host.innerHTML = "";
   const w = o.w || 420, h = o.h || 300, top = o.top != null ? o.top : 0.15*o.h0, pb = o.pb != null ? o.pb : 26;
   const k = Math.min(w/(o.x1 - o.x0), (h - pb - 6)/(o.h0 + top)), Xo = -o.x0*k + (o.center === false ? 0 : Math.max(0, (w - (o.x1 - o.x0)*k)/2)), Yo = 6 + top*k;   // zentriert, wenn die Höhe begrenzt
   const X = x => Xo + x*k, Y = y => Yo + y*k, yb = Y(o.h0);
-  const svg = el("svg", {viewBox:`0 0 ${w} ${h}`, role:"img", "aria-label":o.aria || "", class:"gfx big fall"});
+  const svg = el("svg", {viewBox:`0 0 ${w} ${h}`, role:"img", "aria-label":o.aria || "", class:"gfx big fall hell"});
   const defs = el("defs"); svg.appendChild(defs); host.appendChild(svg);
+  const cid = "wsz" + (++nClip); add(add(defs, "clipPath", {id:cid}), "rect", {x:0, y:0, width:w, height:h});
   add(svg, "rect", {x:0, y:0, width:w, height:yb, fill:lin(defs, [[0,"#cfe6f7"],[1,"#eef6fc"]], 0, 0, 0, 1), class:"himmel"});
   const g0 = add(svg, "g", {}), bd = o.boden || "boden";
   if(bd === "wasser"){ add(g0, "rect", {x:0, y:yb, width:w, height:h - yb, fill:lin(defs, [[0,"#5aa0d8"],[1,"#1d5f93"]], 0, 0, 0, 1)}); add(g0, "line", {x1:0, x2:w, y1:yb, y2:yb, style:"stroke:#9fd2f5;stroke-width:2"}); }
   else if(bd === "rasen"){ add(g0, "rect", {x:0, y:yb, width:w, height:h - yb, fill:lin(defs, [[0,"#8a6a45"],[1,"#5c4430"]], 0, 0, 0, 1)}); add(g0, "rect", {x:0, y:yb - 3, width:w, height:6, fill:"#5f9e4a"}); }
   else { add(g0, "rect", {x:0, y:yb, width:w, height:h - yb, fill:lin(defs, [[0,"#b9b2a6"],[1,"#8c857a"]], 0, 0, 0, 1)}); add(g0, "line", {x1:0, x2:w, y1:yb, y2:yb, style:"stroke:#6b655c;stroke-width:2"}); }
-  const layer = () => add(svg, "g", {});
+  const layer = () => add(svg, "g", {"clip-path":`url(#${cid})`});   // v0.5: nichts ragt über den Bildrand (z. B. der lange Steg)
   return {svg, defs, X, Y, k, yb, layer, g0, w, h};
 }
 /* Unterbau des Abwurfpunkts von xa bis xe (px), Oberkante y0, Boden yb */
 function sockel(p, defs, xa, xe, y0, yb, typ="tisch"){
   if(typ === "tisch"){ add(p, "rect", {x:xa, y:y0, width:xe - xa, height:7, rx:1.5, fill:lin(defs, [[0,"#c8945a"],[1,"#8a5a2b"]], 0, 0, 0, 1), stroke:"#5c3d1e", "stroke-width":.7});
-    [xa + 6, xe - 10].forEach(x => add(p, "rect", {x, y:y0 + 7, width:5, height:yb - y0 - 7, fill:"#7d5530"})); }
+    [xa + 6, xe - 10].forEach(x => add(p, "rect", {x, y:y0 + 7, width:5, height:Math.max(0, yb - y0 - 7), fill:"#7d5530"})); }
   else if(typ === "turm"){ add(p, "rect", {x:xa, y:y0, width:xe - xa, height:yb - y0, fill:lin(defs, [[0,"#9aa3ab"],[.5,"#dfe4e8"],[1,"#7d8790"]], 0, 0, 1, 0), stroke:"#5c656d", "stroke-width":.8});
     add(p, "rect", {x:xa, y:y0 - 4, width:xe - xa + 2, height:6, rx:1.5, fill:"#3f6f9e", stroke:"#1d3f5e", "stroke-width":.6}); }
   else if(typ === "fels"){ add(p, "path", {d:`M${xa},${yb} L${xa},${y0} L${xe - 4},${y0} Q${xe + 4},${y0 + (yb - y0)*.25} ${xe - 3},${y0 + (yb - y0)*.5} Q${xe + 8},${y0 + (yb - y0)*.8} ${xe + 2},${yb} Z`, fill:lin(defs, [[0,"#8d8170"],[1,"#5a5045"]], 0, 0, 1, 1), stroke:"#3f382f", "stroke-width":.8}); }
@@ -2730,6 +2750,175 @@ function ksxy(p, x0, y0, lx, ly, col="var(--ink)", lab=["x", "y"]){
   T(p, x0 - 6, y0 - 6, "0", "lbl-s", {"text-anchor":"end", style:st});
 }
 Object.assign(window.KIN = window.KIN || {}, {FALL, WURF, WWURF, koerper, vszene, baum, turm, brunnen, roehre, massband, ksachse, bruecke, wszene, sockel, ksxy});
+})();
+
+/* ============ v0.4 (24.12.2026, LE 2.3e): mehrphasige Bewegung und Seitenansichten ============ */
+(function(){
+"use strict";
+const {el, lin, rad, shadow} = LM.G;
+const add = (p, tag, a, k) => p.appendChild(el(tag, a, k));
+const pt = (p, d, st) => add(p, "path", {d, style:st});
+const cache = new WeakMap();
+function farben(defs){
+  if(cache.has(defs)) return cache.get(defs);
+  const P = {
+    stahl:lin(defs, [[0,"#e4e9ed"],[.45,"#aeb7bf"],[1,"#6b757e"]], 0, 0, 0, 1), karton:lin(defs, [[0,"#dcb27c"],[1,"#a9783f"]], 0, 0, 0, 1),
+    rot:lin(defs, [[0,"#ff7d70"],[.4,"#d8392e"],[1,"#8c1711"]], 0, 0, 0, 1), blau:lin(defs, [[0,"#7ab8e6"],[.45,"#2f7fbf"],[1,"#0d3b5e"]], 0, 0, 0, 1),
+    gelb:lin(defs, [[0,"#ffe08a"],[.5,"#f2b01e"],[1,"#a86f00"]], 0, 0, 0, 1), weiss:lin(defs, [[0,"#ffffff"],[1,"#c3ccd4"]], 0, 0, 0, 1),
+    holz:lin(defs, [[0,"#c8945a"],[1,"#7d5530"]], 0, 0, 0, 1), ziegel:lin(defs, [[0,"#c4755a"],[1,"#96503a"]], 0, 0, 1, 0),
+    glut:rad(defs, [[0,"#fff3b0"],[.4,"#ffb52e"],[1,"#e0481a"]], .5, .75, .7), sh:shadow(defs, 1.5, 1.5, .3)
+  };
+  cache.set(defs, P); return P;
+}
+/* Rampe (Länge sR, Beschleunigung a = g·sin φ, aus der Ruhe) → waagrechter Tisch (Länge LT, reibungsfrei) → Flug aus der Höhe h.
+   KS: Ursprung an der Tischkante, x nach rechts, y nach unten; lage(t) → {ph 1|2|3, x, y, v, vx, vy, s, rot (Grad)} */
+const RTB = o => {
+  const g = o.g || 10, a = o.a, sR = o.sR, LT = o.LT || 0, h = o.h, v0 = Math.sqrt(2*a*sR), t1 = v0/a, t2 = LT/v0, t3 = Math.sqrt(2*h/g), phi = Math.asin(a/g);
+  const w = v0*t3, vy = g*t3, T = t1 + t2 + t3;
+  const lage = t => { t = Math.max(0, Math.min(T, t));
+    if(t < t1){ const s = a*t*t/2, r = sR - s; return {ph:1, s, x:-LT - r*Math.cos(phi), y:-r*Math.sin(phi), v:a*t, rot:phi*180/Math.PI}; }
+    if(t < t1 + t2){ const u = v0*(t - t1); return {ph:2, s:sR + u, x:-LT + u, y:0, v:v0, rot:0}; }
+    const u = t - t1 - t2; return {ph:3, s:sR + LT + v0*u, tf:u, x:v0*u, y:g*u*u/2, vx:v0, vy:g*u, v:Math.hypot(v0, g*u), rot:0}; };
+  return {g, a, sR, LT, h, phi, v0, t1, t2, t3, T, w, vy, vA:Math.hypot(v0, vy), alpha:Math.atan2(vy, v0)*180/Math.PI, lage};
+};
+/* Rampe und Rolltisch im Schnitt; S = wszene (Ursprung an der Kante), hB = Höhe der Kante über dem Boden in m; blass: Stützen im Hintergrund */
+function rampe(p, defs, S, R, hB, o={}){
+  const P = farben(defs), d = Math.max(4, Math.min(8, .06*S.k)), c = Math.cos(R.phi), s = Math.sin(R.phi), xb = S.X(-R.LT), y0 = S.Y(0), xa = S.X(-R.LT - R.sR*c), ya = S.Y(-R.sR*s), yb = S.Y(hB);
+  const bein = (x, y) => { add(p, "rect", {x:x - 2.5, y, width:5, height:yb - y, fill:P.stahl, stroke:"#5c656d", "stroke-width":.6, opacity:o.blass ? .55 : 1}); add(p, "rect", {x:x - 6, y:yb - 3, width:12, height:3, fill:"#5c656d", opacity:o.blass ? .55 : 1}); };
+  bein(xa + (xb - xa)*.12, ya + (y0 - ya)*.12 + d); bein(xb - 3, y0 + d); if(R.LT*S.k > 14) bein(S.X(0) - 8, y0 + d);
+  pt(p, `M${xa},${ya} L${xb},${y0} L${xb - s*d*.2},${y0 + d*1.2} L${xa - s*d},${ya + c*d} Z`, "").setAttribute("fill", P.gelb);
+  p.lastChild.setAttribute("stroke", "#7a4f00"); p.lastChild.setAttribute("stroke-width", ".8");
+  pt(p, `M${xa - c*6},${ya - s*6} L${xa},${ya} L${xa + s*10},${ya - c*10}`, "fill:none;stroke:#5c656d;stroke-width:3;stroke-linecap:round");
+  if(R.LT > 0){ add(p, "rect", {x:xb, y:y0 + d*.55, width:S.X(0) - xb, height:d*.8, rx:1.5, fill:P.stahl, stroke:"#5c656d", "stroke-width":.7});
+    const r = Math.max(2.4, .03*S.k), n = Math.max(1, Math.round(R.LT*S.k/(2.6*r)));
+    for(let i = 0; i < n; i++) add(p, "circle", {cx:xb + (i + .5)*(S.X(0) - xb)/n, cy:y0 + r, r, fill:"#dfe4e8", stroke:"#4a535c", "stroke-width":.8}); }
+}
+/* Karton, Mitte der Unterkante bei (x, y), Breite b px */
+function paket(p, defs, x, y, b, rot=0, op=1){
+  const P = farben(defs), h = b*.72, g = add(p, "g", {transform:`translate(${x},${y}) rotate(${rot})`, opacity:op});
+  add(g, "rect", {x:-b/2, y:-h, width:b, height:h, rx:1.5, fill:P.karton, stroke:"#5c3d1e", "stroke-width":.9});
+  add(g, "rect", {x:-b*.09, y:-h, width:b*.18, height:h*.45, fill:"#f0dcb8", opacity:.9}); add(g, "rect", {x:b*.16, y:-h*.38, width:b*.24, height:h*.22, fill:"#ffffff", opacity:.85});
+  return g;
+}
+/* Fahrerloses Transportfahrzeug von der Seite: xm Mitte (px), yb Boden (px), k px je m; Behälterboden in hB m Höhe, Länge L m, Wandhöhe hW m; hW = 0: flacher Rollwagen mit Matte, genau L lang */
+function ftfS(p, defs, xm, yb, k, o={}){
+  const P = farben(defs), L = (o.L || .8)*k, hB = (o.hB || .3)*k, hW = (o.hW != null ? o.hW : .25)*k, g = add(p, "g", {transform:`translate(${xm},${yb})`}), r = hB*.27;
+  if(hW <= 0){   /* v0.5 flach: Chassis etwas kürzer als die Ladefläche, damit nur die Matte die Zielzone zeigt */
+    add(g, "ellipse", {cx:0, cy:1, rx:L*.52, ry:3, fill:"#000", opacity:.22});
+    add(g, "rect", {x:-L*.47, y:-hB*.8, width:L*.94, height:hB*.55, rx:hB*.14, fill:P.gelb, stroke:"#7a4f00", "stroke-width":.9}); add(g, "rect", {x:-L*.47, y:-hB*.42, width:L*.94, height:hB*.09, fill:"#2b3138"});
+    add(g, "rect", {x:L*.42, y:-hB*.7, width:L*.05, height:hB*.18, rx:1, fill:"#fff6c8"}); add(g, "circle", {cx:-L*.42, cy:-hB*.6, r:hB*.08, fill:"#e0483d"});
+    [-L*.32, L*.32].forEach(cx => { add(g, "circle", {cx, cy:-r, r, fill:"#22272c"}); add(g, "circle", {cx, cy:-r, r:r*.45, fill:"#aab3bb"}); });
+    add(g, "rect", {x:-L/2, y:-hB, width:L, height:hB*.2, rx:1.5, fill:P.stahl, stroke:"#3b434a", "stroke-width":.8}); add(g, "rect", {x:-L/2, y:-hB, width:L, height:Math.max(3, hB*.1), rx:1, fill:"#1d5f93"});
+    return g; }
+  add(g, "ellipse", {cx:0, cy:1, rx:L*.6, ry:3, fill:"#000", opacity:.22});
+  add(g, "rect", {x:-L*.56, y:-hB*.86, width:L*1.12, height:hB*.66, rx:hB*.2, fill:P.gelb, stroke:"#7a4f00", "stroke-width":.9});
+  add(g, "rect", {x:-L*.56, y:-hB*.4, width:L*1.12, height:hB*.1, fill:"#2b3138"}); add(g, "rect", {x:L*.5, y:-hB*.76, width:L*.05, height:hB*.2, rx:1, fill:"#fff6c8"});
+  add(g, "circle", {cx:-L*.5, cy:-hB*.62, r:hB*.09, fill:"#e0483d"});
+  [-L*.36, L*.36].forEach(cx => { add(g, "circle", {cx, cy:-r, r, fill:"#22272c"}); add(g, "circle", {cx, cy:-r, r:r*.45, fill:"#aab3bb"}); });
+  /* Behälter (offen): Rückwand hell, Seitenwände und Boden kräftig */
+  add(g, "rect", {x:-L/2, y:-hB - hW, width:L, height:hW, fill:"#7ab8e6", opacity:.35});
+  pt(g, `M${-L/2},${-hB - hW} V${-hB} H${L/2} V${-hB - hW}`, "fill:none;stroke:#1d5f93;stroke-width:3.2;stroke-linejoin:round");
+  return g;
+}
+/* Motorrad mit Fahrerin von der Seite, Fahrtrichtung rechts; (x, y) = Mitte unten (Räder), L = Länge in px (≈ 2,1 m) */
+function motorradS(p, defs, x, y, L, rot=0, op=1){
+  const P = farben(defs), s = L/64, g = add(p, "g", {transform:`translate(${x},${y}) rotate(${rot}) scale(${s})`, opacity:op});
+  const rad1 = cx => { add(g, "circle", {cx, cy:-11, r:9.6, fill:"#e6eaee", "fill-opacity":.55, stroke:"#1b1f23", "stroke-width":3.4}); for(let i = 0; i < 4; i++){ const a = i*Math.PI/4; add(g, "line", {x1:cx - 8*Math.cos(a), y1:-11 - 8*Math.sin(a), x2:cx + 8*Math.cos(a), y2:-11 + 8*Math.sin(a), stroke:"#6b757e", "stroke-width":.7}); } add(g, "circle", {cx, cy:-11, r:2.4, fill:"#8c959e", stroke:"#3b434a", "stroke-width":.6}); };
+  rad1(-21); rad1(21);
+  pt(g, "M-21,-11 L-3,-14", "stroke:#5c656d;stroke-width:3.4;stroke-linecap:round"); pt(g, "M21,-11 L13,-32", "stroke:#aeb7bf;stroke-width:3;stroke-linecap:round");
+  pt(g, "M3,-9 L-8,-8 L-27,-15", "fill:none;stroke:#c9ced3;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round");
+  pt(g, "M-7,-22 L8,-23 L11,-13 L4,-7 L-6,-8 Z", "fill:#3b434a;stroke:#1b1f23;stroke-width:.7"); [-19, -16, -13].forEach(yy => pt(g, `M-3,${yy} H8`, "stroke:#8c959e;stroke-width:1"));
+  add(g, "path", {d:"M-6,-23 L-5,-28 Q2,-35 12,-32 L15,-27 L8,-22 Z", fill:P.rot, stroke:"#6a100c", "stroke-width":.7});
+  pt(g, "M-22,-31 L-5,-28 L-6,-24 L-15,-25 Z", "fill:#22272c"); add(g, "path", {d:"M-31,-29 L-21,-32 L-14,-26 L-23,-26 Z", fill:P.rot, stroke:"#6a100c", "stroke-width":.6});
+  add(g, "path", {d:"M12,-24 Q24,-27 31,-20 L22,-23 Z", fill:P.rot, stroke:"#6a100c", "stroke-width":.6}); add(g, "circle", {cx:16.5, cy:-31, r:2.6, fill:"#fff6c8", stroke:"#5c656d", "stroke-width":.7});
+  pt(g, "M13,-32 L8,-37.5", "stroke:#22272c;stroke-width:2.2;stroke-linecap:round");
+  /* Fahrerin: Bein, Rumpf, Arm, Helm */
+  pt(g, "M-9,-30 L2,-26 L-3,-13 L1,-12", "fill:none;stroke:#2b3440;stroke-width:5;stroke-linecap:round;stroke-linejoin:round");
+  pt(g, "M-9,-31 Q-8,-41 0,-45", "fill:none;stroke:#2f7fbf;stroke-width:8.5;stroke-linecap:round"); pt(g, "M0,-45 L4,-38 L9,-37.5", "fill:none;stroke:#1d5f93;stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round");
+  add(g, "circle", {cx:3.5, cy:-51.5, r:5.6, fill:P.weiss, stroke:"#5c656d", "stroke-width":.7}); pt(g, "M5,-54.5 Q9.6,-53 9,-49.6 L4.6,-50.4 Z", "fill:#22303c");
+  return g;
+}
+/* Boot mit flachem Deck, Heck bei xh (px), Wasserlinie yw (px), k px je m, L Decklänge m, hD Deckhöhe m */
+function deckboot(p, defs, xh, yw, k, L=5, hD=.5){
+  const P = farben(defs), g = add(p, "g", {transform:`translate(${xh},${yw})`}), l = L*k, d = hD*k;
+  pt(g, `M${-.2*k},${.06*k} q${-.7*k},${-.5*k} ${-1.5*k},${.02*k} q${-.8*k},${-.25*k} ${-1.6*k},${.02*k} L${-.2*k},${.16*k} Z`, "fill:#ffffff;opacity:.85");
+  add(g, "rect", {x:-.42*k, y:-d*.75, width:.36*k, height:d*.62, rx:2, fill:"#30363c"}); add(g, "rect", {x:-.3*k, y:-d*.2, width:.12*k, height:d*.7, fill:"#5c656d"});
+  add(g, "path", {d:`M0,${-d} L${l},${-d} Q${l*.96},${.05*k} ${l*.86},${.26*k} L${.05*k},${.26*k} Z`, fill:P.weiss, stroke:"#5c656d", "stroke-width":1});
+  pt(g, `M${.01*k},${-d*.45} L${l*.975},${-d*.45} L${l*.955},${-d*.05} L${.02*k},${-d*.05} Z`, "fill:#d8392e");
+  add(g, "rect", {x:0, y:-d - 1, width:l, height:Math.max(3, .1*k), rx:1, fill:"#3f474f"});
+  pt(g, `M${l*.9},${.26*k} q${.6*k},${-.45*k} ${.95*k},${-.04*k} q${-.4*k},${-.05*k} ${-.95*k},${.04*k} Z`, "fill:#ffffff;opacity:.85");
+  return g;
+}
+/* Landungssteg: Oberkante y, von x1 bis x2 (px), Pfähle bis yu */
+function steg(p, defs, x1, x2, y, yu){
+  const P = farben(defs); for(let x = x2 - 12; x > x1; x -= 46) add(p, "rect", {x:x - 4, y:y + 5, width:8, height:yu - y - 5, fill:lin(defs, [[0,"#5b3a1a"],[.5,"#9a6a3a"],[1,"#4a2e14"]], 0, 0, 1, 0)});
+  pt(p, `M${x1},${y + 30} L${x2 - 12},${y + 30}`, "stroke:#6e4a28;stroke-width:3"); add(p, "rect", {x:x1, y, width:x2 - x1, height:8, fill:P.holz, stroke:"#4a2e14", "stroke-width":.8});
+  for(let x = x2 - 10; x > x1; x -= 10) add(p, "line", {x1:x, x2:x, y1:y, y2:y + 8, stroke:"#4a2e14", "stroke-width":.6});
+}
+/* Ziegelwand von xa bis xe, Oberkante yo, Boden yb (px) */
+function wand(p, defs, xa, xe, yo, yb){
+  const P = farben(defs); add(p, "rect", {x:xa, y:yo, width:xe - xa, height:yb - yo, fill:P.ziegel, stroke:"#6a3524", "stroke-width":.9});
+  let i = 0; for(let y = yo + 7; y < yb - 1; y += 7, i++){ add(p, "line", {x1:xa, x2:xe, y1:y, y2:y, stroke:"#e3c9bd", "stroke-width":.7}); const xm = i % 2 ? xa + (xe - xa)*.35 : xa + (xe - xa)*.7; add(p, "line", {x1:xm, x2:xm, y1:y - 7, y2:y, stroke:"#e3c9bd", "stroke-width":.7}); }
+  add(p, "rect", {x:xa - 2, y:yo - 1, width:xe - xa + 2, height:4, fill:"#9aa3ab", stroke:"#5c656d", "stroke-width":.6});
+}
+/* brennende Fläche von xa bis xe, Boden yb, Flammenhöhe h px, ph: Phase (0…1) für leichtes Flackern */
+function flammen(p, defs, xa, xe, yb, h, ph=0){
+  const P = farben(defs), g = add(p, "g", {}), n = Math.max(3, Math.round((xe - xa)/(h*.55)));
+  add(g, "rect", {x:xa, y:yb - 4, width:xe - xa, height:6, rx:3, fill:"#3a2a20"});
+  for(let i = 0; i < n; i++){ const b = (xe - xa)/n, x = xa + (i + .5)*b, hh = h*(.68 + .32*Math.abs(Math.sin(i*2.1 + ph*6.283))), q = b*.62;
+    add(g, "path", {d:`M${x - q},${yb - 2} C${x - q*1.1},${yb - hh*.5} ${x - q*.1},${yb - hh*.55} ${x + q*.1},${yb - hh} C${x + q*.35},${yb - hh*.6} ${x + q*1.15},${yb - hh*.45} ${x + q},${yb - 2} Z`, fill:P.glut, opacity:.92}); }
+  return g;
+}
+/* Drehleiterfahrzeug, Korbkante (Strahlrohr) bei (x0, y0), Boden yb, k px je m; hinten links Fahrzeug */
+function leiter(p, defs, x0, y0, yb, k){
+  const P = farben(defs), g = add(p, "g", {}), xf = x0 - 3.1*k, yf = yb - 1.55*k, xk = x0 - .75*k, yk = y0 + .75*k;
+  const dx = xk - xf, dy = yk - yf, L = Math.hypot(dx, dy), nx = -dy/L*.16*k, ny = dx/L*.16*k;
+  [[-1, "#aeb7bf"], [1, "#e4e9ed"]].forEach(([s, c]) => add(g, "line", {x1:xf + s*nx, y1:yf + s*ny, x2:xk + s*nx, y2:yk + s*ny, stroke:c, "stroke-width":3, "stroke-linecap":"round"}));
+  for(let i = 1; i < L/(.3*k); i++){ const q = i*.3*k/L; add(g, "line", {x1:xf + dx*q - nx, y1:yf + dy*q - ny, x2:xf + dx*q + nx, y2:yf + dy*q + ny, stroke:"#8c959e", "stroke-width":1.3}); }
+  add(g, "path", {d:`M${xf - 1.1*k},${yb - .4*k} V${yb - 1.45*k} H${xf + .9*k} V${yb - 1.95*k} H${xf + 1.65*k} Q${xf + 2.05*k},${yb - 1.9*k} ${xf + 2.1*k},${yb - 1.15*k} V${yb - .4*k} Z`, fill:P.rot, stroke:"#6a100c", "stroke-width":.9});
+  add(g, "path", {d:`M${xf + 1.2*k},${yb - 1.75*k} H${xf + 1.6*k} Q${xf + 1.87*k},${yb - 1.7*k} ${xf + 1.93*k},${yb - 1.2*k} H${xf + 1.2*k} Z`, fill:"#33475a"}); add(g, "rect", {x:xf - 1.1*k, y:yb - .85*k, width:3.2*k, height:.12*k, fill:"#ffffff"});
+  add(g, "rect", {x:xf + 1.3*k, y:yb - 2.1*k, width:.3*k, height:.15*k, rx:1.5, fill:"#2f7fbf"});
+  [xf - .5*k, xf + 1.4*k].forEach(cx => { add(g, "circle", {cx, cy:yb - .42*k, r:.42*k, fill:"#22272c"}); add(g, "circle", {cx, cy:yb - .42*k, r:.19*k, fill:"#aab3bb"}); });
+  /* Einsatzkraft: Jacke mit Reflexstreifen, Helm */
+  add(g, "rect", {x:xk - .13*k, y:yk - 1.18*k, width:.46*k, height:.95*k, rx:.14*k, fill:"#26364a", stroke:"#141d29", "stroke-width":.6}); add(g, "rect", {x:xk - .13*k, y:yk - .85*k, width:.46*k, height:.09*k, fill:"#ffe08a"});
+  add(g, "circle", {cx:xk + .1*k, cy:yk - 1.36*k, r:.19*k, fill:"#e9b48a", stroke:"#8a5a3a", "stroke-width":.5}); add(g, "path", {d:`M${xk - .17*k},${yk - 1.38*k} a${.26*k},${.25*k} 0 0 1 ${.52*k},0 l${.1*k},${.05*k} h${-.62*k} z`, fill:P.gelb, stroke:"#7a4f00", "stroke-width":.6});
+  add(g, "path", {d:`M${xk + .12*k},${yk - 1.05*k} L${xk + .3*k},${yk - .72*k} L${xk + .55*k},${y0}`, style:`fill:none;stroke:#31455e;stroke-width:${.17*k};stroke-linecap:round;stroke-linejoin:round`});
+  add(g, "rect", {x:xk - .45*k, y:yk - .55*k, width:1.1*k, height:.62*k, rx:2, fill:P.weiss, stroke:"#5c656d", "stroke-width":1}); add(g, "rect", {x:xk - .45*k, y:yk - .3*k, width:1.1*k, height:.12*k, fill:"#d8392e"});
+  add(g, "line", {x1:xk + .3*k, y1:y0, x2:x0, y2:y0, stroke:"#3b434a", "stroke-width":Math.max(3.5, .14*k), "stroke-linecap":"butt"});
+  return g;
+}
+/* zweimotoriges Flugzeug von der Seite, Flugrichtung rechts; (x, y) = Mitte unten, L = Länge in px */
+function flugzeugS(p, defs, x, y, L, farbe="gelb"){
+  const P = farben(defs), s = L/100, g = add(p, "g", {transform:`translate(${x},${y}) scale(${s})`});
+  add(g, "path", {d:"M-46,-14 L-54,-34 L-43,-34 L-30,-16 Z", fill:P[farbe], stroke:"#5c656d", "stroke-width":1});
+  add(g, "path", {d:"M-50,-13 Q-30,-20 8,-21 Q36,-21 48,-11 Q50,-7 44,-3 Q30,1 0,0 Q-20,-1 -50,-10 Z", fill:P[farbe], stroke:"#5c656d", "stroke-width":1});
+  pt(g, "M-48,-9 Q-20,-2 10,-2 Q34,-2 46,-6", "fill:none;stroke:#d8392e;stroke-width:2.6"); pt(g, "M27,-20 Q37,-18 42,-13 L28,-13 Z", "fill:#33475a");
+  [-14, -5, 4, 13].forEach(cx => add(g, "circle", {cx, cy:-12.5, r:2, fill:"#33475a"}));
+  add(g, "path", {d:"M-14,-23 L20,-23 Q24,-21 20,-19 L-14,-19.5 Z", fill:P.stahl, stroke:"#5c656d", "stroke-width":.8}); add(g, "rect", {x:6, y:-20, width:20, height:7, rx:3, fill:P.stahl, stroke:"#5c656d", "stroke-width":.8}); add(g, "ellipse", {cx:27, cy:-16.5, rx:1.3, ry:11, fill:"#22272c", opacity:.55});
+  add(g, "path", {d:"M-50,-16 L-34,-16 L-36,-13.5 L-50,-13.5 Z", fill:P.stahl, stroke:"#5c656d", "stroke-width":.7});
+  return g;
+}
+/* sitzende Person (Rutsche), Gesäß bei (x, y), Höhe etwa h px, um rot Grad geneigt (Blick nach rechts unten) */
+function sitzend(p, x, y, h, rot=0){
+  const g = add(p, "g", {transform:`translate(${x},${y}) rotate(${rot})`}), s = h/40, a = (d, c, w) => add(g, "path", {d, transform:`scale(${s})`, style:`fill:none;stroke:${c};stroke-width:${w};stroke-linecap:round;stroke-linejoin:round`});
+  a("M0,-4 L15,-6 L30,-3 L33,-7", "#e9b48a", 5.6); a("M-4,-24 L4,-14 L12,-9", "#d99f74", 4); a("M0,-5 L-5,-24", "#2f7fbf", 10); a("M-5,-24 L1,-13 L9,-9", "#e9b48a", 4);
+  add(g, "circle", {cx:-6*s, cy:-35*s, r:6.2*s, fill:"#e9b48a", stroke:"#8a5a3a", "stroke-width":.6}); add(g, "path", {d:`M${-12.3*s},${-34*s} a${6.4*s},${6.4*s} 0 0 1 ${12*s},${-3.5*s} q${-6*s},${-1*s} ${-12*s},${3.5*s} z`, fill:"#5b3a1a"});
+  return g;
+}
+/* v0.5 sitzende Crashtest-Puppe auf einem Schalensitz mit Gurt, Gesäß bei (x, y), Höhe etwa h px, Blick nach rechts */
+function puppe(p, x, y, h){
+  const s = h/40, g = add(p, "g", {transform:`translate(${x},${y}) scale(${s})`}), a = (d, c, w) => pt(g, d, `fill:none;stroke:${c};stroke-width:${w};stroke-linecap:round;stroke-linejoin:round`);
+  a("M-15,-27 L-9,1 L10,1", "#22303c", 4.5); a("M-16,-39 L-15,-29", "#22303c", 5.5);                                              /* Sitz mit Kopfstütze */
+  a("M-5,-5 L12,-7 L20,4 L25,3", "#7a4f00", 7.4); a("M-6,-6 L-9,-24", "#7a4f00", 12.4); a("M-8,-23 L2,-14 L12,-15", "#7a4f00", 6);  /* Umriss */
+  a("M-6,-6 L-9,-24", "#f2b01e", 10.8); a("M-5,-5 L12,-7 L20,4 L25,3", "#f2b01e", 5.8);
+  a("M-12.5,-26 L-1,-6", "#b3261e", 2.6); a("M-9,-4 L0,-9", "#b3261e", 2.4);                                                         /* Gurt */
+  a("M-8,-23 L2,-14 L12,-15", "#f2b01e", 4.4);
+  add(g, "rect", {x:-11.6, y:-32, width:4.6, height:5, fill:"#5c656d"}); add(g, "ellipse", {cx:-8.4, cy:-37, rx:6.4, ry:7, fill:"#f2b01e", stroke:"#7a4f00", "stroke-width":.9});
+  const m = (cx, cy, r) => { add(g, "circle", {cx, cy, r, fill:"#ffffff", stroke:"#22272c", "stroke-width":.7}); pt(g, `M${cx},${cy} V${cy - r} A${r},${r} 0 0 1 ${cx + r},${cy} Z M${cx},${cy} V${cy + r} A${r},${r} 0 0 1 ${cx - r},${cy} Z`, "fill:#22272c"); };
+  m(-7.4, -37.4, 3.4); m(-8, -23, 2.5); m(2, -14, 2.1); m(-5, -5, 2.6); m(12, -7, 2.4);
+  return g;
+}
+Object.assign(window.KIN, {puppe, sitzend, RTB, rampe, paket, ftfS, motorradS, deckboot, steg, wand, flammen, leiter, flugzeugS});
 })();
 
 /* */
@@ -3055,7 +3244,7 @@ function subs(t){ const s = t.textContent; if(s.indexOf("_") < 0) return t; t.te
   return t; }
 /* Vektorpfeil mit Beschriftung (Text mit Halo, damit er auf Wasser und Gitter lesbar bleibt) */
 function vpf(p, x1, y1, x2, y2, col, lab, o={}){
-  const g = add(p, "g", {});
+  const g = add(p, "g", {class:"vpf"});   // Klasse: test.js meldet Pfeile, die aus dem Bild ragen
   if(Math.hypot(x2 - x1, y2 - y1) < 2){ add(g, "circle", {cx:x1, cy:y1, r:3.5, style:`fill:${col}`}); }
   else KIN.arrow(g, x1, y1, x2, y2, col, o.w || 2.6);
   if(lab){ const a = Math.atan2(y2 - y1, x2 - x1), dx = o.dx != null ? o.dx : Math.cos(a)*10, dy = o.dy != null ? o.dy : Math.sin(a)*10 + 5;
@@ -3164,7 +3353,7 @@ function sprungturm(host, o={}){
       const sS = vak ? F.s(t, g9, 0) : F.s(t, g9, F.VT.stein), sF = vak ? F.s(t, g9, 0) : F.s(t, g9, F.VT.feder);
       KIN.koerper(g, defs, "stein", x - 26, Y(Math.min(sS, L0)) + (sS >= L0 ? -8 : 0), 9).setAttribute("opacity", op);
       KIN.koerper(g, defs, "feder", x + 28, Y(Math.min(sF, L0)) + (sF >= L0 ? -8 : 0), 8, {rot:-10}).setAttribute("opacity", op); }
-    txt(g, x, B + 40, vak ? "gleichzeitig unten (0,45 s)" : "Stein unten, Feder oben", INK, "middle");
+    txt(g, x, B + 40, vak ? "gleichzeitig unten (0,45 s)" : "Stein zuerst unten", INK, "middle");
   });
 })();
 (function(){
@@ -3224,7 +3413,7 @@ const RF_O = {erde:"Erde", mond:"Mond", jupiter:"Jupiter"};
   const tEnd = k => F.tS(st.L, gO(), vt(k)), tMax = () => Math.max(tEnd(st.a), tEnd(st.b));
   function draw(){
     const g9 = gO(), t = Math.min(st.t, tMax()), Tp = 40, B = 300, Y = m => Tp + (B - Tp)*m/st.L;
-    const {svg, defs} = box(host, 420, 330, `Fallröhre ${fz(st.L, 1)} m, ${st.luft && st.ort === "erde" ? "mit Luft" : "luftleer"}, Ort ${RF_O[st.ort]} (g = ${fz(g9, 2)} m/s²). Links ${RF_K[st.a]}, unten nach ${fz(tEnd(st.a), 2)} s; rechts ${RF_K[st.b]}, unten nach ${fz(tEnd(st.b), 2)} s.`, "fall");
+    const {svg, defs} = box(host, 420, 350, `Fallröhre ${fz(st.L, 1)} m, ${st.luft && st.ort === "erde" ? "mit Luft" : "luftleer"}, Ort ${RF_O[st.ort]} (g = ${fz(g9, 2)} m/s²). Links ${RF_K[st.a]}, unten nach ${fz(tEnd(st.a), 2)} s; rechts ${RF_K[st.b]}, unten nach ${fz(tEnd(st.b), 2)} s.`, "fall");
     const g = add(svg, "g", {});
     KIN.roehre(g, defs, 230, Tp - 22, B + 22, 200, !(st.luft && st.ort === "erde"));
     KIN.massband(g, m => Y(st.L - m), 70, 0, st.L, 0.1, st.L > 2 ? 1 : 0.5, m => fz(m, 1)); txt(g, 22, 22, "Höhe in m", INK);
@@ -3264,7 +3453,7 @@ const RF_O = {erde:"Erde", mond:"Mond", jupiter:"Jupiter"};
   const host = $("#fig-l-ks1"); if(!host) return;
   const S = KIN.vszene(host, {w:420, h:280, H:4.2, U:0, T:18, B:258, aria:"Apfelbaum: Ein Apfel hängt in 3,2 m Höhe. Koordinatensystem KS1 mit Ursprung am Apfel (Punkt des Loslassens), s-Achse nach unten. Die Fallbeschleunigung g zeigt ebenfalls nach unten. Der Boden liegt bei s = h = 3,2 m."});
   const g = S.layer(), x = 200;
-  KIN.baum(g, S.defs, 150, S.yb, S.yb - S.Y(4.2) + 6);
+  KIN.baum(g, S.defs, 150, S.yb, Math.min(S.yb - S.Y(4.2) + 6, (S.yb - 2)/1.1));
   KIN.koerper(g, S.defs, "apfel", x, S.Y(3.2), 9);
   line(g, x, S.Y(3.2) + 12, x, S.yb - 2, `stroke:${RED};stroke-width:1.4;stroke-dasharray:5 4`);
   KIN.ksachse(g, 290, S.Y(3.2), S.Y(0.45) - S.Y(3.2), 1, "s", INK);
@@ -3276,7 +3465,7 @@ const RF_O = {erde:"Erde", mond:"Mond", jupiter:"Jupiter"};
 })();
 (function(){
   const host = $("#fig-l-strobe"); if(!host) return;
-  const {svg, defs} = box(host, 420, 390, "Stroboskopbild des freien Falls in KS1 (s nach unten), Bilder alle 0,5 s bis 3 s: s = 0; 1,25; 5; 11,25; 20; 31,25; 45 m. In der 1. Sekunde 5 m, in der 2. Sekunde 15 m, in der 3. Sekunde 25 m (Verhältnis 1 : 3 : 5). Geschwindigkeit nach 1, 2, 3 s: 10, 20, 30 m/s.", "fall");
+  const {svg, defs} = box(host, 420, 404, "Stroboskopbild des freien Falls in KS1 (s nach unten), Bilder alle 0,5 s bis 3 s: s = 0; 1,25; 5; 11,25; 20; 31,25; 45 m. In der 1. Sekunde 5 m, in der 2. Sekunde 15 m, in der 3. Sekunde 25 m (Verhältnis 1 : 3 : 5). Geschwindigkeit nach 1, 2, 3 s: 10, 20, 30 m/s.", "fall");
   const g = add(svg, "g", {}), Tp = 26, B = 350, Y = s => Tp + (B - Tp)*s/45, x = 200;
   KIN.ksachse(g, 100, Tp, B - Tp + 8, 1, "", INK); txt(g, 92, B + 26, "s in m", INK, "end");
   for(let s = 5; s <= 45; s += 5){ line(g, 94, Y(s), 106, Y(s), `stroke:${INK};stroke-width:1.2`); if(s % 10 === 0 || s === 45 || s === 5) T(g, 90, Y(s) + 5, String(s), "lbl-s", {"text-anchor":"end"}); }
@@ -3301,7 +3490,7 @@ const RF_O = {erde:"Erde", mond:"Mond", jupiter:"Jupiter"};
   g = d2.layer(); gl = d2.layer(false);
   kurve(d2, t => 10*t, 0, tF, RED, "v = g·t", {g});
   line(g, d2.X(tF), d2.Y(10*tF), d2.X(tF), d2.o.B, `stroke:${INK};stroke-width:1;stroke-dasharray:4 3`);
-  dot(gl, d2.X(tF), d2.Y(10*tF), RED); txt(gl, d2.X(tF) + 8, d2.Y(10*tF) + 4, "v_A ≈ 3,5 m/s", RED); txt(gl, d2.X(tF), d2.o.B - 6, "t_F ≈ 0,35 s", INK, "middle"); d2.cross();
+  dot(gl, d2.X(tF), d2.Y(10*tF), RED); txt(gl, d2.X(tF) - 12, d2.Y(10*tF) + 2, "v_A ≈ 3,5 m/s", RED, "end"); txt(gl, d2.X(tF), d2.o.B - 6, "t_F ≈ 0,35 s", INK, "middle"); d2.cross();
 })();
 (function(){
   const ht = $("#fig-l-tf"), hv = $("#fig-l-va"); if(!ht) return;
@@ -3338,7 +3527,7 @@ const FT = {
     const h = st.h, TF = tF(), t = Math.min(st.t, TF), s = 5*t*t, v = G*t;
     const S = KIN.vszene(hs, {w:420, h:300, H:h*1.14, U:st.bg === "turm" ? -h*.14 : 0, T:14, B:st.bg === "turm" ? 300 : 282, aria:`Freier Fall aus ${fz(h, 2)} m Höhe, KS1 mit Ursprung beim Loslassen und s-Achse nach unten. Falldauer ${fz(TF, 2)} s, Aufprallgeschwindigkeit ${fz(G*TF, 1)} m/s.`});
     const g = S.layer(), gl = S.layer(), x = 228, yR = S.Y(h), Ys = q => S.Y(h - q);
-    if(st.bg === "baum") KIN.baum(g, S.defs, 175, S.yb, Math.min(S.yb - yR + 30, S.yb - 10));
+    if(st.bg === "baum") KIN.baum(g, S.defs, 175, S.yb, Math.min(S.yb - yR + 30, (S.yb - 2)/1.1));
     else if(st.bg === "turm"){ add(g, "rect", {x:170, y:S.yb, width:250, height:S.h - S.yb, fill:"#3f8fd0", opacity:.85}); KIN.turm(g, S.defs, 150, S.yb, yR - 8, [[yR + 2, 74]]); }
     else if(st.bg === "brunnen"){ add(g, "rect", {x:0, y:yR, width:420, height:S.h - yR, fill:"#6b5238"}); add(g, "rect", {x:0, y:yR - 4, width:420, height:6, fill:"#5f9e4a"}); KIN.brunnen(g, S.defs, x, yR, S.yb, 70); }
     else if(st.bg === "stativ"){ add(g, "rect", {x:150, y:S.yb - 6, width:120, height:8, rx:2, fill:"#5c656d"}); line(g, 160, S.yb - 6, 160, yR - 10, "stroke:#5c656d;stroke-width:5"); line(g, 160, yR - 8, x - 6, yR - 8, "stroke:#5c656d;stroke-width:4"); }
@@ -3403,7 +3592,7 @@ const FT = {
       txt(g, x + 26, ty + 17, `s = ${fz(sv, 2)} m`, col, "start", 600);
       txt(g, x + 26, ty + 34, `v = ${vv > 0 ? "+" : ""}${fz(vv, 1)} m/s`, RED, "start", 600); });
   });
-  txt(g, 105, 18, "KS1: Ursprung oben, ↓", BLUE, "middle", 700); txt(g, 315, 18, "KS2: Ursprung am Boden, ↑", GREEN, "middle", 700);
+  txt(g, 105, 18, "KS1: Ursprung oben, ↓", BLUE, "middle", 700); txt(g, 311, 18, "KS2: Ursprung am Boden, ↑", GREEN, "middle", 700);
 })();
 (function(){
   const host1 = $("#fig-l-ks1d"), host2 = $("#fig-l-ks2d"); if(!host1) return;
