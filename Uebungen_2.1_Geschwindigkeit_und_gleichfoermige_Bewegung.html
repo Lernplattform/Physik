@@ -636,7 +636,7 @@ svg.gfx.fall{width:100%; height:auto; display:block}
     <h2><span class="no">3</span>Aufgabe 3: Bremsversuch mit einem Lieferwagen (17 Punkte)</h2>
     <p>Ein Lieferwagen wird auf einer Teststrecke abgebremst. Ein Messsystem zeichnet ab dem Beginn des Bremsens seine Position auf. Bis zum Stillstand gilt</p>
     <div class="formel">$$s(t) = −0,75 · t^2 + 24 · t$$</div>
-    <p>($t$ in s, $s$ in m). Die Skript-Aufgabe „Motorrad auf der Teststrecke“ aus LE 2.1b hilft dir beim Vorgehen.</p>
+    <p>($t$ in s, $s$ in m). Die Erarbeitung „Motorrad auf der Teststrecke“ in LE 2.1b hilft dir beim Vorgehen.</p>
   </div>
   <div id="task-p3"></div>
   <div class="stepbox">
@@ -1361,7 +1361,7 @@ const U = {
   kopf:"Technische Oberschule · Physik",
   plan:[
     ["s1","Stufe 1 · Grundlagen","ca. 35 Min.","Geschwindigkeit, Strecke und Zeit berechnen, umrechnen, GPS-Fahrt, Steigung im s(t)-Diagramm, Fläche im v(t)-Diagramm, Bewegungsgleichungen aufstellen und ablesen"],
-    ["s2","Stufe 2 · Anwendung","ca. 45 Min.","Durchschnitt mit Pausen (Skript), Laufzeitmessungen, s(t)-Diagramm einer Autofahrt (Skript), v(t) aus s(t) (Skript), Kästchen zählen, Züge (Skript), Treffpunkt mit späterem Start"],
+    ["s2","Stufe 2 · Anwendung","ca. 45 Min.","Durchschnitt mit Pausen, Laufzeitmessungen, s(t)-Diagramm einer Autofahrt, v(t) aus s(t), Kästchen zählen, Züge, Treffpunkt mit späterem Start"],
     ["s3","Stufe 3 · Prüfungsniveau","ca. 120 Min.","Acht Prüfungsaufgaben mit Punkten"]
   ],
   merke:{title:"Formeln 2.1",
@@ -1403,14 +1403,14 @@ const U = {
         {nr:"c)", q:"Berechne die Durchschnittsgeschwindigkeit für den ganzen Abschnitt von Marker (4) bis (16) in km/h.", p:2, h:["Gesamte Positionsänderung von (4) bis (16) durch gesamte Zeit.","$Δs = 9660 m − 120 m$, $Δt = 12 min = 720 s$."],
           f:[{t:"$\\bar v$ in km/h", a:47.7, tol:0.3, u:"km/h"}], sol:"$\\bar v = \\dfrac{9660 m − 120 m}{12 · 60 s} = \\dfrac{9540 m}{720 s} = 13,25 m/s ≈ \\boldsymbol{47,7 km/h}$"}
       ]},
-    m1:{type:"ueb", tag:"Stufe 2 · zu LE 2.1a · Skript", title:"Radfahrer",
+    m1:{type:"ueb", tag:"Stufe 2 · zu LE 2.1a", title:"Radfahrer",
       parts:[
         {nr:"a)", q:"Ein Radfahrer fährt 20 Minuten mit 20 km/h, macht eine Pause von 2 Minuten und 30 Sekunden und fährt danach 10 Minuten mit 15 km/h. Berechne die insgesamt zurückgelegte Strecke.", p:2, h:["Teilstrecken einzeln: $s = v · t$, Zeiten in h.","20 min = 1/3 h, 10 min = 1/6 h. Die Pause bringt keine Strecke."],
           f:[{t:"$s_{ges}$ in km", a:9.167, tol:0.01, u:"km"}], sol:"$s_1 = 20 km/h · \\dfrac{1}{3} h = 6,667 km$; $s_2 = 15 km/h · \\dfrac{1}{6} h = 2,5 km$; $s_{ges} = \\boldsymbol{9,167 km}$"},
         {nr:"b)", q:"Berechne die Durchschnittsgeschwindigkeit der gesamten Tour (mit Pause) in km/h und m/s.", p:3, h:["Durchschnitt = Gesamtstrecke durch Gesamtzeit, Pause eingeschlossen.","$t_{ges} = 32,5 min = 0,5417 h$."],
           f:[{t:"$\\bar v$ in km/h", a:16.92, tol:0.1, u:"km/h"},{t:"$\\bar v$ in m/s", a:4.70, tol:0.03, u:"m/s"}], sol:"$t_{ges} = 20 min + 2,5 min + 10 min = 32,5 min = 0,5417 h$; $\\bar v = \\dfrac{9,167 km}{0,5417 h} ≈ \\boldsymbol{16,9 km/h} ≈ \\boldsymbol{4,7 m/s}$"}
       ]},
-    m2:{type:"ueb", tag:"Stufe 2 · zu LE 2.1a · Skript", title:"Autofahrt mit Pause",
+    m2:{type:"ueb", tag:"Stufe 2 · zu LE 2.1a", title:"Autofahrt mit Pause",
       parts:[
         {nr:"a)", q:"Ein Autofahrer fährt 90 km mit 70 km/h, macht 10 Minuten Pause und fährt dann noch 30 km mit 100 km/h. Berechne die Dauer der gesamten Fahrt in Minuten.", p:2, h:["Fahrzeit je Abschnitt: $t = s/v$.","$t_1 = 90 km / 70 km/h$, $t_3 = 30 km / 100 km/h$, dazu 10 min Pause."],
           f:[{t:"$t_{ges}$ in min", a:105.1, tol:0.6, u:"min"}], sol:"$t_1 = \\dfrac{90 km}{70 km/h} = 1,286 h = 77,1 min$; $t_3 = \\dfrac{30 km}{100 km/h} = 18 min$; $t_{ges} = 77,1 + 10 + 18 ≈ \\boldsymbol{105 min}$ (1 h 45 min)"},
@@ -1467,7 +1467,7 @@ const U = {
         {nr:"c)", q:"Klaus verbindet die Messpunkte mit einer durchgezogenen Linie. Begründe, warum man sie nur gestrichelt verbinden sollte.", p:1, h:["Was weiß man über die Fahrt zwischen zwei Messungen?"],
           sol:"Der Tracker speichert nur jede Minute einen Kilometerstand. Wie das Auto dazwischen fuhr (Ampelhalt, Beschleunigen, Bremsen), ist unbekannt. Eine durchgezogene Linie würde einen Verlauf vortäuschen, den man nicht kennt; die gestrichelte Linie zeigt nur die Reihenfolge."}
       ]},
-    m4:{type:"ueb", tag:"Stufe 2 · zu LE 2.1b · Skript", title:"Autofahrt und Motorrad im s(t)-Diagramm",
+    m4:{type:"ueb", tag:"Stufe 2 · zu LE 2.1b", title:"Autofahrt und Motorrad im s(t)-Diagramm",
       intro:"Das Diagramm zeigt die Fahrt eines Autos. Fahr mit der Maus bzw. dem Finger über das Diagramm, um Werte abzulesen.", fig:`<div class="figure"><div class="sim kop"><div id="fig-m4"></div></div></div>`,
       parts:[
         {nr:"a)", q:"Beschreibe in Worten die Bewegung des Autos zwischen 70 s und 110 s.", p:2, h:["Achte auf waagrechte und auf gerade, ansteigende Stücke.","Bestimme für das ansteigende Stück die Steigung."],
@@ -1486,7 +1486,7 @@ const U = {
           f:[{t:"$s(4 s)$", a:84, u:"m"},{t:"$s(8 s)$", a:144, u:"m"}], sol:"$s(4 s) = −0,75 · 4^2 + 24 · 4 = \\boldsymbol{84 m}$; $s(8 s) = −0,75 · 8^2 + 24 · 8 = \\boldsymbol{144 m}$"},
         {nr:"3.2", q:"Berechne die Durchschnittsgeschwindigkeit zwischen $t = 4 s$ und $t = 8 s$.", p:2, h:["$\\bar v = \\dfrac{s(8 s) − s(4 s)}{8 s − 4 s}$"],
           f:[{t:"$\\bar v$", a:15, u:"m/s"}], sol:"$\\bar v = \\dfrac{144 m − 84 m}{4 s} = \\boldsymbol{15 m/s}$"},
-        {nr:"3.3", q:"Zeige, dass für die Durchschnittsgeschwindigkeit zwischen $t$ und $t + Δt$ gilt: $\\bar v(t, Δt) = 24 − 1,5 · t − 0,75 · Δt$.", p:3, h:["Setze $t + Δt$ in $s(t)$ ein und multipliziere aus.","Bilde $Δs = s(t + Δt) − s(t)$ und teile durch Δt (wie bei der Skript-Aufgabe Motorrad)."],
+        {nr:"3.3", q:"Zeige, dass für die Durchschnittsgeschwindigkeit zwischen $t$ und $t + Δt$ gilt: $\\bar v(t, Δt) = 24 − 1,5 · t − 0,75 · Δt$.", p:3, h:["Setze $t + Δt$ in $s(t)$ ein und multipliziere aus.","Bilde $Δs = s(t + Δt) − s(t)$ und teile durch Δt (wie beim Motorrad)."],
           sol:"$s(t + Δt) = −0,75 · (t^2 + 2 · t · Δt + Δt^2) + 24 · t + 24 · Δt$. $Δs = s(t + Δt) − s(t) = −1,5 · t · Δt − 0,75 · Δt^2 + 24 · Δt$. $\\bar v = \\dfrac{Δs}{Δt} = 24 − 1,5 · t − 0,75 · Δt$. (1 P Einsetzen, 1 P Differenz, 1 P Kürzen)"},
         {nr:"3.4", q:"Berechne mit 3.3 die Durchschnittsgeschwindigkeit ab $t = 4 s$ für $Δt = 1 s$ und für $Δt = 0,1 s$. <i>Kontrollergebnis für Δt = 1 s: 17,25 m/s</i>", p:2, h:["Einsetzen in $\\bar v = 24 − 1,5 · t − 0,75 · Δt$."],
           f:[{t:"$Δt = 1 s$", a:17.25, tol:0.02, u:"m/s"},{t:"$Δt = 0,1 s$", a:17.925, tol:0.02, u:"m/s"}], sol:"$\\bar v = 24 − 6 − 0,75 = \\boldsymbol{17,25 m/s}$; $\\bar v = 24 − 6 − 0,075 = \\boldsymbol{17,925 m/s}$"},
@@ -1534,8 +1534,8 @@ const U = {
         {nr:"d)", q:"Begründe, warum die senkrechten Kanten im Diagramm nicht der Wirklichkeit entsprechen.", p:1, h:["Wie lange würde die Geschwindigkeitsänderung an einer senkrechten Kante dauern?"],
           sol:"An einer senkrechten Kante würde sich die Geschwindigkeit in <b>null Sekunden</b> ändern. Das ist unmöglich; jedes Fahrzeug braucht zum Anfahren und Bremsen eine gewisse Zeit. In Wirklichkeit sind die Übergänge schräg."}
       ]},
-    m5:{type:"ueb", tag:"Stufe 2 · zu LE 2.1c · Skript", title:"Vom s(t)- zum v(t)-Diagramm",
-      intro:"Dieselbe Autofahrt wie in der Aufgabe „Autofahrt und Motorrad im s(t)-Diagramm“ (Skript „Aufgaben zu den Zeit-Diagrammen“, Aufgabe 4). Fahr mit der Maus bzw. dem Finger über das Diagramm, um Werte abzulesen.", fig:`<div class="figure"><div class="sim kop"><div id="fig-m5"></div></div></div>`,
+    m5:{type:"ueb", tag:"Stufe 2 · zu LE 2.1c", title:"Vom s(t)- zum v(t)-Diagramm",
+      intro:"Dieselbe Autofahrt wie in der Aufgabe „Autofahrt und Motorrad im s(t)-Diagramm“. Fahr mit der Maus bzw. dem Finger über das Diagramm, um Werte abzulesen.", fig:`<div class="figure"><div class="sim kop"><div id="fig-m5"></div></div></div>`,
       parts:[
         {nr:"a)", q:"Bestimme aus dem s(t)-Diagramm das v(t)-Diagramm: Gib die Geschwindigkeit in jedem geraden Abschnitt an.", p:3, h:["Für jedes gerade Stück ein Steigungsdreieck: $v = Δs/Δt$.","Ecken der Kurve: (0|0), (10|100), (20|170), (40|230), (50|300), (70|430), (80|430), (110|640) in s bzw. m.","Das waagrechte Stück von 70 s bis 80 s ergibt $v = 0$."],
           f:[{t:"0–10 s", a:10, u:"m/s"},{t:"10–20 s", a:7, u:"m/s"},{t:"20–40 s", a:3, u:"m/s"},{t:"40–50 s", a:7, u:"m/s"},{t:"50–70 s", a:6.5, u:"m/s"},{t:"80–110 s", a:7, u:"m/s"}],
@@ -1612,7 +1612,7 @@ const U = {
         {nr:"d)", q:"Berechne, wann A und wann B an C vorbeifahren.", p:2, h:["Ort von C einsetzen: $s_A(t) = 60 m$ bzw. $s_B(t) = 60 m$."],
           f:[{t:"A bei C", a:25, u:"s"},{t:"B bei C", a:10, u:"s"}], sol:"A: $4t − 40 = 60$ ⇒ $\\boldsymbol{t = 25 s}$ · B: $−6t + 120 = 60$ ⇒ $\\boldsymbol{t = 10 s}$"}
       ]},
-    m7:{type:"ueb", tag:"Stufe 2 · zu LE 2.1d · Skript", title:"Züge: ortsfestes und mitbewegtes Koordinatensystem",
+    m7:{type:"ueb", tag:"Stufe 2 · zu LE 2.1d", title:"Züge: ortsfestes und mitbewegtes Koordinatensystem",
       intro:"Zwei Züge fahren auf parallelen Gleisen mit unterschiedlichen Geschwindigkeiten (Zug 1: 72 km/h, Zug 2: 108 km/h) in dieselbe Richtung. Zu Beobachtungsbeginn befindet sich der schnellere Zug 2 50 m hinter dem langsameren Zug 1 (von Zugspitze zu Zugspitze gemessen).", fig:`<div class="figure"><div id="fig-m7"></div></div>`,
       parts:[
         {nr:"a)", q:"Wähle ein ortsfestes Koordinatensystem mit dem Ursprung an der Spitze von Zug 1 zu Beobachtungsbeginn. Stelle die Bewegungsgleichungen beider Züge auf und zeichne das $s(t)$-Diagramm für die ersten 6 s.", p:2, h:["Geschwindigkeiten in m/s: durch 3,6.","Zug 2 startet hinter dem Ursprung: $s_0$ negativ."],
@@ -2268,7 +2268,7 @@ window.LM_ZX = {
     return L.join("\n");
   }
 };
-/* erst nach dem ganzen Skript bauen: gfx_<u>.js (LM_FIG) wird nach zusatz.js eingebunden */
+/* */
 queueMicrotask(() => { build(); E.renderTabs(); });
 })();
 
@@ -2387,23 +2387,14 @@ function dim(p, x1, y1, x2, y2, txt, col="var(--ink)", off=-6){
 window.KIN = { car, truck, ftf, road, scale, tacho, arrow, dim, T, add, f, paints };
 })();
 
-/* ============ Bewegungen mit Beschleunigung (window.KIN.BEW) ============
-   v0.1 (17.11.2026) für LE 2.2a/2.2b und Übungen 2.2. Jede Bewegung ist {A(t), V(t), S(t), T}: Beschleunigung, Geschwindigkeit, Ort.
-   ideal(a, v0)        konstante Beschleunigung ab t = 0 (wie im Video, idealisiert); beim Bremsen bleibt das Fahrzeug bei v = 0 stehen.
-   real(a0, vmax, v0)  realer Verlauf mit Luftwiderstand (vereinfacht): a = a0 · (vmax − v)/(vmax − v0) ⇒ v = vmax − (vmax − v0) · e^(−k·t).
-   MOTO, FLUG          Skript-Aufgabe „Beschleunigung“ (Motorrad: a kubisch in 35 s − t mit v(10) = 40,5, v(20) = 60,5, v(35) = 70 m/s;
-                       Flugzeug: a = α·(80 − t) + (80 − t)²/14400, v(35) = 70, v(80) = 100 m/s).
-   AUTOREAL            Auto, realer Verlauf aus LE 2.2a (a0 = 2,8 m/s², vmax = 50 m/s; 0–100 km/h in ≈ 15 s).
-   stufen(K, w)        Beschleunigung aus Stufen K = [[t, a], …] (ab t gilt a); Übergänge glatt (Breite w, symmetrisch um t, darum
-                       bleibt die Fläche a·Δt jeder Stufe exakt erhalten; Pkw-typisch kein Sprung in a).
-   ausA(A, o)          Geschwindigkeit und Ort durch numerische Integration (Simpson, Schritt 0,01 s) aus a(t); o = {T, v0, s0}. */
+/* */
 (function(){
 "use strict";
 function ideal(a, v0=0){ const ts = a < 0 ? -v0/a : Infinity;
   return {A:t => (t >= 0 && t < ts) ? a : 0, V:t => Math.max(0, v0 + a*Math.min(Math.max(t,0), ts)), S:t => { const u = Math.min(Math.max(t,0), ts); return v0*u + a*u*u/2; }, T:Infinity}; }
 function real(a0, vmax, v0=0){ const D = vmax - v0, k = a0/D;
   return {V:t => vmax - D*Math.exp(-k*t), A:t => a0*Math.exp(-k*t), S:t => vmax*t - D*(1 - Math.exp(-k*t))/k, T:Infinity}; }
-/* Motorrad der Skript-Aufgabe: a(t) = α·u + β·u² + γ·u³, u = 35 s − t (glatt, a(35 s) = 0) */
+/* */
 const MA = 0.08813015873015875, MB = -0.0014857142857142892, MG = 9.93015873015874e-05;
 const MGf = u => MA*u*u/2 + MB*u*u*u/3 + MG*u*u*u*u/4, MH = u => MA*u*u*u/6 + MB*u*u*u*u/12 + MG*Math.pow(u,5)/20;
 const MOTO = {V:t => t >= 35 ? 70 : 70 - MGf(35 - Math.max(0, t)), A:t => t >= 35 ? 0 : (u => MA*u + MB*u*u + MG*u*u*u)(35 - Math.max(0, t)),
@@ -2435,16 +2426,7 @@ function ausA(A, o={}){
 Object.assign(window.KIN = window.KIN || {}, {BEW:{ideal, real, MOTO, FLUG, AUTOREAL, stufen, ausA, sm}});
 })();
 
-/* ============ s(t)-Diagramme Kinematik (window.KIN.diag, KIN.profil, KIN.SEG11, KIN.SEG13) ============
-   v0.1 (17.11.2026) für LE 2.1b Zeit-Weg-Diagramm und Übungen 2.1.
-   KIN.diag(host, o) zeichnet ein leeres Diagramm (Gitter, Achsen, Beschriftung) und gibt Hilfen zurück:
-     o = {w,h, L,R,T,B (Zeichenfläche), t:[min,max,step,labelStep], s:[min,max,step,labelStep], ft, fs (Achsbeschriftung),
-          tTitle, sTitle, aria, cross:{fx,fy} (Fadenkreuz; Kurven über d.curves)}
-     → {svg, defs, X(t), Y(s), layer(), curves (Array für das Fadenkreuz), clip}
-   KIN.profil(knoten) baut aus Geschwindigkeitsknoten [[t, v], …] (stückweise linear) eine Bewegung: {V(t), S(t), T}.
-   KIN.SEG11 = Abschnitt Marker (11) → (12), 15:02:00–15:03:00, „möglicher realer Verlauf“ wie im Video „Zeit-Weg-Diagramm“:
-     900 m in 60 s (15 m/s), um 15:02:25 Uhr 30 m/s (Tangente, Hilfsdreieck 3 s → 90 m), 15:02:25–15:02:30 100 m (20 m/s).
-   KIN.SEG13 = Abschnitt Marker (13) → (14), 15:04:00–15:05:00 (Skript-Aufgabe „Zeit-Weg-Diagramm“, 100 km/h erlaubt): 1650 m, 0–12 s konstant 20 m/s. */
+/* */
 (function(){
 "use strict";
 const {el} = LM.G;
@@ -2737,11 +2719,7 @@ function ksxy(p, x0, y0, lx, ly, col="var(--ink)", lab=["x", "y"]){
 Object.assign(window.KIN = window.KIN || {}, {FALL, WURF, WWURF, koerper, vszene, baum, turm, brunnen, roehre, massband, ksachse, bruecke, wszene, sockel, ksxy});
 })();
 
-/* ============ GPS-Fahrt durch Karlsruhe (window.KIN.gps) ============
-   Übernommen aus der Lernplattform (widgets-p11.js, gpsFahrt; Karte a11-karte-grund.svg, Strecke GPS_ROUTE, Fahrprofil GPS_KN).
-   Daten wie Skript „Physik Aufgaben Teil I“, Aufgabe „Bewegung“, und Video „Geschwindigkeit“: Marker (4)…(16), 14:55–15:07 Uhr,
-   Kilometerstand 120 m … 9660 m (jede volle Minute exakt). Ampeln bei Marker (7) und (15), Kreisverkehr zwischen (11) und (12).
-   KIN.gps(host, ctrl, {tabelle:true}) zeichnet Karte + Steuerung; gibt {profil, S, uhr} zurück. KIN.GPS_S = Kilometerstände. */
+/* */
 (function(){
 "use strict";
 const GPS_ROUTE = [[41.9,170.1],[41.2,167.1],[39.8,162.6],[38.9,157.7],[39.9,153.4],[44.1,150.8],[53.4,150.9],[66.8,153.2],[81.6,155.9],[95.0,157.1],[104.4,155.2],[108.7,149.7],[109.8,141.5],[109.2,131.7],[108.1,121.0],[108.0,110.2],[109.0,98.5],[110.1,85.1],[111.2,71.6],[112.3,59.5],[113.4,50.4],[114.1,44.8],[114.6,41.7],[115.1,40.3],[116.1,39.5],[117.9,38.7],[118.5,37.9],[117.7,37.8],[118.5,38.0],[124.0,38.2],[137.2,38.2],[161.8,38.2],[195.6,38.2],[233.4,38.1],[270.0,37.7],[300.2,36.9],[323.1,35.0],[342.3,32.1],[358.9,29.2],[374.2,27.2],[389.2,27.0],[403.2,28.8],[415.3,32.1],[426.9,36.4],[439.2,41.4],[453.6,46.8],[471.6,52.4],[492.2,58.6],[513.3,65.4],[532.7,72.8],[548.1,81.0],[558.6,90.8],[565.6,102.3],[570.6,114.0],[575.1,124.6],[580.5,132.8],[587.3,137.6],[594.5,140.1],[601.5,141.6],[607.5,143.2],[612.0,146.2],[615.1,151.1],[617.3,156.7],[618.3,162.9],[617.8,169.3],[615.6,175.5],[610.9,182.0],[604.0,189.0],[595.8,195.9],[587.6,202.1],[580.5,207.0],[576.2,209.9],[574.0,211.2],[571.2,212.0],[565.3,213.3],[553.5,216.0],[533.2,220.6],[506.0,226.2],[476.2,232.6],[447.9,239.1],[425.2,245.2],[409.4,251.1],[397.5,257.1],[387.9,263.0],[379.0,268.8],[369.0,274.5],[358.4,280.2],[348.3,285.8],[338.1,291.3],[327.2,296.6],[315.0,301.5],[300.7,306.3],[284.6,311.1],[268.1,315.5],[252.3,319.2],[238.5,321.8],[227.3,323.1],[217.9,323.4],[209.4,322.9],[200.8,321.9],[191.2,320.4],[180.5,318.6],[169.3,316.2],[157.8,313.3],[146.2,309.9],[135.0,306.0],[123.6,301.5],[112.0,296.3],[100.6,290.7],[90.1,284.9],[81.0,279.0],[73.1,273.0],[65.9,266.7],[60.0,260.3],[55.6,253.9],[53.1,247.5],[53.2,240.8],[55.6,233.6],[59.5,226.7],[63.7,220.6],[67.5,216.0],[70.3,213.1],[72.6,211.5],[75.3,210.9],[79.4,211.0],[85.5,211.5],[95.3,212.9],[108.1,215.2],[121.7,218.0],[133.9,220.6],[142.2,222.3],[142.2,222.3]];
@@ -3075,11 +3053,7 @@ function vpf(p, x1, y1, x2, y2, col, lab, o={}){
 Object.assign(window.KIN = window.KIN || {}, {fluss, boot, person, vpf, subs});
 })();
 
-/* ============ Diagramme Übungen 2.1 (v0.1, 17.11.2026, zu LE 2.1b) ============
-   fig-g4 (drei Fahrzeuge, Geraden) · fig-m4 (Autofahrt, Skript „Aufgaben zu den Zeit-Diagrammen“, Aufgabe 4, s(t)-Teil)
-   fig-p4 (Gabelstapler mit Tangente bei t = 50 s). Alle mit Fadenkreuz zum Ablesen (lib_kin_diag.js).
-   v0.2 (17.11.2026, zu LE 2.1c): fig-g7 (Gabelstapler v(t)-Treppe) · fig-m5 (wie fig-m4) · fig-m6 (Radfahrer, Kästchen 5 s × 1 m/s) · fig-p5 (Straßenbahn) · fig-p6 (Testfahrt).
-   v0.3 (17.11.2026, zu LE 2.1d): fig-g9 (drei Geraden A, B, C) · fig-m7 (Züge, Skizze) · fig-p7 (Überholen, Skizze) · fig-p8 (eingleisige Strecke A–C–B). */
+/* */
 (function(){
 "use strict";
 const {diag, add, T, f} = KIN;

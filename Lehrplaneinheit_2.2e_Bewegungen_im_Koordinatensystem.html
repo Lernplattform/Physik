@@ -549,7 +549,7 @@ i.vz-sw{display:inline-block; width:14px; height:10px; border-radius:3px; margin
   <h1>Bewegungen im Koordinatensystem: Plus oder minus?</h1>
   <div class="intro">
     <p class="lead">In LE 2.2d hast du mit Beträgen gerechnet und beim Bremsen ein Minus in die Formel geschrieben. Das geht schief, sobald ein Fahrzeug <b>entgegen</b> der Achse fährt oder zwei Fahrzeuge sich begegnen. <b>Wie setzt man $s_0$, $v_0$ und $a$ richtig ein?</b></p>
-    <p>Du lernst die <b>allgemeinen Bewegungsgleichungen</b> $v(t) = a · t + v_0$ und $s(t) = \dfrac{1}{2} · a · t^2 + v_0 · t + s_0$ kennen, legst die <b>Vorzeichen</b> nach der Richtung der Koordinatenachse fest, beschreibst Bremsvorgänge auf beiden Fahrbahnen bis zur <b>Gültigkeitsgrenze</b> und berechnest, wo sich beschleunigte Fahrzeuge <b>begegnen</b> oder <b>überholen</b>. Du arbeitest mit den Beispielen aus dem Video „Koordinatensystem II“ (Ortsschild als Ursprung) und den Skript-Aufgaben „Auto und Motorrad I und II“ (Skript I, Kapitel 1.2.4.3).</p>
+    <p>Du lernst die <b>allgemeinen Bewegungsgleichungen</b> $v(t) = a · t + v_0$ und $s(t) = \dfrac{1}{2} · a · t^2 + v_0 · t + s_0$ kennen, legst die <b>Vorzeichen</b> nach der Richtung der Koordinatenachse fest, beschreibst Bremsvorgänge auf beiden Fahrbahnen bis zur <b>Gültigkeitsgrenze</b> und berechnest, wo sich beschleunigte Fahrzeuge <b>begegnen</b> oder <b>überholen</b>. Du arbeitest mit den Beispielen aus dem Video „Koordinatensystem II“ (Ortsschild als Ursprung) und zwei Aufgaben zu Auto und Motorrad.</p>
   </div>
 
   <div class="stepbox save" id="savestep">
@@ -594,7 +594,7 @@ i.vz-sw{display:inline-block; width:14px; height:10px; border-radius:3px; margin
   <details class="glossar"><summary>📖 Begriffe und Operatoren dieser Station <span class="small muted">(antippen zum Aufklappen)</span></summary><dl>
     <dt>Koordinatensystem</dt><dd>Ursprung ($s = 0$, hier das Ortsschild) und positive Richtung der Achse; dazu der Zeitnullpunkt $t = 0$ (Beginn der Beobachtung).</dd>
     <dt>Anfangsbedingungen $s_0$, $v_0$</dt><dd>Ort und Geschwindigkeit zum Zeitpunkt $t = 0$.</dd>
-    <dt>Allgemeine Bewegungsgleichungen</dt><dd>$v(t) = a · t + v_0$ und $s(t) = \dfrac{1}{2} · a · t^2 + v_0 · t + s_0$ (Skript 1.24, 1.25), gültig bei konstanter Beschleunigung $a$.</dd>
+    <dt>Allgemeine Bewegungsgleichungen</dt><dd>$v(t) = a · t + v_0$ und $s(t) = \dfrac{1}{2} · a · t^2 + v_0 · t + s_0$, gültig bei konstanter Beschleunigung $a$.</dd>
     <dt>Vektor</dt><dd>Größe mit Betrag <b>und Richtung</b>, als Pfeil gezeichnet (Ort, Geschwindigkeit, Beschleunigung). Auf einer Geraden steckt die Richtung im Vorzeichen.</dd>
     <dt>Vorzeichenregel</dt><dd>Pfeil in positive Achsenrichtung → Wert positiv einsetzen; Pfeil entgegen → negativ.</dd>
     <dt>Stelle auf (Prüfung: „Stellen Sie … auf“)</dt><dd>Eine Gleichung mit den gegebenen Werten (mit Vorzeichen) hinschreiben.</dd>
@@ -613,7 +613,7 @@ i.vz-sw{display:inline-block; width:14px; height:10px; border-radius:3px; margin
     <div class="figure lfig"><div id="fig-l-ks1"></div><p class="small muted">Abb. 1: Video, Beispiel 1, bei $t = 0$. Unter dem Maßband die drei Vektoren als Pfeile: $s_0$ vom Ursprung zum Auto (rot), $v_0$ (blau) und $a$ (grün) in Fahrtrichtung. Alle zeigen in Achsenrichtung, alle sind positiv.</p></div>
     <h3>Anfangswert plus Änderung</h3>
     <p>Aus LE 2.2d kennst du die Formeln für Geschwindigkeit und Strecke mit Anfangsgeschwindigkeit. Für den <b>Ort</b> muss man die zurückgelegte Strecke $Δs = \dfrac{1}{2} · a · t^2 + v_0 · t$ nur noch zur Anfangsposition $s_0$ addieren. So erhält man die <b>allgemeinen Bewegungsgleichungen</b>:</p>
-    <div class="fbox fl"><p class="fcap">Allgemeine Bewegungsgleichungen (Skript 1.23–1.25)</p>$$v(t) = a · t + v_0$$$$s(t) = \frac{1}{2} · a · t^2 + v_0 · t + s_0$$<p class="fnote">Gültig, solange $a$ konstant ist. $s_0$ und $v_0$ sind die Werte bei $t = 0$. Beispiel 1: $s(10 s) = 100 m + 100 m + 100 m = 300 m$, $v(10 s) = 20 m/s + 10 m/s = 30 m/s$.</p></div>
+    <div class="fbox fl"><p class="fcap">Allgemeine Bewegungsgleichungen</p>$$v(t) = a · t + v_0$$$$s(t) = \frac{1}{2} · a · t^2 + v_0 · t + s_0$$<p class="fnote">Gültig, solange $a$ konstant ist. $s_0$ und $v_0$ sind die Werte bei $t = 0$. Beispiel 1: $s(10 s) = 100 m + 100 m + 100 m = 300 m$, $v(10 s) = 20 m/s + 10 m/s = 30 m/s$.</p></div>
     <div class="figure lfig"><div id="fig-l-st1"></div><p class="small muted">Abb. 2: $s(t)$-Diagramm zu Beispiel 1: Die Parabel beginnt bei $s_0 = 100 m$ (nicht im Ursprung) mit der Steigung $v_0 = 10 m/s$ und wird immer steiler. Nach 10 s: 300 m vom Ortsschild.</p></div>
     <h3>Beim Bremsen zeigt der Pfeil zurück</h3>
     <p>Im zweiten Teil des Videos startet das Auto wieder bei 100 m, jetzt aber mit $v_0 = 30 m/s$, und <b>bremst</b> mit $2 m/s²$. Damit es langsamer wird, muss der Beschleunigungspfeil <b>gegen</b> die Fahrtrichtung zeigen, also gegen die Achse. Darum wird $a = −2 m/s²$ eingesetzt: $s(t) = −1 m/s² \cdot t^2 + 30 m/s \cdot t + 100 m$. Nach 10 s ist das Auto bei 300 m und hat noch 10 m/s, nach <b>15 s</b> steht es bei <b>325 m</b>. Die Parabel ist jetzt <b>nach unten geöffnet</b> und läuft beim Stillstand waagrecht aus.</p>
@@ -716,7 +716,7 @@ i.vz-sw{display:inline-block; width:14px; height:10px; border-radius:3px; margin
     <p>Sind die Beschleunigungen verschieden, bleibt ein Term mit $t^2$. Man bringt alles auf eine Seite und löst $A · t^2 + B · t + C = 0$ mit der Lösungsformel. Es gibt dann <b>zwei, eine oder keine</b> Lösung. Jede Lösung muss man prüfen:</p>
     <ul>
       <li>Liegt sie <b>nach dem Stillstand</b> eines bremsenden Fahrzeugs, ist sie nicht sinnvoll (die Gleichung gilt dort nicht mehr).</li>
-      <li>Ist sie <b>negativ</b>, liegt sie <b>vor</b> dem Beobachtungsbeginn. Sie ist nur sinnvoll, wenn beide Fahrzeuge damals schon so fuhren (Skript-Aufgabe „Auto und Motorrad II“).</li>
+      <li>Ist sie <b>negativ</b>, liegt sie <b>vor</b> dem Beobachtungsbeginn. Sie ist nur sinnvoll, wenn beide Fahrzeuge damals schon so fuhren.</li>
       <li>Wer überholt wen? Das sagt der Vergleich der Geschwindigkeiten zum Treffzeitpunkt.</li>
     </ul>
   </div>
@@ -727,8 +727,8 @@ i.vz-sw{display:inline-block; width:14px; height:10px; border-radius:3px; margin
     <p class="question"><b>Probier aus:</b> (1) Wähle „Video-Autos“ und spiel ab: Wann und wo begegnen sie sich? (2) Wähle „Auto und Motorrad I“: Wann begegnen sie sich, und warum zählt die zweite Lösung nicht? (3) Wähle „Auto und Motorrad II“ und zieh die Zeit auch in den negativen Bereich. (4) Wähle „Überholvorgang“: Wann ist der Überholer 40 m vorn? (5) Stell eigene Werte ein.</p>
   </div>
   <div class="input">
-    <p class="tag">Skript-Aufgaben „Auto und Motorrad I“ und „Auto und Motorrad II“</p>
-    <p>Zwei Aufgaben aus deinem Aufgabenheft. Arbeite immer gleich: <b>(1)</b> Skizze mit Koordinatensystem und den drei Pfeilen je Fahrzeug, <b>(2)</b> Werte mit Vorzeichen, <b>(3)</b> Bewegungsgleichungen aufstellen, <b>(4)</b> rechnen, <b>(5)</b> Lösung auf Sinn prüfen. Die Simulation „Begegnen und Überholen“ enthält beide Aufgaben zum Kontrollieren.</p>
+    <p class="tag">Aufgaben „Auto und Motorrad I“ und „Auto und Motorrad II“</p>
+    <p>Zwei zusammenhängende Aufgaben. Arbeite immer gleich: <b>(1)</b> Skizze mit Koordinatensystem und den drei Pfeilen je Fahrzeug, <b>(2)</b> Werte mit Vorzeichen, <b>(3)</b> Bewegungsgleichungen aufstellen, <b>(4)</b> rechnen, <b>(5)</b> Lösung auf Sinn prüfen. Die Simulation „Begegnen und Überholen“ enthält beide Aufgaben zum Kontrollieren.</p>
   </div>
   <div id="task-e7"></div>
   <div id="task-e8"></div>
@@ -1455,20 +1455,7 @@ return { SaveKit, Steps, Merke, ZxClock, G:{el, lin, rad, shadow, MAT, svgRoot, 
 
 </script>
 <script>
-/* LE 2.2e Bewegungen im Koordinatensystem (v0.1, 17.11.2026). Aufbau nach Skript I 1.2.4.3 (allgemeine Bewegungsgleichungen (1.23)–(1.25):
-   a = konstant, v(t) = a·t + v₀, s(t) = ½·a·t² + v₀·t + s₀; Vorzeichen von s₀, v₀, a nach der Koordinatenrichtung; Spezialfälle).
-   Beispiele und Zahlen wie im Video „Koordinatensystem II“ (Ortsschild = Ursprung, Achse in Fahrtrichtung des Autos):
-   Beispiel 1: s₀ = 100 m, v₀ = 10 m/s, a = 2 m/s² → t = 10 s: s = 300 m, v = 30 m/s.
-   Beispiel 1b (Abbremsen): s₀ = 100 m, v₀ = 30 m/s, a = −2 m/s² → 10 s: 300 m, 10 m/s; 15 s: 325 m, v = 0 (Stillstand);
-     Gleichung über den Stillstand hinaus: 18 s → 316 m, −6 m/s; 35 s → −75 m, −40 m/s (Gültigkeitsgrenze, „Rückwärtsgang“).
-   Beispiel 2 (Gegenfahrbahn): s₀ = 400 m, v₀ = −30 m/s, a = +2 m/s² (Verzögerung, trotzdem positiv) → Stillstand nach 15 s bei 175 m.
-   Spezialfall a = 0: v = v₀ = −30 m/s, s = −30 m/s·t + 400 m (Gerade, gleichförmig).
-   Problemstellung: Klaus (wie 2.2a–2.2d) auf der Gegenfahrbahn wie Beispiel 2, Haltelinie bei 170 m; er setzt v₀ = +30 m/s, a = −2 m/s² („Bremsen ist negativ“).
-   Erarbeitung (Skript, Physik Aufgaben Teil I 1.11): „Auto und Motorrad I“ a–j (Ursprung Ortsschild, Achse nach rechts; Auto 100 m, 15 m/s, 1,5 m/s²;
-     Motorrad 200 m, −30 m/s, +2 m/s²; 21 m/s/172 m, 6 s/217 m, 10 s/108 km/h, −22 m/s/96 m, 3 s/119 m, −10 m/s, 2,25 s/137 m),
-     „Auto und Motorrad II“ (Auto 100 m, 25 m/s, −1 m/s²; Motorrad −40 m, 15 m/s, 2 m/s²; 6,4 s, 11,4 s, −3,7 s, −6,4 s, −96,3 m/−115,6 m, 3,3 s, 13,6 s/347 m, −6,9 s/−96 m).
-   Übung: „Autos im Stau“ (7,5 m; 10 s, 20/22 m/s), „Überholvorgang“ (10 s, 400 m), beide Skript.
-   Musterbeispiel Begegnung (eigene Kombination der Videowerte): Auto 100 m, 10 m/s, 2 m/s² und Gegenfahrbahn 400 m, −30 m/s, 2 m/s² → 7,5 s, 231,25 m. */
+/* */
 const U = {
   id:"lpe-2.2e", key:"lernmodul-ph-2.2e-v1",
   title:"LE 2.2e Bewegungen im Koordinatensystem",
@@ -1477,14 +1464,14 @@ const U = {
   plan:[
     ["s1","Vorzeichen","5–30 Min.","Lesetext, allgemeine Bewegungsgleichungen, Ortsschild als Ursprung (Video: 100 m, 10 m/s, 2 m/s²; Abbremsen mit −2 m/s²), Vektoren s₀, v₀, a und ihre Vorzeichen, Straße mit wählbarem Ursprung und Richtung + s/v/a, Vorzeichen-Trainer"],
     ["s2","Bremsen im Koordinatensystem","30–52 Min.","Gegenfahrbahn (v₀ = −30 m/s, a = +2 m/s²), Stillstand und Gültigkeitsgrenze (18 s: 316 m, −6 m/s), Spezialfall a = 0, Simulation „über den Stillstand hinaus“, Zeige-Aufgabe, Diskussion"],
-    ["s3","Begegnen und Überholen","52–78 Min.","Gleichsetzen, quadratische Gleichung, sinnvolle Lösungen, Simulation Begegnen/Überholen, Skript-Aufgaben Auto und Motorrad I und II (Erarbeitung)"],
+    ["s3","Begegnen und Überholen","52–78 Min.","Gleichsetzen, quadratische Gleichung, sinnvolle Lösungen, Simulation Begegnen/Überholen, Anwendungsaufgabe (Erarbeitung)"],
     ["s4","Kurze Übung","78–86 Min.","Autos im Stau, Überholvorgang (Zettel und Stift)"],
     ["s5","Quiz und Lösung","86–90 Min.","Quiz, Problemstellung beantworten, Das Wichtigste"]
   ],
   merke:{title:"Bewegungen im Koordinatensystem",
     items:[
       ["Koordinatensystem zuerst","Ursprung ($s = 0$), positive Richtung und Zeitnullpunkt ($t = 0$) festlegen und in die Skizze einzeichnen. Im Video: Ursprung am Ortsschild."],
-      ["Allgemeine Bewegungsgleichungen","Für konstante Beschleunigung: $v(t) = a · t + v_0$ und $s(t) = \\dfrac{1}{2} · a · t^2 + v_0 · t + s_0$ (Skript 1.24, 1.25). $s_0$, $v_0$ = Anfangsbedingungen bei $t = 0$."],
+      ["Allgemeine Bewegungsgleichungen","Für konstante Beschleunigung: $v(t) = a · t + v_0$ und $s(t) = \\dfrac{1}{2} · a · t^2 + v_0 · t + s_0$. $s_0$, $v_0$ = Anfangsbedingungen bei $t = 0$."],
       ["Vorzeichen","$s_0$, $v_0$ und $a$ sind Vektoren: Zeigt der Pfeil in die positive Koordinatenrichtung, wird der Wert <b>positiv</b> eingesetzt, sonst <b>negativ</b>."],
       ["Bremsen ≠ negativ","Schneller: $a$ und $v_0$ haben <b>gleiche</b> Vorzeichen. Langsamer: <b>verschiedene</b> Vorzeichen. Ob $a$ dabei negativ ist, hängt nur von der Richtung der Achse ab (Gegenfahrbahn: $a = +2 m/s²$)."],
       ["Stillstand","$v = 0$ ⇒ $t_S = −\\dfrac{v_0}{a}$, Ort $s_S = s_0 − \\dfrac{v_0^2}{2a}$. Video: 15 s, 325 m bzw. 175 m."],
@@ -1576,7 +1563,7 @@ const U = {
         {t:"„Die Gleichungen gelten auch nach dem Stillstand weiter.“", f:true, e:"Danach steht das Fahrzeug; die Gleichung würde es rückwärts fahren lassen."},
         {t:"„Ein negativer Ort bedeutet, dass das Fahrzeug rückwärts fährt.“", f:true, e:"Negativer Ort = auf der anderen Seite des Ursprungs; die Fahrtrichtung steckt in $v$."}
       ]},
-    e7:{type:"toggle", tag:"Erarbeitung 7 · Skript-Aufgabe „Auto und Motorrad I“ a)", title:"Anfangsvektoren eintragen", intro:"Ursprung am Ortsschild, positive Richtung nach rechts (wie in der Skizze der Skript-Aufgabe). Das Auto ist bei $t = 0$ 100 m hinter dem Ortsschild, fährt mit 15 m/s nach rechts und beschleunigt mit $1,5 m/s²$. Das Motorrad ist 200 m vom Ortsschild entfernt, fährt auf der Gegenfahrbahn mit 30 m/s nach links und bremst mit $2 m/s²$. In welche Richtung zeigen die Pfeile? Kontrolliere mit der Simulation „Begegnen und Überholen“.",
+    e7:{type:"toggle", tag:"Erarbeitung 7", title:"Anfangsvektoren eintragen", intro:"Ursprung am Ortsschild, positive Richtung nach rechts. Das Auto ist bei $t = 0$ 100 m hinter dem Ortsschild, fährt mit 15 m/s nach rechts und beschleunigt mit $1,5 m/s²$. Das Motorrad ist 200 m vom Ortsschild entfernt, fährt auf der Gegenfahrbahn mit 30 m/s nach links und bremst mit $2 m/s²$. In welche Richtung zeigen die Pfeile? Kontrolliere mit der Simulation „Begegnen und Überholen“.",
       opts:["→ positiv","← negativ"],
       hint:["$s_0$: Pfeil vom Ortsschild zum Fahrzeug.","Beschleunigt: $a$ in Fahrtrichtung. Bremst: $a$ gegen die Fahrtrichtung."],
       items:[
@@ -1587,7 +1574,7 @@ const U = {
         {t:"Motorrad: $v_0$", a:1, e:"$v_0 = −30 m/s$"},
         {t:"Motorrad: $a$", a:0, e:"$a = +2 m/s²$ (Verzögerung gegen die Fahrtrichtung)"}
       ]},
-    e8:{type:"num", tag:"Erarbeitung 8 · Skript-Aufgabe „Auto und Motorrad I“ b)–e)", title:"Das Auto", intro:"Stell die Bewegungsgleichungen des Autos auf: $v_A(t) = 1,5 m/s² \\cdot t + 15 m/s$, $s_A(t) = 0,75 m/s² \\cdot t^2 + 15 m/s \\cdot t + 100 m$. Rechne dann: (c) Geschwindigkeit und Ort nach 4 s, (d) wann und wo hat das Auto 24 m/s erreicht? (e) 325 m nach dem Ortsschild steht ein Blitzer: Mit welcher Geschwindigkeit wird das Auto gemessen?",
+    e8:{type:"num", tag:"Erarbeitung 8", title:"Das Auto", intro:"Stell die Bewegungsgleichungen des Autos auf: $v_A(t) = 1,5 m/s² \\cdot t + 15 m/s$, $s_A(t) = 0,75 m/s² \\cdot t^2 + 15 m/s \\cdot t + 100 m$. Rechne dann: (c) Geschwindigkeit und Ort nach 4 s, (d) wann und wo hat das Auto 24 m/s erreicht? (e) 325 m nach dem Ortsschild steht ein Blitzer: Mit welcher Geschwindigkeit wird das Auto gemessen?",
       hint:["(d) Erst $v_A(t) = 24 m/s$ nach $t$ auflösen, dann $t$ in $s_A(t)$ einsetzen.","(e) $s_A(t) = 325 m$ ergibt eine quadratische Gleichung: $0,75 · t^2 + 15 · t − 225 = 0$, geteilt durch 0,75: $t^2 + 20 · t − 300 = 0$.","Nur die positive Lösung ist sinnvoll; Ergebnis in km/h mal 3,6."],
       items:[
         {t:"(c) $v_A(4 s)$", a:21, tol:0.2, u:"m/s", w:"$6 m/s + 15 m/s = 21 m/s$"},
@@ -1597,7 +1584,7 @@ const U = {
         {t:"(e) Zeitpunkt am Blitzer", a:10, tol:0.1, u:"s", w:"$t^2 + 20 · t − 300 = 0$ ⇒ $t = −10 + \\sqrt{100 + 300} = 10 s$"},
         {t:"(e) gemessene Geschwindigkeit", a:108, tol:1, u:"km/h", w:"$v_A(10 s) = 30 m/s = 108 km/h$"}
       ]},
-    e9:{type:"num", tag:"Erarbeitung 9 · Skript-Aufgabe „Auto und Motorrad I“ f)–j)", title:"Das Motorrad und die Begegnung", intro:"Stell die Bewegungsgleichungen des Motorrads im selben Koordinatensystem auf: $v_M(t) = 2 m/s² \\cdot t − 30 m/s$, $s_M(t) = 1 m/s² \\cdot t^2 − 30 m/s \\cdot t + 200 m$. Rechne: (g) Geschwindigkeit und Ort nach 4 s, (h) wann und wo fährt das Motorrad nur noch mit dem Betrag 24 m/s? (i) Mit welcher Geschwindigkeit passiert es das Ortsschild? (j) Wann und wo begegnen sich Auto und Motorrad? Vergleiche mit dem Musterbeispiel und der Simulation.",
+    e9:{type:"num", tag:"Erarbeitung 9", title:"Das Motorrad und die Begegnung", intro:"Stell die Bewegungsgleichungen des Motorrads im selben Koordinatensystem auf: $v_M(t) = 2 m/s² \\cdot t − 30 m/s$, $s_M(t) = 1 m/s² \\cdot t^2 − 30 m/s \\cdot t + 200 m$. Rechne: (g) Geschwindigkeit und Ort nach 4 s, (h) wann und wo fährt das Motorrad nur noch mit dem Betrag 24 m/s? (i) Mit welcher Geschwindigkeit passiert es das Ortsschild? (j) Wann und wo begegnen sich Auto und Motorrad? Vergleiche mit dem Musterbeispiel und der Simulation.",
       hint:["(h) Das Motorrad fährt nach links: $v_M = −24 m/s$ einsetzen. (i) $s_M(t) = 0$: $t^2 − 30 · t + 200 = 0$; die kleinere Lösung ist die erste Durchfahrt.","(j) $s_A(t) = s_M(t)$: alles auf eine Seite bringen: $0,25 · t^2 − 45 · t + 100 = 0$.","(j) Lösungsformel; die zweite Lösung (≈ 178 s) liegt weit nach dem Stillstand des Motorrads (15 s) und ist darum nicht sinnvoll."],
       items:[
         {t:"(g) $v_M(4 s)$", a:-22, tol:0.2, u:"m/s", w:"$8 m/s − 30 m/s = −22 m/s$"},
@@ -1606,9 +1593,9 @@ const U = {
         {t:"(h) Ort dabei", a:119, tol:1, u:"m", w:"$9 m − 90 m + 200 m = 119 m$"},
         {t:"(i) Geschwindigkeit am Ortsschild", a:-10, tol:0.15, u:"m/s", w:"$t^2 − 30 · t + 200 = 0$ ⇒ $t = 10 s$ (die zweite Lösung 20 s liegt nach dem Stillstand); $v_M = 20 m/s − 30 m/s = −10 m/s$ (36 km/h)"},
         {t:"(j) Zeitpunkt der Begegnung", a:2.25, tol:0.03, u:"s", w:"$t = \\dfrac{45 − \\sqrt{2025 − 100}}{0,5} ≈ 2,25 s$"},
-        {t:"(j) Ort der Begegnung", a:137.5, tol:1, u:"m", w:"$s_A(2,25 s) = 3,8 m + 33,8 m + 100 m ≈ 137,5 m$ (Skript: 137 m)"}
+        {t:"(j) Ort der Begegnung", a:137.5, tol:1, u:"m", w:"$s_A(2,25 s) = 3,8 m + 33,8 m + 100 m ≈ 137,5 m$"}
       ]},
-    e10:{type:"num", tag:"Erarbeitung 10 · Stufe 3 · Skript-Aufgabe „Auto und Motorrad II“", title:"Zwei Fahrzeuge auf der Bundesstraße",
+    e10:{type:"num", tag:"Erarbeitung 10 · Stufe 3", title:"Zwei Fahrzeuge auf der Bundesstraße",
       fig:`<div class="figure"><div id="fig-am2"></div><p class="small muted">Skizze bei $t = 0$ (eigene Zeichnung, nicht maßstäblich): Ursprung am Ortsausgangsschild, Achse nach Norden (in der Zeichnung nach rechts).</p></div>`,
       intro:"Ein Auto wird bei $t = 0$ am Tempolimitschild (100 m nach dem Ortsausgangsschild) beobachtet: 90 km/h nach Norden, konstante Verzögerung $1 m/s²$. Ein Motorrad ist bei $t = 0$ 40 m vor dem Ortsausgangsschild, fährt mit 54 km/h ebenfalls nach Norden und beschleunigt mit $2 m/s²$. Ampel bei 240 m, Baum bei 320 m, Haus 80 m vor dem Ortsausgangsschild. (a) Stelle $v(t)$ und $s(t)$ beider Fahrzeuge auf, (b) zeichne die $s(t)$-Kurven (Kontrolle: Simulation, Auswahl „Auto und Motorrad II“). Berechne dann:",
       hint:["Auto: $s_0 = 100 m$, $v_0 = 25 m/s$, $a = −1 m/s²$. Motorrad: $s_0 = −40 m$, $v_0 = 15 m/s$, $a = +2 m/s²$.","Jede Frage nach einem Ort führt auf $s(t) = $ Ort, also eine quadratische Gleichung; die Lösungsformel liefert zwei Werte. Negative Zeiten bedeuten „vor Beobachtungsbeginn“.","(e) Angefahren ist das Motorrad bei $v_M = 0$. (f) $v_A(t) = v_M(t)$. (g) $s_A(t) = s_M(t)$: $1,5 · t^2 − 10 · t − 140 = 0$."],
@@ -1631,23 +1618,23 @@ const U = {
           a:["falsch"], h:["Was bedeutet $t < 0$?","Fuhr das Motorrad bei $t = −6,9 s$ schon? Vergleiche mit (e)."],
           s:"<b>Falsch.</b> $t < 0$ heißt nur: <b>vor</b> dem Beobachtungsbeginn. Das Motorrad ist bei $t = −7,5 s$ bei $−96,3 m$ angefahren; bei $t = −6,9 s$ fährt es also schon (kurz nach dem Anfahren), und die Gleichungen gelten für beide Fahrzeuge. Das Auto (bei $−7,5 s$ noch bei $−115,6 m$) überholt das Motorrad dort, später ($13,6 s$, 347 m) überholt das Motorrad das Auto. Beide Lösungen sind sinnvoll. Nicht sinnvoll wäre eine Lösung vor $−7,5 s$, weil das Motorrad da noch stand."}
       ]},
-    u1:{type:"ueb", tag:"Übung 1 · Skript-Aufgabe „Autos im Stau“", title:"Der Stau löst sich auf",
+    u1:{type:"ueb", tag:"Übung 1", title:"Der Stau löst sich auf",
       intro:"Zwei Autos fahren im Stau im Abstand von 10 m mit 18 km/h hintereinander. Beim Auflösen des Staus beschleunigt das vordere Auto mit konstant $1,5 m/s²$, das hintere im selben Moment mit $1,7 m/s²$.",
       parts:[
         {nr:"a)", q:"Stelle die Bewegungsgleichungen beider Autos in einem gemeinsamen Koordinatensystem auf (Ursprung beim hinteren Auto, Achse in Fahrtrichtung).", p:2, h:["18 km/h = 5 m/s; beide haben dieselbe Anfangsgeschwindigkeit.","Das vordere Auto startet bei $s_0 = 10 m$."],
           sol:"$s_1(t) = 0,75 m/s² \\cdot t^2 + 5 m/s \\cdot t + 10 m$ (vorne) (1 P); $s_2(t) = 0,85 m/s² \\cdot t^2 + 5 m/s \\cdot t$ (hinten) (1 P)."},
         {nr:"b)", q:"Berechne den Abstand der Autos 5 s nach dem Auflösen des Staus.", p:2, h:["Abstand $Δs = s_1 − s_2$; der Term $5 m/s · t$ fällt weg."],
-          f:[{t:"Abstand", a:7.5, tol:0.1, u:"m"}], sol:"$Δs = 10 m − 0,1 m/s² \\cdot t^2 = 10 m − 2,5 m = \\boldsymbol{7,5 m}$ (Skript: 7,5 m)"},
+          f:[{t:"Abstand", a:7.5, tol:0.1, u:"m"}], sol:"$Δs = 10 m − 0,1 m/s² \\cdot t^2 = 10 m − 2,5 m = \\boldsymbol{7,5 m}$"},
         {nr:"c)", q:"Berechne, nach welcher Zeit beide Autos gleichauf sind und welche Geschwindigkeiten sie dann haben.", p:3, h:["Gleichauf: $Δs = 0$.","$v = a · t + v_0$ für beide Autos."],
           f:[{t:"$t$", a:10, tol:0.1, u:"s"},{t:"$v_1$ (vorne)", a:20, tol:0.2, u:"m/s"},{t:"$v_2$ (hinten)", a:22, tol:0.2, u:"m/s"}], sol:"$0,1 m/s² \\cdot t^2 = 10 m$ ⇒ $t = \\boldsymbol{10 s}$; $v_1 = 1,5 m/s² · 10 s + 5 m/s = \\boldsymbol{20 m/s}$, $v_2 = \\boldsymbol{22 m/s}$. (In Wirklichkeit müsste das hintere Auto natürlich vorher bremsen.)"}
       ]},
-    u2:{type:"ueb", tag:"Übung 2 · Skript-Aufgabe „Überholvorgang“ (Stufe 3)", title:"Überholen auf der Landstraße",
+    u2:{type:"ueb", tag:"Übung 2", title:"Überholen auf der Landstraße",
       intro:"Zwei Autos fahren hintereinander mit jeweils 108 km/h, der Abstand beträgt 60 m. Zum Überholen beschleunigt das hintere Auto konstant mit $2 m/s²$ und schert mit einem Sicherheitsabstand von 40 m vor dem überholten Wagen wieder ein (Fahrzeuglängen vernachlässigt).",
       parts:[
         {nr:"a)", q:"Stelle die Bewegungsgleichungen beider Autos auf (Ursprung beim überholenden Auto bei $t = 0$) und berechne die Dauer des Überholvorgangs.", p:3, h:["108 km/h = 30 m/s. Überholer: $s_1 = 1 m/s² \\cdot t^2 + 30 m/s \\cdot t$; überholtes Auto: $s_2 = 30 m/s \\cdot t + 60 m$.","Einscheren, wenn $s_1 = s_2 + 40 m$; der Term $30 m/s · t$ fällt weg."],
-          f:[{t:"$t$", a:10, tol:0.1, u:"s"}], sol:"$t^2 + 30 · t = 30 · t + 100$ ⇒ $t^2 = 100 s²$ ⇒ $t = \\boldsymbol{10 s}$ (Skript: 10 s)"},
+          f:[{t:"$t$", a:10, tol:0.1, u:"s"}], sol:"$t^2 + 30 · t = 30 · t + 100$ ⇒ $t^2 = 100 s²$ ⇒ $t = \\boldsymbol{10 s}$"},
         {nr:"b)", q:"Berechne, wie viel Meter vor einer nicht einsehbaren Kurve der Überholvorgang mindestens beginnen muss.", p:2, h:["Strecke des Überholers in 10 s: $s_1(10 s)$."],
-          f:[{t:"Strecke", a:400, tol:3, u:"m"}], sol:"$s_1(10 s) = 100 m + 300 m = \\boldsymbol{400 m}$ (Skript: 400 m)"},
+          f:[{t:"Strecke", a:400, tol:3, u:"m"}], sol:"$s_1(10 s) = 100 m + 300 m = \\boldsymbol{400 m}$"},
         {nr:"c)", q:"Berechne die Geschwindigkeit des Überholers beim Einscheren in km/h und beurteile kurz.", p:2, h:["$v = a · t + v_0$"],
           f:[{t:"$v$", a:180, tol:2, u:"km/h"}], sol:"$v = 2 m/s² · 10 s + 30 m/s = 50 m/s = \\boldsymbol{180 km/h}$ (1 P): weit über der zulässigen Geschwindigkeit auf der Landstraße, und $2 m/s²$ schafft ein Pkw bei dieser Geschwindigkeit kaum. Überholen bei 108 km/h ist so kaum möglich (1 P)."}
       ]},
@@ -2254,7 +2241,7 @@ window.LM_ZX = {
     return L.join("\n");
   }
 };
-/* erst nach dem ganzen Skript bauen: gfx_<u>.js (LM_FIG) wird nach zusatz.js eingebunden */
+/* */
 queueMicrotask(() => { build(); E.renderTabs(); });
 })();
 
@@ -2373,23 +2360,14 @@ function dim(p, x1, y1, x2, y2, txt, col="var(--ink)", off=-6){
 window.KIN = { car, truck, ftf, road, scale, tacho, arrow, dim, T, add, f, paints };
 })();
 
-/* ============ Bewegungen mit Beschleunigung (window.KIN.BEW) ============
-   v0.1 (17.11.2026) für LE 2.2a/2.2b und Übungen 2.2. Jede Bewegung ist {A(t), V(t), S(t), T}: Beschleunigung, Geschwindigkeit, Ort.
-   ideal(a, v0)        konstante Beschleunigung ab t = 0 (wie im Video, idealisiert); beim Bremsen bleibt das Fahrzeug bei v = 0 stehen.
-   real(a0, vmax, v0)  realer Verlauf mit Luftwiderstand (vereinfacht): a = a0 · (vmax − v)/(vmax − v0) ⇒ v = vmax − (vmax − v0) · e^(−k·t).
-   MOTO, FLUG          Skript-Aufgabe „Beschleunigung“ (Motorrad: a kubisch in 35 s − t mit v(10) = 40,5, v(20) = 60,5, v(35) = 70 m/s;
-                       Flugzeug: a = α·(80 − t) + (80 − t)²/14400, v(35) = 70, v(80) = 100 m/s).
-   AUTOREAL            Auto, realer Verlauf aus LE 2.2a (a0 = 2,8 m/s², vmax = 50 m/s; 0–100 km/h in ≈ 15 s).
-   stufen(K, w)        Beschleunigung aus Stufen K = [[t, a], …] (ab t gilt a); Übergänge glatt (Breite w, symmetrisch um t, darum
-                       bleibt die Fläche a·Δt jeder Stufe exakt erhalten; Pkw-typisch kein Sprung in a).
-   ausA(A, o)          Geschwindigkeit und Ort durch numerische Integration (Simpson, Schritt 0,01 s) aus a(t); o = {T, v0, s0}. */
+/* */
 (function(){
 "use strict";
 function ideal(a, v0=0){ const ts = a < 0 ? -v0/a : Infinity;
   return {A:t => (t >= 0 && t < ts) ? a : 0, V:t => Math.max(0, v0 + a*Math.min(Math.max(t,0), ts)), S:t => { const u = Math.min(Math.max(t,0), ts); return v0*u + a*u*u/2; }, T:Infinity}; }
 function real(a0, vmax, v0=0){ const D = vmax - v0, k = a0/D;
   return {V:t => vmax - D*Math.exp(-k*t), A:t => a0*Math.exp(-k*t), S:t => vmax*t - D*(1 - Math.exp(-k*t))/k, T:Infinity}; }
-/* Motorrad der Skript-Aufgabe: a(t) = α·u + β·u² + γ·u³, u = 35 s − t (glatt, a(35 s) = 0) */
+/* */
 const MA = 0.08813015873015875, MB = -0.0014857142857142892, MG = 9.93015873015874e-05;
 const MGf = u => MA*u*u/2 + MB*u*u*u/3 + MG*u*u*u*u/4, MH = u => MA*u*u*u/6 + MB*u*u*u*u/12 + MG*Math.pow(u,5)/20;
 const MOTO = {V:t => t >= 35 ? 70 : 70 - MGf(35 - Math.max(0, t)), A:t => t >= 35 ? 0 : (u => MA*u + MB*u*u + MG*u*u*u)(35 - Math.max(0, t)),
@@ -2421,16 +2399,7 @@ function ausA(A, o={}){
 Object.assign(window.KIN = window.KIN || {}, {BEW:{ideal, real, MOTO, FLUG, AUTOREAL, stufen, ausA, sm}});
 })();
 
-/* ============ s(t)-Diagramme Kinematik (window.KIN.diag, KIN.profil, KIN.SEG11, KIN.SEG13) ============
-   v0.1 (17.11.2026) für LE 2.1b Zeit-Weg-Diagramm und Übungen 2.1.
-   KIN.diag(host, o) zeichnet ein leeres Diagramm (Gitter, Achsen, Beschriftung) und gibt Hilfen zurück:
-     o = {w,h, L,R,T,B (Zeichenfläche), t:[min,max,step,labelStep], s:[min,max,step,labelStep], ft, fs (Achsbeschriftung),
-          tTitle, sTitle, aria, cross:{fx,fy} (Fadenkreuz; Kurven über d.curves)}
-     → {svg, defs, X(t), Y(s), layer(), curves (Array für das Fadenkreuz), clip}
-   KIN.profil(knoten) baut aus Geschwindigkeitsknoten [[t, v], …] (stückweise linear) eine Bewegung: {V(t), S(t), T}.
-   KIN.SEG11 = Abschnitt Marker (11) → (12), 15:02:00–15:03:00, „möglicher realer Verlauf“ wie im Video „Zeit-Weg-Diagramm“:
-     900 m in 60 s (15 m/s), um 15:02:25 Uhr 30 m/s (Tangente, Hilfsdreieck 3 s → 90 m), 15:02:25–15:02:30 100 m (20 m/s).
-   KIN.SEG13 = Abschnitt Marker (13) → (14), 15:04:00–15:05:00 (Skript-Aufgabe „Zeit-Weg-Diagramm“, 100 km/h erlaubt): 1650 m, 0–12 s konstant 20 m/s. */
+/* */
 (function(){
 "use strict";
 const {el} = LM.G;
@@ -2723,11 +2692,7 @@ function ksxy(p, x0, y0, lx, ly, col="var(--ink)", lab=["x", "y"]){
 Object.assign(window.KIN = window.KIN || {}, {FALL, WURF, WWURF, koerper, vszene, baum, turm, brunnen, roehre, massband, ksachse, bruecke, wszene, sockel, ksxy});
 })();
 
-/* ============ GPS-Fahrt durch Karlsruhe (window.KIN.gps) ============
-   Übernommen aus der Lernplattform (widgets-p11.js, gpsFahrt; Karte a11-karte-grund.svg, Strecke GPS_ROUTE, Fahrprofil GPS_KN).
-   Daten wie Skript „Physik Aufgaben Teil I“, Aufgabe „Bewegung“, und Video „Geschwindigkeit“: Marker (4)…(16), 14:55–15:07 Uhr,
-   Kilometerstand 120 m … 9660 m (jede volle Minute exakt). Ampeln bei Marker (7) und (15), Kreisverkehr zwischen (11) und (12).
-   KIN.gps(host, ctrl, {tabelle:true}) zeichnet Karte + Steuerung; gibt {profil, S, uhr} zurück. KIN.GPS_S = Kilometerstände. */
+/* */
 (function(){
 "use strict";
 const GPS_ROUTE = [[41.9,170.1],[41.2,167.1],[39.8,162.6],[38.9,157.7],[39.9,153.4],[44.1,150.8],[53.4,150.9],[66.8,153.2],[81.6,155.9],[95.0,157.1],[104.4,155.2],[108.7,149.7],[109.8,141.5],[109.2,131.7],[108.1,121.0],[108.0,110.2],[109.0,98.5],[110.1,85.1],[111.2,71.6],[112.3,59.5],[113.4,50.4],[114.1,44.8],[114.6,41.7],[115.1,40.3],[116.1,39.5],[117.9,38.7],[118.5,37.9],[117.7,37.8],[118.5,38.0],[124.0,38.2],[137.2,38.2],[161.8,38.2],[195.6,38.2],[233.4,38.1],[270.0,37.7],[300.2,36.9],[323.1,35.0],[342.3,32.1],[358.9,29.2],[374.2,27.2],[389.2,27.0],[403.2,28.8],[415.3,32.1],[426.9,36.4],[439.2,41.4],[453.6,46.8],[471.6,52.4],[492.2,58.6],[513.3,65.4],[532.7,72.8],[548.1,81.0],[558.6,90.8],[565.6,102.3],[570.6,114.0],[575.1,124.6],[580.5,132.8],[587.3,137.6],[594.5,140.1],[601.5,141.6],[607.5,143.2],[612.0,146.2],[615.1,151.1],[617.3,156.7],[618.3,162.9],[617.8,169.3],[615.6,175.5],[610.9,182.0],[604.0,189.0],[595.8,195.9],[587.6,202.1],[580.5,207.0],[576.2,209.9],[574.0,211.2],[571.2,212.0],[565.3,213.3],[553.5,216.0],[533.2,220.6],[506.0,226.2],[476.2,232.6],[447.9,239.1],[425.2,245.2],[409.4,251.1],[397.5,257.1],[387.9,263.0],[379.0,268.8],[369.0,274.5],[358.4,280.2],[348.3,285.8],[338.1,291.3],[327.2,296.6],[315.0,301.5],[300.7,306.3],[284.6,311.1],[268.1,315.5],[252.3,319.2],[238.5,321.8],[227.3,323.1],[217.9,323.4],[209.4,322.9],[200.8,321.9],[191.2,320.4],[180.5,318.6],[169.3,316.2],[157.8,313.3],[146.2,309.9],[135.0,306.0],[123.6,301.5],[112.0,296.3],[100.6,290.7],[90.1,284.9],[81.0,279.0],[73.1,273.0],[65.9,266.7],[60.0,260.3],[55.6,253.9],[53.1,247.5],[53.2,240.8],[55.6,233.6],[59.5,226.7],[63.7,220.6],[67.5,216.0],[70.3,213.1],[72.6,211.5],[75.3,210.9],[79.4,211.0],[85.5,211.5],[95.3,212.9],[108.1,215.2],[121.7,218.0],[133.9,220.6],[142.2,222.3],[142.2,222.3]];
@@ -3061,22 +3026,7 @@ function vpf(p, x1, y1, x2, y2, col, lab, o={}){
 Object.assign(window.KIN = window.KIN || {}, {fluss, boot, person, vpf, subs});
 })();
 
-/* ============ Grafiken und Simulationen LE 2.2e Bewegungen im Koordinatensystem (v0.1, 17.11.2026) ============
-   Beispiele wie im Video „Koordinatensystem II“ (Ursprung Ortsschild, Achse zur Ampel):
-     Beispiel 1: 100 m, 10 m/s, 2 m/s² (10 s: 300 m, 30 m/s) · Abbremsen: 100 m, 30 m/s, −2 m/s² (15 s: 325 m; Gleichung bei 18 s: 316 m, −6 m/s)
-     Gegenfahrbahn: 400 m, −30 m/s, +2 m/s² (15 s: 175 m) · Spezialfall a = 0.
-   Realistische Bereiche: Gas geben ≤ 3 m/s² (Video-Werte 2 m/s²), Bremsen ≤ 8 m/s².
-   fig-start            Problemstellung: Klaus auf der Gegenfahrbahn (400 m), Baustellenampel mit Haltelinie bei 170 m
-   fig-l-*              Abbildungen in den Lesetexten (Vektorpfeile s₀, v₀, a unter dem Maßband, s(t)-Diagramme, Gültigkeitsgrenze, Begegnung, Filmstreifen)
-   fig-ks + ctrl-ks     Station 1: Straße im Koordinatensystem: Ursprung (Ortsschild/Baum/Ampel) und Achsrichtung wählbar, Beispiele aus dem Video
-                        oder eigene Fahrt (Fahrtrichtung, Gas/Bremsen/konstant), Pfeile s₀/v₀/a, s(t), v(t), a(t) im gewählten System
-   fig-vz               Station 1: Vorzeichen-Trainer (zufällige Situationen, Runden, ohne Punkte)
-   fig-gk + ctrl-gk     Station 2: Über den Stillstand hinaus: Wirklichkeit (steht) und Gleichung („Rückwärtsgang“), Vorlagen + eigene Werte
-   fig-bg + ctrl-bg     Station 3: Begegnen und Überholen mit Beschleunigung: Vorlagen (Video, Musterbeispiel, Skript I/II, Stau, Überholvorgang) + eigene;
-                        Gleichsetzen live mit Lösungsformel, Prüfung der Lösungen (Stillstand, Anfahren, Zeitbereich)
-   fig-am2              Station 3: Skizze Skript-Aufgabe „Auto und Motorrad II“ (eigene Zeichnung)
-   Bewegungsmodell (alle Sims): s(t) = ½·a·t² + v₀·t + s₀ gilt zwischen Anfahren und Stillstand: t_W = −v₀/a; t_W > 0 ⇒ Stillstand danach,
-   t_W < 0 ⇒ stand vorher (angefahren bei t_W). Fahrzeuge in der Straße nicht maßstäblich. */
+/* */
 (function(){
 "use strict";
 const {add, T, f} = KIN;
@@ -3536,7 +3486,7 @@ const BGV = {
   setT(); draw();
 })();
 
-/* ---------------- Skizze Skript-Aufgabe „Auto und Motorrad II“ ---------------- */
+/* */
 (function(){
   const host = $("#fig-am2"); if(!host) return;
   const r = strasseV(host, {sMin:-120, sMax:360, tick:20, lab:40, marks:MK2, aria:"Skizze bei t = 0: Haus bei −80 m, Ortsausgangsschild (Ursprung), Tempolimitschild bei 100 m mit dem Auto (90 km/h, bremst mit 1 m/s²), Ampel bei 240 m, Baum bei 320 m; Motorrad bei −40 m (54 km/h, beschleunigt mit 2 m/s²). Achse nach rechts (Norden)."});

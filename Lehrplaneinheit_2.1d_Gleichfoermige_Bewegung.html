@@ -538,7 +538,7 @@ svg.gfx.fall{width:100%; height:auto; display:block}
   <h1>Gleichförmige Bewegung im Koordinatensystem</h1>
   <div class="intro">
     <p class="lead">Bisher hast du ausgerechnet, <b>wie weit</b> ein Fahrzeug in einer bestimmten Zeit kommt. Jetzt sagst du voraus, <b>wo</b> es <b>wann</b> ist, und berechnest, wann und wo sich zwei Fahrzeuge treffen.</p>
-    <p>Dazu legst du ein Koordinatensystem fest, stellst Bewegungsgleichungen auf und achtest auf die Vorzeichen. Du arbeitest mit den Fahrzeugen aus dem Video „Koordinatensystem I“ (Ortsschild, Baum, Ampel, Lkw, Motorrad) und mit der Skript-Aufgabe „Beschreibung von Bewegungen in Koordinatensystemen I“.</p>
+    <p>Dazu legst du ein Koordinatensystem fest, stellst Bewegungsgleichungen auf und achtest auf die Vorzeichen. Du arbeitest mit den Fahrzeugen aus dem Video „Koordinatensystem I“ (Ortsschild, Baum, Ampel, Lkw, Motorrad) und mit drei Fahrzeugen auf einer Straße.</p>
   </div>
 
   <div class="stepbox save" id="savestep">
@@ -645,7 +645,7 @@ svg.gfx.fall{width:100%; height:auto; display:block}
     <p class="tag">Lesetext · ca. 5 Min.</p>
     <h2>Eine Gerade für jede gleichförmige Bewegung</h2>
     <h3>Herleitung</h3>
-    <p>Wo ist das Auto zum Zeitpunkt $t$? Wir gehen in Schritten vor, wie im Skript:</p>
+    <p>Wo ist das Auto zum Zeitpunkt $t$? Wir gehen in Schritten vor:</p>
     <ol>
       <li>Zum Zeitnullpunkt ist das Auto an seiner Anfangsposition $s_0$.</li>
       <li>Bis zum Zeitpunkt $t$ ändert sich seine Position um $Δs$: $s(t) = s_0 + Δs$.</li>
@@ -654,7 +654,7 @@ svg.gfx.fall{width:100%; height:auto; display:block}
       <li>Also: $s(t) = v · t + s_0$.</li>
     </ol>
     <div class="figure lfig"><div id="fig-l-herl"></div><p class="small muted">Abb. 5: Die Herleitung im $s(t)$-Diagramm: Start bei $s_0$ (Achsenabschnitt), bis zum Zeitpunkt $t$ kommt $Δs = v · t$ dazu.</p></div>
-    <div class="fbox fl"><p class="fcap">Bewegungsgleichung der gleichförmigen Bewegung (Skript 1.6)</p>$$s(t) = v · t + s_0$$<p class="fnote">Auto aus dem Video: $s(t) = 10 m/s \cdot t + 200 m$. Im $s(t)$-Diagramm eine Gerade: $s_0$ ist der Achsenabschnitt, $v$ die Steigung.</p></div>
+    <div class="fbox fl"><p class="fcap">Bewegungsgleichung der gleichförmigen Bewegung</p>$$s(t) = v · t + s_0$$<p class="fnote">Auto aus dem Video: $s(t) = 10 m/s \cdot t + 200 m$. Im $s(t)$-Diagramm eine Gerade: $s_0$ ist der Achsenabschnitt, $v$ die Steigung.</p></div>
     <h3>Gegenrichtung: negative Geschwindigkeit</h3>
     <p>Der <b>Lkw</b> ist zum Zeitnullpunkt bei 600 m und fährt mit 15 m/s auf der Gegenfahrbahn zum Ortsschild. Seine Position wird jede Sekunde um 15 m <b>kleiner</b>: 600 m, nach 10 s 450 m, nach 20 s 300 m. Man muss die Positionsänderung also abziehen: $s(t) = 600 m − 15 m/s \cdot t$. Das passt in dieselbe Gleichung, wenn man $v = −15 m/s$ einsetzt. Die Gerade im Diagramm <b>fällt</b>.</p>
     <div class="figure lfig"><div id="fig-l-lkw"></div><p class="small muted">Abb. 6: Der Lkw fährt gegen die Pfeilrichtung: Seine Koordinate wird alle 10 s um 150 m kleiner, also $v = −15 m/s$.</p></div>
@@ -690,7 +690,7 @@ svg.gfx.fall{width:100%; height:auto; display:block}
     <p class="tag">Video „Koordinatensystem I“</p>
     <p class="small">08:32 Beispiel I (Motorrad an der Ampel) · 09:31 Beispiel II (Auto und Motorrad gleichauf) · 11:01 Zusammenfassung</p>
   </div>
-  <p class="lead">Ziel: Du berechnest, wann ein Fahrzeug an einem Ort ist und wann und wo sich zwei Fahrzeuge treffen, und löst die Skript-Aufgabe zu drei Fahrzeugen.</p>
+  <p class="lead">Ziel: Du berechnest, wann ein Fahrzeug an einem Ort ist und wann und wo sich zwei Fahrzeuge treffen, und löst eine Aufgabe zu drei Fahrzeugen.</p>
   <div class="input">
     <p class="tag">Lesetext · ca. 4 Min.</p>
     <h2>Vorhersagen mit der Bewegungsgleichung</h2>
@@ -710,7 +710,7 @@ svg.gfx.fall{width:100%; height:auto; display:block}
   <div id="task-e8"></div>
   <div id="task-e9"></div>
   <div class="input">
-    <p class="tag">Skript-Aufgabe „Beschreibung von Bewegungen in Koordinatensystemen I“</p>
+    <p class="tag">Aufgabe „Beschreibung von Bewegungen in Koordinatensystemen I“</p>
     <p>Das Diagramm zeigt die zeitliche Positionsänderung dreier Fahrzeuge auf einer geraden Straße. Die Positionen beziehen sich auf das eingezeichnete Koordinatensystem (Ursprung: Ortsschild). Die Momentaufnahme zeigt die Fahrzeuge zu einem bestimmten Zeitpunkt. Die Beobachtung wird nach 45 s abgebrochen.</p>
   </div>
   <div class="figure">
@@ -718,7 +718,7 @@ svg.gfx.fall{width:100%; height:auto; display:block}
     <div class="foto" id="fig-sk-foto"></div>
   </div>
   <div class="figure">
-    <p class="tag" style="color:var(--blue)">Simulation · Skript-Aufgabe: drei Fahrzeuge</p>
+    <p class="tag" style="color:var(--blue)">Simulation · drei Fahrzeuge</p>
     <div class="sim kop"><div id="fig-sk"><div id="fig-sk-road"></div><div id="fig-sk-d"></div></div><div class="ctrl" id="ctrl-sk"></div></div>
     <p class="question"><b>Probier aus:</b> (1) Fahr mit dem Zeitregler durch die Beobachtung und vergleiche die Straße mit der Momentaufnahme. (2) Lies mit dem Fadenkreuz die Werte bei 0 s und 45 s ab. (3) Erst zur Kontrolle: Nummern an den Fahrzeugen zeigen. (4) Verlängere die Geraden über 45 s hinaus.</p>
   </div>
@@ -1448,13 +1448,7 @@ return { SaveKit, Steps, Merke, ZxClock, G:{el, lin, rad, shadow, MAT, svgRoot, 
 
 </script>
 <script>
-/* LE 2.1d Gleichförmige Bewegung (v0.1, 17.11.2026). Aufbau nach Skript I 1.1.4 (Gleichung 1.6 s(t) = v · t + s₀, Vorzeichen) und
-   „Physik Aufgaben Teil I“, „Beschreibung von Bewegungen in Koordinatensystemen I“ (Erarbeitung, Teile a–g; eigene Grafik mit denselben Daten:
-   s₁ = 30 m/s \\cdot t + 200 m, s₂ = 10 m/s \\cdot t + 1300 m, s₃ = −20 m/s \\cdot t + 2200 m; Schnittpunkte 30 s/1600 m, 40 s/1400 m, 55 s/1850 m),
-   Übung: Skript „Auto und Motorrad“ (20 s/100 m; 4 m/s/25 s; 50 m/s/10 s).
-   Beispiele und Zahlen wie im Video „Koordinatensystem I“: Ortsschild = Ursprung, Ampel 300 m, Auto am Baum s₀ = 200 m, v = 10 m/s;
-   Lkw s₀ = 600 m, v = −15 m/s; Motorrad s₀ = −100 m, v = 20 m/s (Ampel bei 20 s), gleichauf mit dem Auto bei 30 s und 500 m.
-   Weitere Treffpunkte (selbst berechnet): Auto–Lkw 16 s/360 m, Lkw–Motorrad 20 s/300 m (an der Ampel). */
+/* */
 const U = {
   id:"lpe-2.1d", key:"lernmodul-ph-2.1d-v1",
   title:"LE 2.1d Gleichförmige Bewegung",
@@ -1463,7 +1457,7 @@ const U = {
   plan:[
     ["s1","Koordinatensystem","5–20 Min.","Lesetext, Ursprung, Richtung und Zeitnullpunkt festlegen, Koordinate s und Positionsänderung Δs (Erarbeitung)"],
     ["s2","Bewegungsgleichung","20–42 Min.","Herleitung s(t) = v · t + s₀, Vorzeichen (Lkw, Motorrad), Straße und s(t)-Diagramm (Erarbeitung)"],
-    ["s3","Treffpunkt","42–70 Min.","Zeitpunkt zu einem Ort, Gleichsetzen, Skript-Aufgabe „Koordinatensysteme I“ (Erarbeitung)"],
+    ["s3","Treffpunkt","42–70 Min.","Zeitpunkt zu einem Ort, Gleichsetzen, Anwendungsaufgabe (Erarbeitung)"],
     ["s4","Kurze Übung","70–80 Min.","Zwei Aufgaben mit Zettel und Stift, Ergebnis prüfen, Tipps, Lösung"],
     ["s5","Quiz und Lösung","80–90 Min.","Quiz, Problemstellung beantworten, Das Wichtigste"]
   ],
@@ -1581,7 +1575,7 @@ const U = {
         {t:"Durch $(v_1 − v_2)$ teilen: $t_T = \\dfrac{s_{02} − s_{01}}{v_1 − v_2}$; den Ort liefert $s_T = s_1(t_T)$."},
         {t:"Für $v_1 = v_2$ darf man nicht teilen: Die Geraden sind parallel, die Körper treffen sich nie (oder fahren die ganze Zeit gemeinsam)."}
       ]},
-    e10:{type:"num", tag:"Erarbeitung 10 · Skript-Aufgabe „Koordinatensysteme I“, Teil a und b", title:"Drei Fahrzeuge: Geschwindigkeiten", intro:"Das Diagramm in der Simulation „Skript-Aufgabe“ zeigt die Positionen dreier Fahrzeuge auf einer geraden Straße (Ursprung: Ortsschild). Die Beobachtung wird nach 45 s abgebrochen. a) Interpretiere die Bewegung von (3) im Vergleich zu (1) und (2). b) Ermittle die Geschwindigkeiten mit Steigungsdreiecken.",
+    e10:{type:"num", tag:"Erarbeitung 10", title:"Drei Fahrzeuge: Geschwindigkeiten", intro:"Das Diagramm in der Simulation zeigt die Positionen dreier Fahrzeuge auf einer geraden Straße (Ursprung: Ortsschild). Die Beobachtung wird nach 45 s abgebrochen. a) Interpretiere die Bewegung von (3) im Vergleich zu (1) und (2). b) Ermittle die Geschwindigkeiten mit Steigungsdreiecken.",
       hint:["Lies für jede Gerade die Werte bei $t = 0$ und bei $t = 45 s$ ab (Fadenkreuz).","$v = \\dfrac{Δs}{Δt}$ mit Vorzeichen: Fällt die Gerade, ist $v$ negativ.","Die Geraden sind gerade: gleiche Steigung überall, also konstante Geschwindigkeit."],
       items:[
         {t:"$v_1$", a:30, tol:0.5, u:"m/s", w:"$v_1 = \\dfrac{1550 m − 200 m}{45 s} = 30 m/s$"},
@@ -1589,7 +1583,7 @@ const U = {
         {t:"$v_3$ (mit Vorzeichen)", a:-20, tol:0.5, u:"m/s", w:"$v_3 = \\dfrac{1300 m − 2200 m}{45 s} = −20 m/s$: (3) fährt den beiden anderen entgegen, zum Ortsschild hin."},
         {t:"Strecke, die (3) in den 45 s zurücklegt", a:900, tol:5, u:"m", w:"$|Δs| = |1300 m − 2200 m| = 900 m$ (Positionsänderung $Δs = −900 m$)"}
       ]},
-    e11:{type:"assign", tag:"Erarbeitung 11 · Skript-Aufgabe, Teil c", title:"Welches Fahrzeug ist welche Gerade?", intro:"Vergleiche die Momentaufnahme mit der Simulation. Ordne jedem Fahrzeug seine Gerade zu.",
+    e11:{type:"assign", tag:"Erarbeitung 11", title:"Welches Fahrzeug ist welche Gerade?", intro:"Vergleiche die Momentaufnahme mit der Simulation. Ordne jedem Fahrzeug seine Gerade zu.",
       chips:["Gerade (1)","Gerade (2)","Gerade (3)"],
       hint:["Welche Gerade fällt? Dieses Fahrzeug fährt auf der Gegenfahrbahn.","Auf der eigenen Fahrbahn liegt der Lkw in der Momentaufnahme vorn. Welche der Geraden (1) und (2) liegt während der ganzen Beobachtung oben? Und wer ist schneller?"],
       items:[
@@ -1597,20 +1591,20 @@ const U = {
         {t:"Lkw", a:"Gerade (2)", w:"liegt vorn (Gerade (2) bis 45 s immer über (1)) und ist mit 10 m/s langsam"},
         {t:"blaues Auto hinter dem Lkw", a:"Gerade (1)", w:"liegt hinten und holt mit 30 m/s auf"}
       ]},
-    e12:{type:"cases", tag:"Erarbeitung 12 · Skript-Aufgabe, Teil c", title:"Wann entstand die Momentaufnahme?",
+    e12:{type:"cases", tag:"Erarbeitung 12", title:"Wann entstand die Momentaufnahme?",
       choiceLabel:"Die Momentaufnahme entstand …", opts:["vor t = 30 s","zwischen t = 30 s und t = 40 s","nach t = 40 s"],
       items:[
         {t:"Zeitraum eingrenzen", d:"Grenze mit dem Diagramm ein, in welchem Zeitraum die Momentaufnahme entstand, und begründe. Zieh in der Simulation den Zeitregler, bis die Straße so aussieht wie auf dem Bild.",
           a:["zwischen t = 30 s und t = 40 s"], h:["Wo ist das rote Auto (3) im Bild im Vergleich zum Lkw (2) und zum blauen Auto (1)?","Wann ist (3) an (2) vorbei, wann begegnet es (1)? Das sind die Schnittpunkte."],
           s:"Im Bild ist das rote Auto (3) schon am Lkw (2) vorbei, aber dem blauen Auto (1) noch nicht begegnet. (3) passiert den Lkw beim Schnittpunkt der Geraden (2) und (3) bei $t = 30 s$ ($s = 1600 m$) und begegnet (1) beim Schnittpunkt der Geraden (1) und (3) bei $t = 40 s$ ($s = 1400 m$). Die Aufnahme entstand also <b>zwischen 30 s und 40 s</b> (in der Simulation bei etwa 35 s: (1) bei 1250 m, (3) bei 1500 m, (2) bei 1650 m)."}
       ]},
-    e13:{type:"mc", tag:"Erarbeitung 13 · Skript-Aufgabe, Teil d", title:"Was bedeuten die Schnittpunkte?", intro:"Erläutere die physikalische Bedeutung der Schnittpunkte im Diagramm der Skript-Aufgabe.",
+    e13:{type:"mc", tag:"Erarbeitung 13", title:"Was bedeuten die Schnittpunkte?", intro:"Erläutere die physikalische Bedeutung der Schnittpunkte im Diagramm.",
       items:[
         {q:"Was bedeutet der Schnittpunkt der Geraden (2) und (3) bei $t = 30 s$?", o:["(2) und (3) haben bei 30 s dieselbe Geschwindigkeit.","(2) und (3) sind bei 30 s am selben Ort (1600 m): Sie begegnen sich.","(3) überholt (2).","(2) hält bei 1600 m an."], a:1, h:"Senkrecht ist der Ort aufgetragen.", e:"Gleicher Ort zur gleichen Zeit: Lkw und Gegenverkehr fahren bei 1600 m aneinander vorbei."},
         {q:"Was bedeutet der Schnittpunkt der Geraden (1) und (3) bei $t = 40 s$?", o:["(1) überholt (3).","(1) und (3) begegnen sich bei 1400 m.","(1) und (3) sind gleich schnell.","(3) wendet."], a:1, h:"(3) fährt auf der Gegenfahrbahn.", e:"Begegnung (Gegenverkehr), kein Überholen."},
         {q:"Würden (1) und (2) gleichauf sein, wenn die Beobachtung weiterliefe?", o:["nein, die Geraden sind parallel","ja, (1) holt (2) ein, weil (1) schneller ist","nein, (2) ist schneller","ja, sofort bei t = 0"], a:1, h:"Vergleiche die Steigungen.", e:"(1) fährt 30 m/s, (2) nur 10 m/s: (1) holt auf und überholt (2) bei $t = 55 s$."}
       ]},
-    e14:{type:"num", tag:"Erarbeitung 14 · Skript-Aufgabe, Teil e bis g", title:"Bewegungsgleichungen und Treffpunkte", pts:6,
+    e14:{type:"num", tag:"Erarbeitung 14", title:"Bewegungsgleichungen und Treffpunkte", pts:6,
       intro:"f) Stelle die Bewegungsgleichungen $s_1(t)$, $s_2(t)$ und $s_3(t)$ auf und berechne die Orte bei $t = 20 s$; kontrolliere am Diagramm. g) Berechne, wann und wo (1) und (3) gleichauf sind. e) Ermittle, wann (1) und (2) gleichauf wären, wenn alle ihre Geschwindigkeit beibehalten (in der Simulation: „Geraden verlängern“).",
       hint:["$s_0$ = Ort bei $t = 0$ (Achsenabschnitt), $v$ aus Erarbeitung 10: $s_1(t) = 30 m/s \\cdot t + 200 m$.","$s_2(t) = 10 m/s \\cdot t + 1300 m$, $s_3(t) = −20 m/s \\cdot t + 2200 m$.","Gleichauf: Gleichungen gleichsetzen, z. B. $30t + 200 = −20t + 2200$."],
       items:[
@@ -1621,7 +1615,7 @@ const U = {
         {t:"g) (1) und (3) gleichauf: Ort", a:1400, tol:3, u:"m", w:"$s_1(40 s) = 1200 m + 200 m = 1400 m$"},
         {t:"e) (1) und (2) gleichauf: Zeitpunkt", a:55, tol:1, u:"s", w:"Grafisch durch Verlängern der Geraden, rechnerisch: $30t + 200 = 10t + 1300$ ⇒ $t = 55 s$ (bei 1850 m)"}
       ]},
-    u1:{type:"ueb", tag:"Übung 1 · Skript-Aufgabe „Auto und Motorrad“", title:"Auto und Motorrad am Ortsschild",
+    u1:{type:"ueb", tag:"Übung 1", title:"Auto und Motorrad am Ortsschild",
       intro:"Ein Auto befindet sich zu Beobachtungsbeginn 100 m vor einem Ortsschild und fährt mit 36 km/h auf gerader Strecke in Richtung des Ortsschilds. Der Autofahrer sieht 500 m hinter dem Ortsschild ein entgegenkommendes Motorrad mit 72 km/h. Wähle als Ursprung das Ortsschild und als positive Richtung die Fahrtrichtung des Autos.",
       fig:`<div class="figure"><div id="fig-u1"></div></div>`,
       parts:[
@@ -2250,7 +2244,7 @@ window.LM_ZX = {
     return L.join("\n");
   }
 };
-/* erst nach dem ganzen Skript bauen: gfx_<u>.js (LM_FIG) wird nach zusatz.js eingebunden */
+/* */
 queueMicrotask(() => { build(); E.renderTabs(); });
 })();
 
@@ -2369,23 +2363,14 @@ function dim(p, x1, y1, x2, y2, txt, col="var(--ink)", off=-6){
 window.KIN = { car, truck, ftf, road, scale, tacho, arrow, dim, T, add, f, paints };
 })();
 
-/* ============ Bewegungen mit Beschleunigung (window.KIN.BEW) ============
-   v0.1 (17.11.2026) für LE 2.2a/2.2b und Übungen 2.2. Jede Bewegung ist {A(t), V(t), S(t), T}: Beschleunigung, Geschwindigkeit, Ort.
-   ideal(a, v0)        konstante Beschleunigung ab t = 0 (wie im Video, idealisiert); beim Bremsen bleibt das Fahrzeug bei v = 0 stehen.
-   real(a0, vmax, v0)  realer Verlauf mit Luftwiderstand (vereinfacht): a = a0 · (vmax − v)/(vmax − v0) ⇒ v = vmax − (vmax − v0) · e^(−k·t).
-   MOTO, FLUG          Skript-Aufgabe „Beschleunigung“ (Motorrad: a kubisch in 35 s − t mit v(10) = 40,5, v(20) = 60,5, v(35) = 70 m/s;
-                       Flugzeug: a = α·(80 − t) + (80 − t)²/14400, v(35) = 70, v(80) = 100 m/s).
-   AUTOREAL            Auto, realer Verlauf aus LE 2.2a (a0 = 2,8 m/s², vmax = 50 m/s; 0–100 km/h in ≈ 15 s).
-   stufen(K, w)        Beschleunigung aus Stufen K = [[t, a], …] (ab t gilt a); Übergänge glatt (Breite w, symmetrisch um t, darum
-                       bleibt die Fläche a·Δt jeder Stufe exakt erhalten; Pkw-typisch kein Sprung in a).
-   ausA(A, o)          Geschwindigkeit und Ort durch numerische Integration (Simpson, Schritt 0,01 s) aus a(t); o = {T, v0, s0}. */
+/* */
 (function(){
 "use strict";
 function ideal(a, v0=0){ const ts = a < 0 ? -v0/a : Infinity;
   return {A:t => (t >= 0 && t < ts) ? a : 0, V:t => Math.max(0, v0 + a*Math.min(Math.max(t,0), ts)), S:t => { const u = Math.min(Math.max(t,0), ts); return v0*u + a*u*u/2; }, T:Infinity}; }
 function real(a0, vmax, v0=0){ const D = vmax - v0, k = a0/D;
   return {V:t => vmax - D*Math.exp(-k*t), A:t => a0*Math.exp(-k*t), S:t => vmax*t - D*(1 - Math.exp(-k*t))/k, T:Infinity}; }
-/* Motorrad der Skript-Aufgabe: a(t) = α·u + β·u² + γ·u³, u = 35 s − t (glatt, a(35 s) = 0) */
+/* */
 const MA = 0.08813015873015875, MB = -0.0014857142857142892, MG = 9.93015873015874e-05;
 const MGf = u => MA*u*u/2 + MB*u*u*u/3 + MG*u*u*u*u/4, MH = u => MA*u*u*u/6 + MB*u*u*u*u/12 + MG*Math.pow(u,5)/20;
 const MOTO = {V:t => t >= 35 ? 70 : 70 - MGf(35 - Math.max(0, t)), A:t => t >= 35 ? 0 : (u => MA*u + MB*u*u + MG*u*u*u)(35 - Math.max(0, t)),
@@ -2417,16 +2402,7 @@ function ausA(A, o={}){
 Object.assign(window.KIN = window.KIN || {}, {BEW:{ideal, real, MOTO, FLUG, AUTOREAL, stufen, ausA, sm}});
 })();
 
-/* ============ s(t)-Diagramme Kinematik (window.KIN.diag, KIN.profil, KIN.SEG11, KIN.SEG13) ============
-   v0.1 (17.11.2026) für LE 2.1b Zeit-Weg-Diagramm und Übungen 2.1.
-   KIN.diag(host, o) zeichnet ein leeres Diagramm (Gitter, Achsen, Beschriftung) und gibt Hilfen zurück:
-     o = {w,h, L,R,T,B (Zeichenfläche), t:[min,max,step,labelStep], s:[min,max,step,labelStep], ft, fs (Achsbeschriftung),
-          tTitle, sTitle, aria, cross:{fx,fy} (Fadenkreuz; Kurven über d.curves)}
-     → {svg, defs, X(t), Y(s), layer(), curves (Array für das Fadenkreuz), clip}
-   KIN.profil(knoten) baut aus Geschwindigkeitsknoten [[t, v], …] (stückweise linear) eine Bewegung: {V(t), S(t), T}.
-   KIN.SEG11 = Abschnitt Marker (11) → (12), 15:02:00–15:03:00, „möglicher realer Verlauf“ wie im Video „Zeit-Weg-Diagramm“:
-     900 m in 60 s (15 m/s), um 15:02:25 Uhr 30 m/s (Tangente, Hilfsdreieck 3 s → 90 m), 15:02:25–15:02:30 100 m (20 m/s).
-   KIN.SEG13 = Abschnitt Marker (13) → (14), 15:04:00–15:05:00 (Skript-Aufgabe „Zeit-Weg-Diagramm“, 100 km/h erlaubt): 1650 m, 0–12 s konstant 20 m/s. */
+/* */
 (function(){
 "use strict";
 const {el} = LM.G;
@@ -2719,11 +2695,7 @@ function ksxy(p, x0, y0, lx, ly, col="var(--ink)", lab=["x", "y"]){
 Object.assign(window.KIN = window.KIN || {}, {FALL, WURF, WWURF, koerper, vszene, baum, turm, brunnen, roehre, massband, ksachse, bruecke, wszene, sockel, ksxy});
 })();
 
-/* ============ GPS-Fahrt durch Karlsruhe (window.KIN.gps) ============
-   Übernommen aus der Lernplattform (widgets-p11.js, gpsFahrt; Karte a11-karte-grund.svg, Strecke GPS_ROUTE, Fahrprofil GPS_KN).
-   Daten wie Skript „Physik Aufgaben Teil I“, Aufgabe „Bewegung“, und Video „Geschwindigkeit“: Marker (4)…(16), 14:55–15:07 Uhr,
-   Kilometerstand 120 m … 9660 m (jede volle Minute exakt). Ampeln bei Marker (7) und (15), Kreisverkehr zwischen (11) und (12).
-   KIN.gps(host, ctrl, {tabelle:true}) zeichnet Karte + Steuerung; gibt {profil, S, uhr} zurück. KIN.GPS_S = Kilometerstände. */
+/* */
 (function(){
 "use strict";
 const GPS_ROUTE = [[41.9,170.1],[41.2,167.1],[39.8,162.6],[38.9,157.7],[39.9,153.4],[44.1,150.8],[53.4,150.9],[66.8,153.2],[81.6,155.9],[95.0,157.1],[104.4,155.2],[108.7,149.7],[109.8,141.5],[109.2,131.7],[108.1,121.0],[108.0,110.2],[109.0,98.5],[110.1,85.1],[111.2,71.6],[112.3,59.5],[113.4,50.4],[114.1,44.8],[114.6,41.7],[115.1,40.3],[116.1,39.5],[117.9,38.7],[118.5,37.9],[117.7,37.8],[118.5,38.0],[124.0,38.2],[137.2,38.2],[161.8,38.2],[195.6,38.2],[233.4,38.1],[270.0,37.7],[300.2,36.9],[323.1,35.0],[342.3,32.1],[358.9,29.2],[374.2,27.2],[389.2,27.0],[403.2,28.8],[415.3,32.1],[426.9,36.4],[439.2,41.4],[453.6,46.8],[471.6,52.4],[492.2,58.6],[513.3,65.4],[532.7,72.8],[548.1,81.0],[558.6,90.8],[565.6,102.3],[570.6,114.0],[575.1,124.6],[580.5,132.8],[587.3,137.6],[594.5,140.1],[601.5,141.6],[607.5,143.2],[612.0,146.2],[615.1,151.1],[617.3,156.7],[618.3,162.9],[617.8,169.3],[615.6,175.5],[610.9,182.0],[604.0,189.0],[595.8,195.9],[587.6,202.1],[580.5,207.0],[576.2,209.9],[574.0,211.2],[571.2,212.0],[565.3,213.3],[553.5,216.0],[533.2,220.6],[506.0,226.2],[476.2,232.6],[447.9,239.1],[425.2,245.2],[409.4,251.1],[397.5,257.1],[387.9,263.0],[379.0,268.8],[369.0,274.5],[358.4,280.2],[348.3,285.8],[338.1,291.3],[327.2,296.6],[315.0,301.5],[300.7,306.3],[284.6,311.1],[268.1,315.5],[252.3,319.2],[238.5,321.8],[227.3,323.1],[217.9,323.4],[209.4,322.9],[200.8,321.9],[191.2,320.4],[180.5,318.6],[169.3,316.2],[157.8,313.3],[146.2,309.9],[135.0,306.0],[123.6,301.5],[112.0,296.3],[100.6,290.7],[90.1,284.9],[81.0,279.0],[73.1,273.0],[65.9,266.7],[60.0,260.3],[55.6,253.9],[53.1,247.5],[53.2,240.8],[55.6,233.6],[59.5,226.7],[63.7,220.6],[67.5,216.0],[70.3,213.1],[72.6,211.5],[75.3,210.9],[79.4,211.0],[85.5,211.5],[95.3,212.9],[108.1,215.2],[121.7,218.0],[133.9,220.6],[142.2,222.3],[142.2,222.3]];
@@ -3057,15 +3029,7 @@ function vpf(p, x1, y1, x2, y2, col, lab, o={}){
 Object.assign(window.KIN = window.KIN || {}, {fluss, boot, person, vpf, subs});
 })();
 
-/* ============ Grafiken und Simulationen LE 2.1d Gleichförmige Bewegung (v0.1, 17.11.2026) ============
-   fig-start              Problemstellung: Straße bei t = 0 (Video „Koordinatensystem I“): Motorrad −100 m, Auto am Baum 200 m, Lkw 600 m
-   fig-ks  + ctrl-ks      Station 1: Koordinatensystem festlegen (Ursprung, Zeitnullpunkt, Richtung) ↔ s₀, v, s(t); Δs seit t = 0
-   fig-sv  + ctrl-sv      Station 2: Straße ↔ s(t)-Diagramm, Auto/Lkw/Motorrad + eigenes Fahrzeug (Regler s₀, v), Animation
-   fig-tp  + ctrl-tp      Station 3: Treffpunkt zweier Fahrzeuge (Video-Paare oder eigene), Gleichsetzen live, Ort s* (Ampel)
-   fig-sk-foto            Station 3: Momentaufnahme der Skript-Aufgabe „Koordinatensysteme I“ (eigene Zeichnung, t = 35 s)
-   fig-sk  + ctrl-sk      Station 3: Skript-Aufgabe, drei Geraden (Daten wie im Skript), Zeitregler, Nummern, Geraden verlängern
-   fig-u1                 Station 4: Skizze Skript-Aufgabe „Auto und Motorrad“ (Maßband ohne Zahlen)
-   Farben: Auto blau, Lkw ocker, Motorrad rot, eigenes Fahrzeug grün. Fahrzeuge in der Straße nicht maßstäblich. */
+/* */
 (function(){
 "use strict";
 const {diag, add, T, f} = KIN;
@@ -3262,7 +3226,7 @@ function gerade(d, g, k, t, t1, o={}){
   draw();
 })();
 
-/* ---------------- Station 3: Skript-Aufgabe „Koordinatensysteme I“ (Daten wie im Skript, eigene Grafik) ---------------- */
+/* */
 const SK = [
   {nr:1, n:"(1)", s0:200, v:30, typ:"auto", farbe:"blau", col:INK, dash:""},
   {nr:2, n:"(2)", s0:1300, v:10, typ:"lkw", farbe:"gruen", col:INK, dash:"9 5"},
@@ -3284,10 +3248,10 @@ const SKROAD = {sMin:-60, sMax:2340, tick:100, lab:500, marks:[{s:0, typ:"ortssc
     <div class="readout" id="sk-out"></div>`;
   const tmax = () => ext ? 60 : 45;
   function draw(){
-    const r = KIN.strasse(hr, Object.assign({}, SKROAD, {aria:"Straße der Skript-Aufgabe mit Ortsschild, Haus, Tempo-100-Schild, Ampel und Baum; drei Fahrzeuge zum eingestellten Zeitpunkt."}));
+    const r = KIN.strasse(hr, Object.assign({}, SKROAD, {aria:"Straße mit Ortsschild, Haus, Tempo-100-Schild, Ampel und Baum; drei Fahrzeuge zum eingestellten Zeitpunkt."}));
     r.setFz(fzList(SK.map(k => Object.assign({}, k, {nr:nr ? k.nr : null})), t));
     const d = diag(hd, Object.assign({}, BIG, {t:[0,60,5,10], s:[0,2400,100,400], tTitle:"t in s", sTitle:"s in m",
-      aria:"s(t)-Diagramm der Skript-Aufgabe: Gerade (1) von 200 m auf 1550 m, (2) von 1300 m auf 1750 m, (3) von 2200 m auf 1300 m in 45 s.",
+      aria:"s(t)-Diagramm: Gerade (1) von 200 m auf 1550 m, (2) von 1300 m auf 1750 m, (3) von 2200 m auf 1300 m in 45 s.",
       cross:{fx:x => fz(x,1)+" s", fy:y => fz(y,0)+" m"}}));
     const g = d.layer(), gl = d.layer(false);
     line(g, d.X(45), d.o.T, d.X(45), d.o.B, `stroke:${INK};stroke-width:1;opacity:.5`);
