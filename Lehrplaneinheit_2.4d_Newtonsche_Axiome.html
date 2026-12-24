@@ -2120,7 +2120,7 @@ queueMicrotask(() => { build(); E.renderTabs(); });
 })();
 
 /* ============ Zeichenbibliothek Dynamik (window.DYN) ============
-   v0.5 (24.12.2026; v0.3 LE 2.4b: farbige Federn, druckfeder, lineal, gummiband, pritsche; v0.4 LE 2.4c: Orte, Waagen, Kettenzug, Lasten, Werkzeuge; v0.5 LE 2.4d: boot, schlepper, anhaenger). Gemeinsam für alle Einheiten und Übungsblätter in beispiele\dynamik\ (2.4–2.6). Eigenständig (kein KIN nötig).
+   v0.6 (24.12.2026; v0.3 LE 2.4b: farbige Federn, druckfeder, lineal, gummiband, pritsche; v0.4 LE 2.4c: Orte, Waagen, Kettenzug, Lasten, Werkzeuge; v0.5 LE 2.4d: boot, schlepper, anhaenger; v0.6 LE 2.4e: kpfeil, krafteck, ponton, schleppboot, ring, rolle). Gemeinsam für alle Einheiten und Übungsblätter in beispiele\dynamik\ (2.4–2.6). Eigenständig (kein KIN nötig).
    Alle Zeichenfunktionen: erstes Argument p = SVG-Gruppe, zweites (wo genannt) defs = <defs> der Grafik (für Verläufe). Winkel in Grad, mathematisch (0 = rechts, 90 = oben). Längen in viewBox-px.
 
    GRUNDLAGEN  add(p, tag, attr, kinder) · T(p, x, y, text, klasse, attr) Text · txt(p, x, y, text, farbe, anker, stärke, klasse) Text mit Halo und Tiefstellung „F_G“, „F_{res}“ · subs(textElement)
@@ -2170,6 +2170,10 @@ queueMicrotask(() => { build(); E.renderTabs(); });
                werkzeug(p, defs, "schluessel"|"faeustel"|"zahnrad", x, y, s, rot) hängt an (x|y), Höhe WERKZEUG[art].h · last(p, defs, "motor"|"pumpe"|"presse"|"kiste"|"getriebe", x, yb, s, text) → {ay Öse, b, h}
    FAHRZEUGE   (alle fahren nach rechts, k px je m) boot(p, defs, x, yw, k, {dreh}) Arbeitsboot 5 m mit Außenborder und Fahrer, x = Heck, yw = Wasserlinie → {pr Schraube, bug, sp, top} · schlepper(p, defs, x, yb, k, {weg in m (Raddrehung), fahrer}) Stand-Schlepper 1,75 m, Vorderradantrieb → {kup, rh, rv, r, sp, ende}
                anhaenger(p, defs, x, yb, k, {L, d Deichsel, kisten 0–3, weg}) → {vorn, rh, rv, r, plat, sp, h Oberkante Ladung, ende Deichselöse}
+   KRÄFTEADDITION  KF = Farben für F_1 … F_4 · kpfeil(p, x1, y1, x2, y2, farbe, lab, {side 1 links | −1 rechts der Pfeilrichtung, d Abstand, an Lage 0 … 1, w, cls}) Pfeil mit Beschriftung daneben
+               krafteck(p, x0, y0, k, [{F, w (Winkel), col, lab, side, an}], {res:true|"Text", rs side, ran, start:true, w}) Kräftezug ab (x0|y0), k px je N → {pts [[x, y] …], Fx, Fy, F, phi}
+               ponton(p, defs, x, y, b) Arbeitsponton von oben mit Poller in der Mitte · schleppboot(p, defs, x, y, L, rot, {n Nummer, fahrt}) von oben, (x|y) = Schlepphaken am Heck, Bug in Richtung rot
+               ring(p, x, y, r) Stahlring von oben · rolle(p, defs, x, y, rot, s) Umlenkrolle am Tischrand von oben (rot = Seilrichtung nach außen)
    BEDIENUNG   breit() ≥ 800 px · beiBreite(draw) · seg(key, Liste, aktuell) Knopfreihe, press(root, key, aktuell) · zeit({id, host, max, get, set, fak, knoepfe, start, vor, ende}) Start/Pause, ↺ Zurück, Zeitregler → {stop, upd, setz, laeuft}
                ziehen(host, {start(x, y) → bool, zug(x, y), ende}) Ziehen in viewBox-Koordinaten
    DIAGRAMM    diag(host, o) wie in der Kinematik (Gitter, Achsen, Fadenkreuz mit d.cross(); o siehe unten) → d {X, Y, layer(clip), pts, path, curves}, kurve(d, g, Fn, a, b, farbe, name, {w, dash, n}) */
@@ -2554,9 +2558,28 @@ function anhaenger(p, defs, x, yb, k, o={}){ const P = M(defs), g = add(p, "g", 
   [.35, L - .35].forEach(m => { rad2(g, P, X(m), yb - r, r); if(o.weg != null) speichen(g, X(m), yb - r, r, o.weg*k/r/RAD); });
   return {g, vorn:[X(L), Y(.19)], rh:X(.35), rv:X(L - .35), r, plat:Y(.38), sp:[X(L/2), Y(.45)], h:Y(.38) - bk*.86, ende:X(L + d)}; }
 
+/* ---------- Kräfteaddition (LE 2.4e) ---------- */
+const KF = ["var(--k-z)", "var(--k-n)", "var(--k-a)", "var(--k-h)"];
+function kpfeil(p, x1, y1, x2, y2, col, lab, o={}){ const g = pfeil(p, x1, y1, x2, y2, col, o.w || 5), L = Math.hypot(x2 - x1, y2 - y1); if(!lab || L < 1.5) return g;
+  const s = o.side || 1, nx = s*(y2 - y1)/L, ny = -s*(x2 - x1)/L, d = (o.d || 11) + (Math.abs(nx) <= .35 ? 24*Math.abs(nx) : 0), a = o.an != null ? o.an : .5; txt(p, x1 + (x2 - x1)*a + nx*d, y1 + (y2 - y1)*a + ny*d + 5 + (ny > 0 ? 5*ny : ny < -.6 ? -3 : 0), lab, col, nx > .35 ? "start" : nx < -.35 ? "end" : "middle", 700, o.cls || "lbl"); return g; }
+function krafteck(p, x0, y0, k, L, o={}){ let x = x0, y = y0; const pts = [[x, y]]; L.forEach(q => { const X = x + q.F*k*cos(q.w), Y = y - q.F*k*sin(q.w); kpfeil(p, x, y, X, Y, q.col, q.lab, Object.assign({}, q, {w:o.w})); x = X; y = Y; pts.push([x, y]); });
+  const Fx = (x - x0)/k, Fy = (y0 - y)/k, F = Math.hypot(Fx, Fy); if(o.res && F*k > 3) kpfeil(p, x0, y0, x, y, FARBE.res, o.res === true ? "F_{res}" : o.res, {w:(o.w || 5) + 1, side:o.rs || -1, an:o.ran}); if(o.start) add(p, "circle", {cx:x0, cy:y0, r:5, style:"fill:var(--surface);stroke:var(--ink);stroke-width:2"});
+  return {pts, Fx, Fy, F, phi:(Math.atan2(Fy, Fx)/RAD + 360) % 360}; }
+function ponton(p, defs, x, y, b){ const P = M(defs), g = add(p, "g", {transform:`translate(${x},${y})`}), h = b/2, u = b/90;
+  add(g, "rect", {x:-h + 3*u, y:-h + 4*u, width:b, height:b, rx:5*u, fill:"#0b2c40", opacity:.35}); add(g, "rect", {x:-h, y:-h, width:b, height:b, rx:5*u, fill:"#b3432f", stroke:"#5a0d09", "stroke-width":1.2}); add(g, "rect", {x:-h + 5*u, y:-h + 5*u, width:b - 10*u, height:b - 10*u, rx:2*u, fill:"#9aa5ae", stroke:"#59636c"});
+  for(let i = 1; i < 8; i++){ const q = -h + 5*u + i*(b - 10*u)/8; line(g, q, -h + 5*u, q, h - 5*u, "stroke:#7b868f;stroke-width:.9"); } [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([i, j]) => { add(g, "rect", {x:i*h*.62 - 9*u, y:j*h*.62 - 9*u, width:18*u, height:18*u, rx:2*u, fill:P.s_stahl, stroke:"#454e56"}); line(g, i*h*.62 - 5*u, j*h*.62, i*h*.62 + 5*u, j*h*.62, "stroke:#454e56;stroke-width:1.6"); });
+  add(g, "rect", {x:-13*u, y:-13*u, width:26*u, height:26*u, rx:3*u, fill:"#59636c", stroke:"#30363c"}); add(g, "circle", {cx:0, cy:0, r:9*u, fill:rad(defs, [[0,"#ffe08a"],[.6,"#e2a516"],[1,"#7a4f00"]], .38,.34,.7), stroke:"#4c3a0a"}); return g; }
+function schleppboot(p, defs, x, y, L, rot, o={}){ const P = M(defs), u = L/100, g = add(p, "g", {transform:`translate(${x},${y}) rotate(${-rot}) scale(${u})`});
+  if(o.fahrt) [[-1, 8], [1, 8]].forEach(([s]) => add(g, "path", {d:`M-2,${s*6} q-16,${s*3} -30,${s*13} q14,${-s*2} 26,${-s*1} z`, fill:"#fff", opacity:.65})); if(o.fahrt) add(g, "path", {d:"M98,-3 q-20,-22 -56,-28 M98,3 q-20,22 -56,28", style:"fill:none;stroke:#fff;stroke-width:3;opacity:.6"});
+  add(g, "path", {d:"M4,-13 Q4,-19 12,-20 L58,-20 Q84,-16 100,3 Q84,22 58,25 L12,25 Q4,24 4,18 Z", fill:"#0b2c40", opacity:.3}); add(g, "path", {d:"M0,-16 Q0,-21 8,-21 L58,-21 Q84,-17 99,0 Q84,17 58,21 L8,21 Q0,21 0,16 Z", fill:"#1d2329", stroke:"#10181e", "stroke-width":1.2}); add(g, "path", {d:"M5,-13 Q5,-16 9,-16 L57,-16 Q79,-13 91,0 Q79,13 57,16 L9,16 Q5,16 5,13 Z", fill:"#b9793f", stroke:"#6b4720"});
+  [-8, 0, 8].forEach(q => line(g, 7, q, 40, q, "stroke:#8d5a2c;stroke-width:.8")); add(g, "rect", {x:36, y:-12, width:34, height:24, rx:4, fill:"#f4f6f7", stroke:"#59636c", "stroke-width":1.1}); add(g, "path", {d:"M62,-10 L68,-9 L68,9 L62,10 Z", fill:"#25323d"}); add(g, "circle", {cx:44, cy:0, r:6, fill:P.q_rot, stroke:"#5a0d09"}); add(g, "circle", {cx:44, cy:0, r:3, fill:"#1d2329"});
+  line(g, 0, 0, 14, 0, "stroke:#30363c;stroke-width:3.4"); add(g, "circle", {cx:14, cy:0, r:5, fill:"#e2a516", stroke:"#4c3a0a"}); if(o.n){ const q = add(g, "g", {transform:`translate(26,0) rotate(${rot})`}); T(q, 0, 5.4, o.n, "lbl-s", {"text-anchor":"middle", style:"fill:#fff;font-weight:700;font-size:16px;paint-order:stroke;stroke:#1d2329;stroke-width:3.5px"}); } return g; }
+function ring(p, x, y, r=11){ [["#2f363d", 6.5], ["#a9b4bd", 4.4], ["#eef2f5", 1.3]].forEach(([c, w]) => add(p, "circle", {cx:x, cy:y, r, style:`fill:none;stroke:${c};stroke-width:${w}`})); }
+function rolle(p, defs, x, y, rot, s=1){ const P = M(defs), g = add(p, "g", {transform:`translate(${x},${y}) rotate(${-rot}) scale(${s})`}); add(g, "rect", {x:-16, y:-9, width:24, height:18, rx:3, fill:P.s_dunkel, stroke:"#10181e"}); add(g, "rect", {x:-9, y:-12, width:26, height:4, rx:1.5, fill:P.s_stahl, stroke:"#3f474f", "stroke-width":.7}); add(g, "rect", {x:-9, y:8, width:26, height:4, rx:1.5, fill:P.s_stahl, stroke:"#3f474f", "stroke-width":.7}); add(g, "rect", {x:-3, y:-6, width:20, height:12, rx:2.5, fill:P.q_messing, stroke:"#5c460c", "stroke-width":.8}); line(g, -16, 0, 14, 0, "stroke:#2f363d;stroke-width:2.2"); return g; }
+
 window.DYN = {add, T, txt, f, fz, subs, line, dot, dim, bogen, rechterWinkel, ebene, achsen, cos, sin, M, szene, boden, auflage, karo, FARBE, pfeil, kraft, kraefte, wirkungslinie, schwerpunkt, vpfeil, massstab, feder, druckfeder, gummiband, lineal, pritsche, FEDERFARBE, seil, haken, oese, kraftmesser, digital, gewicht, kiste, karton, wagen, laborwagen,
   schrank, flasche, stativ, hand, person, puck, motor, hammer, nagel, lupe, rad:rad2, gelenk, breit, beiBreite, seg, press, zeit, ziehen, diag, kurve,
-  ORTE, landschaft, fenster, tafel, anzeige, balkenwaage, werkzeug, WERKZEUG, kette, kettenzug, kranwaage, plattformwaage, last, LAST, boot, schlepper, anhaenger, speichen};
+  ORTE, landschaft, fenster, tafel, anzeige, balkenwaage, werkzeug, WERKZEUG, kette, kettenzug, kranwaage, plattformwaage, last, LAST, boot, schlepper, anhaenger, speichen, KF, kpfeil, krafteck, ponton, schleppboot, ring, rolle};
 })();
 
 /* ============ Grafiken und Simulationen LE 2.4d Newtonsche Axiome (v0.2, 24.12.2026) ============
