@@ -2142,7 +2142,7 @@ queueMicrotask(() => { build(); E.renderTabs(); });
 })();
 
 /* ============ Zeichenbibliothek Dynamik (window.DYN) ============
-   v0.4 (24.12.2026; v0.3 LE 2.4b: farbige Federn, druckfeder, lineal, gummiband, pritsche; v0.4 LE 2.4c: Orte, Waagen, Kettenzug, Lasten, Werkzeuge). Gemeinsam für alle Einheiten und Übungsblätter in beispiele\dynamik\ (2.4–2.6). Eigenständig (kein KIN nötig).
+   v0.5 (24.12.2026; v0.3 LE 2.4b: farbige Federn, druckfeder, lineal, gummiband, pritsche; v0.4 LE 2.4c: Orte, Waagen, Kettenzug, Lasten, Werkzeuge; v0.5 LE 2.4d: boot, schlepper, anhaenger). Gemeinsam für alle Einheiten und Übungsblätter in beispiele\dynamik\ (2.4–2.6). Eigenständig (kein KIN nötig).
    Alle Zeichenfunktionen: erstes Argument p = SVG-Gruppe, zweites (wo genannt) defs = <defs> der Grafik (für Verläufe). Winkel in Grad, mathematisch (0 = rechts, 90 = oben). Längen in viewBox-px.
 
    GRUNDLAGEN  add(p, tag, attr, kinder) · T(p, x, y, text, klasse, attr) Text · txt(p, x, y, text, farbe, anker, stärke, klasse) Text mit Halo und Tiefstellung „F_G“, „F_{res}“ · subs(textElement)
@@ -2190,6 +2190,8 @@ queueMicrotask(() => { build(); E.renderTabs(); });
                balkenwaage(p, defs, x, yb, s, winkel, {schnur, schale}) winkel > 0: links tiefer → {L:[x, y], R:[x, y] Mitte der Schalenoberkante, b halbe Schalenbreite} · plattformwaage(p, defs, x, yb, b, text, {seite, h, w}) → {y Oberkante}
                kranwaage(p, defs, x, y, text, {schild, b}) → {hy Hakengrund} · kettenzug(p, defs, x, y, y2, {text}) mit Kette bis y2 · kette(p, x, y1, y2)
                werkzeug(p, defs, "schluessel"|"faeustel"|"zahnrad", x, y, s, rot) hängt an (x|y), Höhe WERKZEUG[art].h · last(p, defs, "motor"|"pumpe"|"presse"|"kiste"|"getriebe", x, yb, s, text) → {ay Öse, b, h}
+   FAHRZEUGE   (alle fahren nach rechts, k px je m) boot(p, defs, x, yw, k, {dreh}) Arbeitsboot 5 m mit Außenborder und Fahrer, x = Heck, yw = Wasserlinie → {pr Schraube, bug, sp, top} · schlepper(p, defs, x, yb, k, {weg in m (Raddrehung), fahrer}) Stand-Schlepper 1,75 m, Vorderradantrieb → {kup, rh, rv, r, sp, ende}
+               anhaenger(p, defs, x, yb, k, {L, d Deichsel, kisten 0–3, weg}) → {vorn, rh, rv, r, plat, sp, h Oberkante Ladung, ende Deichselöse}
    BEDIENUNG   breit() ≥ 800 px · beiBreite(draw) · seg(key, Liste, aktuell) Knopfreihe, press(root, key, aktuell) · zeit({id, host, max, get, set, fak, knoepfe, start, vor, ende}) Start/Pause, ↺ Zurück, Zeitregler → {stop, upd, setz, laeuft}
                ziehen(host, {start(x, y) → bool, zug(x, y), ende}) Ziehen in viewBox-Koordinaten
    DIAGRAMM    diag(host, o) wie in der Kinematik (Gitter, Achsen, Fadenkreuz mit d.cross(); o siehe unten) → d {X, Y, layer(clip), pts, path, curves}, kurve(d, g, Fn, a, b, farbe, name, {w, dash, n}) */
@@ -2549,9 +2551,34 @@ function last(p, defs, art, x, yb, s=1, text=""){ const P = M(defs), [b, h] = LA
     else { kiste(g, defs, 0, 0, 104, 82); ty = -36; } }
   if(text) tafel(g, tx, ty, text, {fs:16}); return {g, ay:yb - h*s - 4*s, b:b*s, h:h*s}; }
 
+/* ---------- v0.5 (LE 2.4d): Arbeitsboot, Elektroschlepper, Anhänger, Rollwagen-Person ---------- */
+/* Boot nach rechts, x = Heck, yw = Wasserlinie, k px je m (Länge 5 m) → {pr Schraube, bug [x, y] an der Wasserlinie, sp Schwerpunkt, top}; dreh = Drehwinkel der Schraube */
+function boot(p, defs, x, yw, k, o={}){ const P = M(defs), g = add(p, "g", {}), X = m => +(x + m*k).toFixed(1), Y = h => +(yw - h*k).toFixed(1), R = (a, b, w, h, fill, st, e) => add(g, "rect", Object.assign({x:X(a), y:Y(b), width:w*k, height:h*k, fill, stroke:st || "none"}, e));
+  person(g, defs, {x:X(1.75), yb:Y(.12), h:1.75*k, pose:"stehen", hand:[X(2.2), Y(1.12)]});
+  add(g, "path", {d:`M${X(2.12)},${Y(.6)} L${X(2.2)},${Y(1.1)} L${X(2.62)},${Y(1.18)} L${X(3.05)},${Y(.7)} L${X(3.05)},${Y(.5)} L${X(2.12)},${Y(.5)} Z`, fill:P.s_weiss, stroke:"#59636c", "stroke-width":1}); add(g, "path", {d:`M${X(2.62)},${Y(1.18)} L${X(2.5)},${Y(1.62)} L${X(3.05)},${Y(.7)} Z`, fill:"#bfe0f2", stroke:"#59636c", "stroke-width":1, opacity:.85}); line(g, X(2.12), Y(1.02), X(2.24), Y(1.2), "stroke:#1d2329;stroke-width:3;stroke-linecap:round");
+  /* Außenborder */ add(g, "path", {d:`M${X(-.27)},${Y(.62)} L${X(-.33)},${Y(-.5)} L${X(-.12)},${Y(-.5)} L${X(-.08)},${Y(.62)} Z`, fill:P.q_stahl, stroke:"#3f474f", "stroke-width":.9}); add(g, "path", {d:`M${X(-.5)},${Y(-.44)} L${X(0)},${Y(-.4)} L${X(.02)},${Y(-.5)} L${X(-.5)},${Y(-.5)} Z`, fill:P.s_dunkel}); add(g, "ellipse", {cx:X(-.54), cy:Y(-.46), rx:.045*k, ry:(.06 + .14*Math.abs(Math.cos(o.dreh || 0)))*k, fill:"#c39a2c", stroke:"#5c460c", "stroke-width":.7}); add(g, "path", {d:`M${X(-.4)},${Y(.62)} L${X(-.42)},${Y(.95)} Q${X(-.4)},${Y(1.12)} ${X(-.18)},${Y(1.12)} Q${X(.04)},${Y(1.1)} ${X(.05)},${Y(.9)} L${X(.05)},${Y(.62)} Z`, fill:P.s_dunkel, stroke:"#1d2329", "stroke-width":1}); line(g, X(-.38), Y(.78), X(.03), Y(.78), "stroke:#d8453a;stroke-width:2.4");
+  /* Rumpf */ add(g, "path", {d:`M${X(0)},${Y(.66)} L${X(3.3)},${Y(.68)} Q${X(4.4)},${Y(.74)} ${X(5)},${Y(.98)} Q${X(4.7)},${Y(.25)} ${X(4)},${Y(-.12)} Q${X(3.6)},${Y(-.26)} ${X(3)},${Y(-.26)} L${X(.08)},${Y(-.22)} Z`, fill:lin(defs, [[0,"#f6f8fa"],[.38,"#dfe6eb"],[.4,"#1f659c"],[1,"#0f436b"]], 0,0,0,1), stroke:"#0c3352", "stroke-width":1.3, "stroke-linejoin":"round"}); add(g, "path", {d:`M${X(0)},${Y(.66)} L${X(3.3)},${Y(.68)} Q${X(4.4)},${Y(.74)} ${X(5)},${Y(.98)}`, style:"fill:none;stroke:#30363c;stroke-width:3;stroke-linecap:round"});
+  return {g, pr:[X(-.5), Y(-.46)], bug:[X(4.15), Y(-.02)], sp:[X(2.3), Y(.24)], top:Y(1.9)}; }
+/* Stand-Schlepper nach rechts, x = Heck, k px je m (Länge 1,75 m), Vorderradantrieb → {kup [x, y] Kupplung hinten, rv, rh Radmitte x, r, sp}; weg = gefahrener Weg in m (dreht die Räder), fahrer:false ohne Person */
+function speichen(g, x, y, r, dreh){ for(let i = 0; i < 3; i++) line(g, x + r*.5*cos(60*i - dreh), y - r*.5*sin(60*i - dreh), x - r*.5*cos(60*i - dreh), y + r*.5*sin(60*i - dreh), "stroke:#3a3f44;stroke-width:1.5"); add(g, "circle", {cx:x, cy:y, r:r*.17, fill:"#30363c"}); }
+function schlepper(p, defs, x, yb, k, o={}){ const P = M(defs), g = add(p, "g", {}), X = m => +(x + m*k).toFixed(1), Y = h => +(yb - h*k).toFixed(1), r = .15*k;
+  add(g, "path", {d:`M${X(.04)},${Y(.2)} L${X(.04)},${Y(.92)} Q${X(.04)},${Y(1)} ${X(.1)},${Y(1)}`, style:"fill:none;stroke:#30363c;stroke-width:5;stroke-linecap:round"});
+  if(o.fahrer !== false) person(g, defs, {x:X(.34), yb:Y(.22), h:1.72*k, pose:"stehen", hand:[X(.66), Y(1.16)]});
+  add(g, "path", {d:`M${X(.8)},${Y(.9)} L${X(.68)},${Y(1.13)}`, style:"stroke:#30363c;stroke-width:4;stroke-linecap:round"}); add(g, "path", {d:`M${X(.58)},${Y(1.12)} L${X(.76)},${Y(1.19)}`, style:"stroke:#1d2329;stroke-width:5.5;stroke-linecap:round"});
+  add(g, "rect", {x:X(0), y:Y(.24), width:.66*k, height:.12*k, rx:2, fill:P.s_dunkel, stroke:"#1d2329"}); add(g, "path", {d:`M${X(.6)},${Y(.12)} L${X(.6)},${Y(.84)} Q${X(.62)},${Y(.95)} ${X(.76)},${Y(.95)} L${X(1.38)},${Y(.88)} Q${X(1.6)},${Y(.84)} ${X(1.66)},${Y(.62)} L${X(1.72)},${Y(.24)} Q${X(1.72)},${Y(.12)} ${X(1.62)},${Y(.12)} Z`, fill:P.s_gelb, stroke:"#7a4f00", "stroke-width":1.3}); add(g, "path", {d:`M${X(.72)},${Y(.78)} L${X(1.32)},${Y(.72)} L${X(1.32)},${Y(.6)} L${X(.72)},${Y(.6)} Z`, fill:"#2a2f35", opacity:.85}); add(g, "rect", {x:X(1.56), y:Y(.6), width:.1*k, height:.12*k, rx:2, fill:"#fff3c4", stroke:"#8d6a00", "stroke-width":.7}); add(g, "rect", {x:X(.6), y:Y(.2), width:1.14*k, height:.08*k, rx:2, fill:"#30363c"});
+  [[.3, r*.86], [1.32, r]].forEach(([m, q]) => { rad2(g, P, X(m), yb - q, q); if(o.weg != null) speichen(g, X(m), yb - q, q, o.weg*k/q/RAD); });
+  return {g, kup:[X(0), Y(.19)], rh:X(.3), rv:X(1.32), r, sp:[X(1), Y(.5)], ende:X(1.74)}; }
+/* Plattformanhänger, x = hintere Kante, L in m, Deichsel nach rechts bis x + L·k + d·k; kisten 0–3 → {vorn [x, y] Ansatz der Deichsel, rh, rv, plat, sp} */
+function anhaenger(p, defs, x, yb, k, o={}){ const P = M(defs), g = add(p, "g", {}), L = o.L || 2.1, d = o.d != null ? o.d : .55, X = m => +(x + m*k).toFixed(1), Y = h => +(yb - h*k).toFixed(1), r = .13*k, n = o.kisten || 0, bk = L/3*.94*k;
+  if(d > 0){ line(g, X(L - .1), Y(.19), X(L + d), Y(.19), "stroke:#2f363d;stroke-width:6"); line(g, X(L - .1), Y(.19), X(L + d), Y(.19), "stroke:#a9b4bd;stroke-width:3"); oese(g, X(L + d), Y(.19), 3.6); }
+  add(g, "rect", {x:X(0), y:Y(.38), width:L*k, height:.1*k, rx:2, fill:P.s_blau, stroke:"#0c3352", "stroke-width":1}); add(g, "rect", {x:X(.1), y:Y(.29), width:(L - .2)*k, height:.05*k, fill:"#30363c"}); line(g, X(.03), Y(.38), X(.03), Y(.95), "stroke:#2f363d;stroke-width:4;stroke-linecap:round");
+  for(let i = 0; i < n; i++) kiste(g, defs, X(.05) + bk*(i + .5) + i*2, Y(.38), bk, bk*.86);
+  [.35, L - .35].forEach(m => { rad2(g, P, X(m), yb - r, r); if(o.weg != null) speichen(g, X(m), yb - r, r, o.weg*k/r/RAD); });
+  return {g, vorn:[X(L), Y(.19)], rh:X(.35), rv:X(L - .35), r, plat:Y(.38), sp:[X(L/2), Y(.45)], h:Y(.38) - bk*.86, ende:X(L + d)}; }
+
 window.DYN = {add, T, txt, f, fz, subs, line, dot, dim, bogen, rechterWinkel, ebene, achsen, cos, sin, M, szene, boden, auflage, karo, FARBE, pfeil, kraft, kraefte, wirkungslinie, schwerpunkt, vpfeil, massstab, feder, druckfeder, gummiband, lineal, pritsche, FEDERFARBE, seil, haken, oese, kraftmesser, digital, gewicht, kiste, karton, wagen, laborwagen,
   schrank, flasche, stativ, hand, person, puck, motor, hammer, nagel, lupe, rad:rad2, gelenk, breit, beiBreite, seg, press, zeit, ziehen, diag, kurve,
-  ORTE, landschaft, fenster, tafel, anzeige, balkenwaage, werkzeug, WERKZEUG, kette, kettenzug, kranwaage, plattformwaage, last, LAST};
+  ORTE, landschaft, fenster, tafel, anzeige, balkenwaage, werkzeug, WERKZEUG, kette, kettenzug, kranwaage, plattformwaage, last, LAST, boot, schlepper, anhaenger, speichen};
 })();
 
 /* ============ Grafiken und Simulationen LE 2.4a Kräfte und Kraftmessung (v0.2, 24.12.2026) ============
