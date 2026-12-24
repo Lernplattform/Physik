@@ -2422,6 +2422,10 @@ Object.assign(window.KIN = window.KIN || {}, {BEW:{ideal, real, MOTO, FLUG, AUTO
 "use strict";
 const {el} = LM.G;
 const add = (p, tag, a, k) => p.appendChild(el(tag, a, k));
+/* v0.3 (24.12.2026): geschätzte Textbreite in viewBox-Einheiten (Schrift ist auf dem Handy größer), damit Beschriftungen im Bild bleiben */
+const mobil = () => !!(window.matchMedia && window.matchMedia("(max-width:520px)").matches);
+const breite = (t, cls="lbl-s") => String(t).length*(cls === "lbl" ? (mobil() ? 10.4 : 8.8) : (mobil() ? 9 : 7.6));
+const HALO = "paint-order:stroke;stroke:var(--surface);stroke-width:3px";
 const f = (x, d=1) => (Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d).replace(".", ",").replace("-", "−");
 
 function profil(K){
@@ -2447,7 +2451,7 @@ function diag(host, o){
   const near = (a,b) => Math.abs(a-b) < 1e-6;
   for(let t=t0; t<=t1+1e-9; t+=tst){ const lab = near(((t-t0)/tls) % 1, 0) || near(((t-t0)/tls) % 1, 1);
     add(g, "line", {x1:X(t), x2:X(t), y1:o.T, y2:o.B, style:`stroke:var(--line);stroke-width:${lab?1:.5}`});
-    if(lab) add(g, "text", {x:X(t), y:o.B+18, "text-anchor":"middle", class:"lbl-s"}, [ft(t)]); }
+    if(lab) add(g, "text", {x:Math.min(X(t), o.w - 1 - breite(ft(t))/2), y:o.B+18, "text-anchor":"middle", class:"lbl-s"}, [ft(t)]); }
   for(let s=s0; s<=s1+1e-9; s+=sst){ const lab = near(((s-s0)/sls) % 1, 0) || near(((s-s0)/sls) % 1, 1);
     add(g, "line", {x1:o.L, x2:o.R, y1:Y(s), y2:Y(s), style:`stroke:var(--line);stroke-width:${lab?1:.5}`});
     if(lab) add(g, "text", {x:o.L-6, y:Y(s)+4, "text-anchor":"end", class:"lbl-s"}, [fs(s)]); }
@@ -2475,11 +2479,17 @@ function dreieck(d, g, ta, sa, tb, sb, o={}){
   const col = o.col || "var(--rust)", xa=d.X(ta), ya=d.Y(sa), xb=d.X(tb), yb=d.Y(sb);
   add(g, "path", {d:`M${xa},${ya} L${xb},${ya} L${xb},${yb} Z`, style:`fill:${col};fill-opacity:.12;stroke:${col};stroke-width:2`});
   if(o.lab !== false){
-    add(g, "text", {x:(xa+xb)/2, y:ya+(yb<ya?17:-7), "text-anchor":"middle", class:"lbl", style:`fill:${col}`}, [o.dtTxt || "Δt"]);
-    add(g, "text", {x:xb+5, y:(ya+yb)/2+5, class:"lbl", style:`fill:${col}`}, [o.dsTxt || "Δs"]);
+    /* v0.3 (24.12.2026): Beschriftung bleibt im Bild: Δt nicht über den Rand und nicht auf die Achsenzahlen, Δs/Δv bei Platzmangel links in das Dreieck oder in eine zweite Zeile */
+    const dt = o.dtTxt || "Δt", ds = o.dsTxt || "Δs", W = d.o.w, wt = breite(dt, "lbl"), ws = breite(ds, "lbl"), auf = yb < ya, h = Math.abs(yb - ya), st = {class:"lbl", style:`fill:${col};${HALO}`};
+    const innen = auf && ya + 17 > d.o.B + 4 && h > 40 && xb - xa > wt + 8, y1 = innen ? ya - 7 : ya + (auf ? 17 : -7);
+    const g2 = d.svg.contains(g) && g.getAttribute("clip-path") ? d.beschr || (d.beschr = d.layer(false)) : g;   // Beschriftung nicht mit der Kurvenebene abschneiden
+    add(g2, "text", Object.assign({x:Math.max(d.o.L + 2 + wt/2, Math.min((xa+xb)/2, W - 3 - wt/2)), y:y1, "text-anchor":"middle"}, st), [dt]);
+    if(xb + 5 + ws <= W - 2) add(g2, "text", Object.assign({x:xb+5, y:(ya+yb)/2+5}, st), [ds]);
+    else if((xb - xa)/2 > ws + 4 && h > 24) add(g2, "text", Object.assign({x:xb-6, y:(ya+yb)/2 + (auf ? (innen ? -2 : 9) : 1), "text-anchor":"end"}, st), [ds]);
+    else add(g2, "text", Object.assign({x:W - 3, y:y1 + (auf ? 18 : -18), "text-anchor":"end"}, st), [ds]);
   }
 }
-Object.assign(window.KIN = window.KIN || {}, {diag, profil, dreieck, SEG11, SEG13});
+Object.assign(window.KIN = window.KIN || {}, {diag, profil, dreieck, SEG11, SEG13, breite, mobil});
 
 /* v0.2 (17.11.2026, LE 2.2b): qualitatives Mini-Diagramm (ohne Zahlen) der Größe q ("s", "v", "a") einer Funktion F auf [0, o.T (10)];
    o = {col, nr (Kennzeichen im Kreis), aria, dim}. Nullinie mit „0“; bei negativen Werten kräftige t-Achse bei null. */
@@ -2681,7 +2691,7 @@ let nClip = 0;
 function wszene(host, o){
   host.innerHTML = "";
   const w = o.w || 420, h = o.h || 300, top = o.top != null ? o.top : 0.15*o.h0, pb = o.pb != null ? o.pb : 26;
-  const k = Math.min(w/(o.x1 - o.x0), (h - pb - 6)/(o.h0 + top)), Xo = -o.x0*k + (o.center === false ? 0 : Math.max(0, (w - (o.x1 - o.x0)*k)/2)), Yo = 6 + top*k;   // zentriert, wenn die Höhe begrenzt
+  const k = Math.min(w/(o.x1 - o.x0), (h - pb - 6)/(o.h0 + top)), Xo = -o.x0*k + (o.center === false ? 0 : Math.max(0, (w - (o.x1 - o.x0)*k)/2)), Yo = Math.max(6 + top*k, o.minTop ? Math.max(Math.min(o.minTop, h - pb - o.h0*k), (h - pb - o.h0*k)*.5) : 0);   // minTop: Mindestabstand (px) über dem Abwurfpunkt, freie Höhe je zur Hälfte Himmel und Boden; zentriert, wenn die Höhe begrenzt
   const X = x => Xo + x*k, Y = y => Yo + y*k, yb = Y(o.h0);
   const svg = el("svg", {viewBox:`0 0 ${w} ${h}`, role:"img", "aria-label":o.aria || "", class:"gfx big fall hell"});
   const defs = el("defs"); svg.appendChild(defs); host.appendChild(svg);
@@ -2948,7 +2958,7 @@ window.KIN = window.KIN || {}; window.KIN.gps = gps; window.KIN.GPS_S = GPS_S; w
    KIN.strasse(host, o) zeichnet eine gerade Straße (zwei Fahrstreifen) mit Landmarken und Maßband und gibt zurück:
      {svg, defs, X(s), fzLayer, setFz(liste)}
      o = {w (viewBox-Breite, Standard 420), sMin, sMax (sichtbarer Bereich in m), tick (Teilstrich), lab (Beschriftung alle …),
-          zahlen (false: Maßband nur mit „0“ beschriften), gleis (1|2: Gleise statt Straße; Fahrzeug mit y: 77 = eingleisig), marks:[{s, typ:"ortsschild"|"baum"|"ampel"|"haus"|"tempo"|"bahnhof", txt}], nullpunkt (Ort des Ursprungs, Standard 0),
+          zahlen (false: Maßband nur mit „0“ beschriften), band (false: ohne Maßband, dazu h: 100), gleis (1|2: Gleise statt Straße; Fahrzeug mit y: 77 = eingleisig), marks:[{s, typ:"ortsschild"|"baum"|"ampel"|"haus"|"tempo"|"bahnhof", txt}], nullpunkt (Ort des Ursprungs, Standard 0),
           richtung (+1: positive Achse nach rechts, −1: nach links), aria}
    Beschriftung des Maßbands: Koordinate (Ort − nullpunkt)·richtung, also der Abstand zum gewählten Ursprung mit Vorzeichen.
    KIN.fz(p, defs, typ, x, y, dir, farbe, nr) zeichnet ein Fahrzeug in Draufsicht: typ "auto"|"lkw"|"motorrad"|"zug"|"rad",
@@ -3032,8 +3042,8 @@ function mark(p, defs, typ, x, txt){
     add(g, "rect", {x:x+3, y:40, width:6, height:12, fill:"#5c656d"});
   } else if(typ === "tempo"){
     add(g, "line", {x1:x, y1:36, x2:x, y2:52, style:"stroke:#6b7177;stroke-width:2"});
-    add(g, "circle", {cx:x, cy:24, r:12, fill:"#fff", stroke:"#d22", "stroke-width":3.5});
-    T(g, x, 28.5, txt || "100", "lbl-s", {"text-anchor":"middle", style:"fill:#111;font-weight:600"});
+    add(g, "circle", {cx:x, cy:KIN.mobil() ? 20 : 22, r:KIN.mobil() ? 16.5 : 14, fill:"#fff", stroke:"#d22", "stroke-width":3.5});
+    T(g, x, KIN.mobil() ? 25.5 : 26.5, txt || "100", "lbl-s", {"text-anchor":"middle", style:`fill:#111;font-weight:600;font-size:${KIN.mobil() ? 15.5 : 13}px`});
   } else if(typ === "bahnhof"){
     add(g, "rect", {x:x-16, y:30, width:32, height:22, fill:"#d9c7a3", stroke:"#6e4e26", "stroke-width":.7});
     add(g, "path", {d:`M${x-19},31 L${x},20 L${x+19},31 Z`, fill:"#5c656d"});
@@ -3051,7 +3061,7 @@ function strasse(host, o){
   (o.marks || []).forEach(m => mark(gm, defs, m.typ, X(m.s), m.txt));
   if(o.gleis){                                                                  // v0.2: Gleise statt Straße (o.gleis = 1 eingleisig, 2 zweigleisig)
     add(svg, "rect", {x:0, y:56, width:W, height:42, fill:"#9a9182"});
-    (o.gleis === 1 ? [77] : [SPUR.l, SPUR.r]).forEach(y => { for(let x=4;x<W;x+=9) add(svg, "rect", {x, y:y-8, width:4, height:16, fill:"#6e4e26"});
+    (o.gleis === 1 ? [77] : [SPUR.l, SPUR.r]).forEach(y => { for(let x=4;x<W-3;x+=9) add(svg, "rect", {x, y:y-8, width:4, height:16, fill:"#6e4e26"});
       [y-5, y+5].forEach(yy => add(svg, "line", {x1:0, x2:W, y1:yy, y2:yy, style:"stroke:#4a535c;stroke-width:1.6"})); });
   } else {
     add(svg, "rect", {x:0, y:56, width:W, height:42, fill:P.asphalt});
@@ -3059,7 +3069,7 @@ function strasse(host, o){
     add(svg, "line", {x1:0, x2:W, y1:77, y2:77, style:"stroke:#f4f4f4;stroke-width:1.4;stroke-dasharray:10 8"});
   }
   /* Maßband: Teilstriche, Beschriftung relativ zum gewählten Ursprung */
-  const gb = add(svg, "g", {}), yb = 104, step = o.tick || 50, lab = o.lab || 100;
+  const gb = add(svg, "g", o.band === false ? {display:"none"} : {}), yb = 104, step = o.tick || 50, lab = o.lab || 100;
   add(gb, "line", {x1:L, x2:R, y1:yb, y2:yb, style:"stroke:var(--ink);stroke-width:1.2"});
   const near = (a, b) => Math.abs(a - b) < 1e-6;
   for(let s = Math.ceil(o.sMin/step)*step; s <= o.sMax + 1e-9; s += step){
@@ -3073,10 +3083,19 @@ function strasse(host, o){
   const xa = ri > 0 ? R - 46 : L + 46, xb = ri > 0 ? R - 2 : L + 2;
   KIN.arrow(gb, xa, yb + 34, xb, yb + 34, "var(--err)", 2);
   T(gb, ri > 0 ? xa - 6 : xa + 6, yb + 39, o.achse || "s in m", "lbl-s", {"text-anchor":ri > 0 ? "end" : "start", style:"fill:var(--err)"});
-  const fzLayer = add(svg, "g", {});
+  /* v0.5 (24.12.2026): Fahrzeuge am Bildrand abgeschnitten (svg.gfx hat overflow:visible); wer außerhalb ist, erscheint als Randmarke mit Ort („▶ 700 m“) */
+  const cid = "str" + Math.random().toString(36).slice(2, 8); defs.appendChild(el("clipPath", {id:cid}, [el("rect", {x:0, y:0, width:W, height:H})]));
+  const fzLayer = add(svg, "g", {"clip-path":`url(#${cid})`});
+  const COL = {blau:"var(--blue)", rot:"var(--err)", gelb:"var(--maybe)", gruen:"var(--ok)", grau:"var(--muted)"};
+  const randmarke = (f, re, n) => { const g = add(fzLayer, "g", {}), c = COL[f.farbe] || "var(--ink)", d = re ? -1 : 1, x = re ? W - 4 : 4, y = 46 - n*18;      // am Straßenrand über der Fahrbahn
+    add(g, "path", {d:`M${x},${y} l${d*11},-7 v14 z`, style:`fill:${c}`});
+    if(o.zahlen !== false) T(g, x + d*16, y + 5, `${String(Math.round((f.s - n0)*ri)).replace("-", "−")} m`, "lbl-s", {"text-anchor":re ? "end" : "start", style:`fill:${c};font-weight:700;paint-order:stroke;stroke:var(--surface);stroke-width:4px`}); };
   return {svg, defs, X, fzLayer, W, H,
     setFz(list){ while(fzLayer.firstChild) fzLayer.removeChild(fzLayer.firstChild);
-      list.forEach(f => { const x = X(f.s); if(x < -40 || x > W + 40) return; fz(fzLayer, defs, f.typ, x, f.y || (f.dir > 0 ? SPUR.r : SPUR.l), f.dir, f.farbe, f.nr); }); }};
+      const voll = {l:0, r:0};
+      list.forEach(f => { const x = X(f.s), y = f.y || (f.dir > 0 ? SPUR.r : SPUR.l);
+        if(x < 6 || x > W - 6){ const re = x > W/2; randmarke(f, re, voll[re ? "r" : "l"]++); return; }
+        fz(fzLayer, defs, f.typ, x, y, f.dir, f.farbe, f.nr); }); }};
 }
 /* v0.3 (17.11.2026, Lehrkraft: „Immer wenn sinnvoll Abbildungen oder Simulationen/Animationen verwenden!“): Abbildungen in Lesetexten.
    KIN.film(host, o) = Filmstreifen: dieselbe Straße zu mehreren Zeitpunkten untereinander (wie Einzelbilder eines Videos).
@@ -3085,7 +3104,7 @@ function strasse(host, o){
           rows:[{t:"t = 0", fz:[{s, typ, farbe, spur:0|1 (0 = untere Spur), dir, txt (Text rechts bzw. links neben dem Fahrzeug)}]}]}
      Fahrzeuge kleiner als in KIN.strasse (nicht maßstäblich). */
 function film(host, o){
-  const W = o.w || 420, L = 70, R = W - 14, RH = 44, top = (o.marks || []).some(m => m.txt) ? 24 : 6, H = top + o.rows.length*RH + 52;
+  const W = o.w || 420, L = Math.max(70, 16 + Math.max(...o.rows.map(r => KIN.breite(r.t)))), R = W - 14, RH = 44, top = (o.marks || []).some(m => m.txt) ? 24 : 6, H = top + o.rows.length*RH + 52;
   const {svg, defs} = LM.G.svgRoot(host, W, H, o.aria || "Filmstreifen einer Bewegung"); svg.classList.add("big", "strasse");
   const X = s => L + (R - L)*(s - o.sMin)/(o.sMax - o.sMin), P = KIN.paints(defs);
   o.rows.forEach((r, i) => { const y = top + i*RH;
@@ -3113,7 +3132,7 @@ Object.assign(window.KIN = window.KIN || {}, {strasse, fz, film, SPUR});
    KIN.fluss(host, o) zeichnet einen Fluss in Draufsicht (Ufer unten und oben, Wasser, Strömungslinien nach links) und gibt zurück:
      {svg, defs, X(x), Y(y), k, layer(clip)}
      o = {w (viewBox-Breite, 420), h, b (Flussbreite in m), k (px je m; gleich in x und y, damit Winkel stimmen), x0 (px-Lage von x = 0),
-          ufer (px-Höhe der Uferstreifen, 34), vF (Strömung in m/s, nur für die Beschriftung; 0 = stilles Wasser), richtung (−1: Strömung nach links), strom ("l": Strömungspfeil links oben, sonst rechts oben),
+          ufer (px-Höhe der Uferstreifen, 34), uferO (oberer Streifen, falls anders), versatz (px: Wellen verschoben, wenn der Bildausschnitt mitfährt), vF (Strömung in m/s, nur für die Beschriftung; 0 = stilles Wasser), richtung (−1: Strömung nach links), strom ("l": Strömungspfeil links oben, sonst rechts oben; stromY: Abstand vom oberen Ufer in px),
           massstab (Länge des Maßstabsbalkens in m), aria}
      Koordinaten: x längs des Ufers (positiv nach rechts = flussaufwärts), y quer (y = 0 am unteren Ufer, y = b am oberen Ufer).
    KIN.boot(p, defs, x, y, winkel, typ, s): Boot in Draufsicht, Bug in Richtung winkel (Grad, mathematisch: 0 = nach rechts, 90 = nach oben).
@@ -3129,10 +3148,10 @@ const T = (p, x, y, txt, cls="lbl-s", extra={}) => add(p, "text", Object.assign(
 
 function fluss(host, o){
   host.innerHTML = "";
-  const W = o.w || 420, U = o.ufer != null ? o.ufer : 34, k = o.k, H = o.h || Math.round(o.b*k + 2*U + 24);
+  const W = o.w || 420, U = o.ufer != null ? o.ufer : 34, UO = o.uferO != null ? o.uferO : U, k = o.k, H = o.h || Math.round(o.b*k + U + UO + 24);
   const svg = el("svg", {viewBox:`0 0 ${W} ${H}`, role:"img", "aria-label":o.aria || "", class:"gfx big fluss"});
   const defs = el("defs"); svg.appendChild(defs); host.appendChild(svg);
-  const yu = U + o.b*k, yo = U;                                             // px: unteres und oberes Wasserufer
+  const yu = UO + o.b*k, yo = UO;                                            // px: unteres und oberes Wasserufer
   const X = x => (o.x0 != null ? o.x0 : W/2) + x*k, Y = y => yu - y*k;
   const gras = lin(defs, [[0,"#6f9e4c"],[.5,"#8dbb62"],[1,"#5e8c3e"]], 0,0,0,1);
   const wasser = lin(defs, [[0,"#2f6f9e"],[.5,"#4f93c4"],[1,"#2f6f9e"]], 0,0,0,1);
@@ -3144,8 +3163,8 @@ function fluss(host, o){
   /* Strömungslinien (kurze Wellenstriche), Dichte nach Flussbreite */
   const gw = add(svg, "g", {style:"stroke:#cfe6f7;stroke-width:1.4;fill:none;opacity:.55"}), n = Math.max(2, Math.round((yu - yo)/34));
   for(let i = 0; i < n; i++){ const yy = yo + (i + .5)*(yu - yo)/n;
-    for(let xx = (i % 2 ? 18 : 48); xx < W - 20; xx += 62) add(gw, "path", {d:`M${xx},${yy} q6,-4 12,0 t12,0`}); }
-  if(o.vF){ const d = o.richtung || -1, li = o.strom === "l", xm = li ? 36 : W - 34, ym = yo + 16;   /* Pfeil am Rand (strom: "l" links, sonst rechts), Text daneben */
+    for(let xx = ((i % 2 ? 18 : 48) + (o.versatz || 0)) % 62; xx < W - 26; xx += 62) if(xx > 1) add(gw, "path", {d:`M${xx},${yy} q6,-4 12,0 t12,0`}); }
+  if(o.vF){ const d = o.richtung || -1, li = o.strom === "l", xm = li ? 36 : W - 34, ym = yo + (o.stromY != null ? o.stromY : 16);   /* Pfeil am Rand (strom: "l" links, sonst rechts), Text daneben */
     const g = add(svg, "g", {});
     KIN.arrow(g, xm + 22*(-d), ym, xm + 22*d, ym, "#ffffff", 2.4);
     T(g, li ? xm + 30 : xm - 30, ym + 5, `Strömung ${String(o.vF).replace(".", ",")} m/s`, "lbl-s", {"text-anchor":li ? "start" : "end", style:"fill:#ffffff;font-weight:600"}); }
@@ -3521,7 +3540,7 @@ const VORL = {
 function vorlSzene(host, st, x1, aria, o={}){
   const V = VORL[st.vor] || VORL.video, sz = st.vor === "frei" ? "mauer" : V.sz;
   const L = (st.vor !== "frei" && V.links) || 0.16;
-  const S = KIN.wszene(host, {w:o.w || 420, h:o.h || 280, x0:-L*x1, x1, h0:st.h0, top:(V.top || 0.14)*st.h0 + 0.1, pb:o.pb, boden:st.vor === "frei" ? "boden" : V.bd, aria});
+  const S = KIN.wszene(host, {w:o.w || 420, h:o.h || 280, x0:-L*x1, x1, h0:st.h0, top:(V.top || 0.14)*st.h0 + 0.1, minTop:28, pb:o.pb, boden:st.vor === "frei" ? "boden" : V.bd, aria});
   const g = S.layer();
   if(V.teich && st.vor !== "frei"){ add(g, "rect", {x:S.X(V.teich[0]), y:S.yb, width:S.X(V.teich[1]) - S.X(V.teich[0]), height:10, fill:"#4f97cf"}); txt(g, S.X(V.teich[1]) - 4, S.yb - 10, "Teich", BLUE, "end", 700); }
   if(V.ziel && st.vor !== "frei"){ add(g, "rect", {x:S.X(V.ziel[0]), y:S.yb - 5, width:S.X(V.ziel[1]) - S.X(V.ziel[0]), height:8, rx:3, fill:"#7a5230"}); for(let x = V.ziel[0] + 0.1; x < V.ziel[1]; x += 0.2) add(g, "circle", {cx:S.X(x), cy:S.yb - 8, r:3, fill:"#3d8b3d"}); txt(g, S.X((V.ziel[0] + V.ziel[1])/2), S.yb - 16, V.ziel[2], INK, "middle", 700); }

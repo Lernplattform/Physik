@@ -509,6 +509,19 @@ svg.gfx.fluss, svg.gfx.vgit{width:100%; height:auto; display:block}
 /* v0.6 (17.11.2026, LE 2.3b) senkrechte Szenen für freien Fall und Würfe (lib_kin_fall.js) */
 svg.gfx.fall{width:100%; height:auto; display:block}
 @media (max-width:520px){ svg.gfx.big.fall .lbl-s{font-size:16px} }
+/* v0.7 (24.12.2026, LE 2.3e) Szenen mit hellem Himmel behalten auch im Dunkelmodus die hellen Farben (sonst helle Maßlinien und Achsen auf hellem Grund) */
+svg.gfx.hell{--surface:#FFFFFF; --surface2:#F1F7FB; --ink:#1D1D1B; --muted:#56616B; --line:#A9B4BD; --border:#E1E4E7; --blue:#0C77B7; --ok:#2C7A4B; --err:#B3261E; --maybe:#8A6A12; --rust:#0A5A8C}
+svg.gfx.hell .lbl, svg.gfx.hell .lbl-s{fill:var(--ink)}
+/* v0.8 (24.12.2026, LE 2.3e) Simulation mit Szene in voller Breite: Szene, direkt darunter Zeitleiste (.zeitz), dann Diagramme (.neben) und Regler (.ctrl zweispaltig) */
+.sim.breit{grid-template-columns:minmax(0,1fr); gap:12px}
+.sim.breit .ctrl:not(.zeitz){display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px 22px; align-items:start}
+.sim.breit .ctrl.eine{grid-template-columns:minmax(0,1fr)}
+.sim.breit .ctrl > .ganz{grid-column:1/-1}
+.sim.breit .neben{display:grid; grid-template-columns:minmax(0,440px) minmax(0,1fr); gap:16px; align-items:start}
+.sim.breit .neben.gleich{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.ctrl.zeitz{flex-direction:row; flex-wrap:wrap; align-items:center; gap:6px 14px}
+.ctrl.zeitz label{flex:1 1 220px; min-width:0}
+@media (max-width:799px){ .sim.breit .ctrl:not(.zeitz), .sim.breit .neben, .sim.breit .neben.gleich{grid-template-columns:minmax(0,1fr)} .sim.breit{gap:8px} }
 /* LE 2.2d Anfangsgeschwindigkeit und Abbremsung: gemeinsame Stile in lib_kin.css; hier Tabelle der Simulation „Gültigkeitsgrenze“ */
 #gr-tab table.vtab{margin-top:6px; font-size:14px}
 #gr-tab table.vtab td:not(:first-child){text-align:right}
@@ -2399,6 +2412,10 @@ Object.assign(window.KIN = window.KIN || {}, {BEW:{ideal, real, MOTO, FLUG, AUTO
 "use strict";
 const {el} = LM.G;
 const add = (p, tag, a, k) => p.appendChild(el(tag, a, k));
+/* v0.3 (24.12.2026): geschätzte Textbreite in viewBox-Einheiten (Schrift ist auf dem Handy größer), damit Beschriftungen im Bild bleiben */
+const mobil = () => !!(window.matchMedia && window.matchMedia("(max-width:520px)").matches);
+const breite = (t, cls="lbl-s") => String(t).length*(cls === "lbl" ? (mobil() ? 10.4 : 8.8) : (mobil() ? 9 : 7.6));
+const HALO = "paint-order:stroke;stroke:var(--surface);stroke-width:3px";
 const f = (x, d=1) => (Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d).replace(".", ",").replace("-", "−");
 
 function profil(K){
@@ -2424,7 +2441,7 @@ function diag(host, o){
   const near = (a,b) => Math.abs(a-b) < 1e-6;
   for(let t=t0; t<=t1+1e-9; t+=tst){ const lab = near(((t-t0)/tls) % 1, 0) || near(((t-t0)/tls) % 1, 1);
     add(g, "line", {x1:X(t), x2:X(t), y1:o.T, y2:o.B, style:`stroke:var(--line);stroke-width:${lab?1:.5}`});
-    if(lab) add(g, "text", {x:X(t), y:o.B+18, "text-anchor":"middle", class:"lbl-s"}, [ft(t)]); }
+    if(lab) add(g, "text", {x:Math.min(X(t), o.w - 1 - breite(ft(t))/2), y:o.B+18, "text-anchor":"middle", class:"lbl-s"}, [ft(t)]); }
   for(let s=s0; s<=s1+1e-9; s+=sst){ const lab = near(((s-s0)/sls) % 1, 0) || near(((s-s0)/sls) % 1, 1);
     add(g, "line", {x1:o.L, x2:o.R, y1:Y(s), y2:Y(s), style:`stroke:var(--line);stroke-width:${lab?1:.5}`});
     if(lab) add(g, "text", {x:o.L-6, y:Y(s)+4, "text-anchor":"end", class:"lbl-s"}, [fs(s)]); }
@@ -2452,11 +2469,17 @@ function dreieck(d, g, ta, sa, tb, sb, o={}){
   const col = o.col || "var(--rust)", xa=d.X(ta), ya=d.Y(sa), xb=d.X(tb), yb=d.Y(sb);
   add(g, "path", {d:`M${xa},${ya} L${xb},${ya} L${xb},${yb} Z`, style:`fill:${col};fill-opacity:.12;stroke:${col};stroke-width:2`});
   if(o.lab !== false){
-    add(g, "text", {x:(xa+xb)/2, y:ya+(yb<ya?17:-7), "text-anchor":"middle", class:"lbl", style:`fill:${col}`}, [o.dtTxt || "Δt"]);
-    add(g, "text", {x:xb+5, y:(ya+yb)/2+5, class:"lbl", style:`fill:${col}`}, [o.dsTxt || "Δs"]);
+    /* v0.3 (24.12.2026): Beschriftung bleibt im Bild: Δt nicht über den Rand und nicht auf die Achsenzahlen, Δs/Δv bei Platzmangel links in das Dreieck oder in eine zweite Zeile */
+    const dt = o.dtTxt || "Δt", ds = o.dsTxt || "Δs", W = d.o.w, wt = breite(dt, "lbl"), ws = breite(ds, "lbl"), auf = yb < ya, h = Math.abs(yb - ya), st = {class:"lbl", style:`fill:${col};${HALO}`};
+    const innen = auf && ya + 17 > d.o.B + 4 && h > 40 && xb - xa > wt + 8, y1 = innen ? ya - 7 : ya + (auf ? 17 : -7);
+    const g2 = d.svg.contains(g) && g.getAttribute("clip-path") ? d.beschr || (d.beschr = d.layer(false)) : g;   // Beschriftung nicht mit der Kurvenebene abschneiden
+    add(g2, "text", Object.assign({x:Math.max(d.o.L + 2 + wt/2, Math.min((xa+xb)/2, W - 3 - wt/2)), y:y1, "text-anchor":"middle"}, st), [dt]);
+    if(xb + 5 + ws <= W - 2) add(g2, "text", Object.assign({x:xb+5, y:(ya+yb)/2+5}, st), [ds]);
+    else if((xb - xa)/2 > ws + 4 && h > 24) add(g2, "text", Object.assign({x:xb-6, y:(ya+yb)/2 + (auf ? (innen ? -2 : 9) : 1), "text-anchor":"end"}, st), [ds]);
+    else add(g2, "text", Object.assign({x:W - 3, y:y1 + (auf ? 18 : -18), "text-anchor":"end"}, st), [ds]);
   }
 }
-Object.assign(window.KIN = window.KIN || {}, {diag, profil, dreieck, SEG11, SEG13});
+Object.assign(window.KIN = window.KIN || {}, {diag, profil, dreieck, SEG11, SEG13, breite, mobil});
 
 /* v0.2 (17.11.2026, LE 2.2b): qualitatives Mini-Diagramm (ohne Zahlen) der Größe q ("s", "v", "a") einer Funktion F auf [0, o.T (10)];
    o = {col, nr (Kennzeichen im Kreis), aria, dim}. Nullinie mit „0“; bei negativen Werten kräftige t-Achse bei null. */
@@ -2490,7 +2513,12 @@ Object.assign(window.KIN, {mini});
    KIN.wszene(host, o) Seitenansicht mit gleichem Maßstab in x und y (Winkel stimmen), Ursprung im Abwurfpunkt, y nach unten; o = {w, h, x0, x1 (m), h0, top (m über dem Abwurfpunkt),
      boden: "boden" | "wasser" | "rasen", aria} → {svg, defs, X(x), Y(y), k, yb, layer, w, h};
    KIN.sockel(p, defs, xa, xe, y0, yb, typ) Unterbau des Abwurfpunkts: "tisch", "turm", "fels", "mauer", "rutsche";
-   KIN.ksxy(p, x0, y0, lx, ly, col) Achsenkreuz x nach rechts, y nach unten mit „0“. */
+   KIN.ksxy(p, x0, y0, lx, ly, col) Achsenkreuz x nach rechts, y nach unten mit „0“.
+   v0.4 (24.12.2026, LE 2.3e Waagrechter Wurf – Anwendungen): KIN.RTB (Rampe → Tisch → Flug, exakt aus den Gleichungen, reine Kinematik mit vorgegebenem a),
+   Seitenansichten im Maßstab k (px je m): KIN.rampe, KIN.paket, KIN.ftfS (Transportfahrzeug mit Behälter), KIN.motorradS, KIN.deckboot, KIN.steg, KIN.wand,
+   KIN.flammen, KIN.leiter (Drehleiterfahrzeug mit Korb), KIN.flugzeugS.
+   v0.5 (24.12.2026): KIN.wszene schneidet alles am Bildrand ab (clip-path je Ebene; svg.gfx hat overflow:visible), KIN.ftfS mit hW = 0 als flacher Rollwagen,
+   KIN.puppe (sitzende Crashtest-Puppe mit Gelenkmarken und Gurt). */
 (function(){
 "use strict";
 const {el, lin, rad, shadow} = LM.G;
@@ -2590,7 +2618,7 @@ function koerper(p, defs, typ, x, y, r=8, o={}){
 function vszene(host, o){
   host.innerHTML = "";
   const w = o.w || 420, h = o.h || 300, Tp = o.T != null ? o.T : 22, B = o.B != null ? o.B : h - 26, H = o.H, U = o.U || 0;
-  const svg = el("svg", {viewBox:`0 0 ${w} ${h}`, role:"img", "aria-label":o.aria || "", class:"gfx big fall"});
+  const svg = el("svg", {viewBox:`0 0 ${w} ${h}`, role:"img", "aria-label":o.aria || "", class:"gfx big fall hell"});
   const defs = el("defs"); svg.appendChild(defs); host.appendChild(svg);
   const k = (B - Tp)/(H - U), Y = m => B - (m - U)*k, yb = Y(0);
   add(svg, "rect", {x:0, y:0, width:w, height:yb, fill:lin(defs, [[0,"#cfe6f7"],[1,"#eef6fc"]], 0, 0, 0, 1), class:"himmel"});
@@ -2649,25 +2677,27 @@ function bruecke(p, defs, x1, x2, y, xp, yb){
   for(let x = x1 + 6; x <= x2 - 2; x += 14) add(p, "line", {x1:x, x2:x, y1:y - 14, y2:y, style:"stroke:#5c656d;stroke-width:1.4"});
 }
 /* v0.3 Seitenansicht mit gleichem Maßstab (waagrechter Wurf): Ursprung im Abwurfpunkt, y nach unten */
+let nClip = 0;
 function wszene(host, o){
   host.innerHTML = "";
   const w = o.w || 420, h = o.h || 300, top = o.top != null ? o.top : 0.15*o.h0, pb = o.pb != null ? o.pb : 26;
-  const k = Math.min(w/(o.x1 - o.x0), (h - pb - 6)/(o.h0 + top)), Xo = -o.x0*k + (o.center === false ? 0 : Math.max(0, (w - (o.x1 - o.x0)*k)/2)), Yo = 6 + top*k;   // zentriert, wenn die Höhe begrenzt
+  const k = Math.min(w/(o.x1 - o.x0), (h - pb - 6)/(o.h0 + top)), Xo = -o.x0*k + (o.center === false ? 0 : Math.max(0, (w - (o.x1 - o.x0)*k)/2)), Yo = Math.max(6 + top*k, o.minTop ? Math.max(Math.min(o.minTop, h - pb - o.h0*k), (h - pb - o.h0*k)*.5) : 0);   // minTop: Mindestabstand (px) über dem Abwurfpunkt, freie Höhe je zur Hälfte Himmel und Boden; zentriert, wenn die Höhe begrenzt
   const X = x => Xo + x*k, Y = y => Yo + y*k, yb = Y(o.h0);
-  const svg = el("svg", {viewBox:`0 0 ${w} ${h}`, role:"img", "aria-label":o.aria || "", class:"gfx big fall"});
+  const svg = el("svg", {viewBox:`0 0 ${w} ${h}`, role:"img", "aria-label":o.aria || "", class:"gfx big fall hell"});
   const defs = el("defs"); svg.appendChild(defs); host.appendChild(svg);
+  const cid = "wsz" + (++nClip); add(add(defs, "clipPath", {id:cid}), "rect", {x:0, y:0, width:w, height:h});
   add(svg, "rect", {x:0, y:0, width:w, height:yb, fill:lin(defs, [[0,"#cfe6f7"],[1,"#eef6fc"]], 0, 0, 0, 1), class:"himmel"});
   const g0 = add(svg, "g", {}), bd = o.boden || "boden";
   if(bd === "wasser"){ add(g0, "rect", {x:0, y:yb, width:w, height:h - yb, fill:lin(defs, [[0,"#5aa0d8"],[1,"#1d5f93"]], 0, 0, 0, 1)}); add(g0, "line", {x1:0, x2:w, y1:yb, y2:yb, style:"stroke:#9fd2f5;stroke-width:2"}); }
   else if(bd === "rasen"){ add(g0, "rect", {x:0, y:yb, width:w, height:h - yb, fill:lin(defs, [[0,"#8a6a45"],[1,"#5c4430"]], 0, 0, 0, 1)}); add(g0, "rect", {x:0, y:yb - 3, width:w, height:6, fill:"#5f9e4a"}); }
   else { add(g0, "rect", {x:0, y:yb, width:w, height:h - yb, fill:lin(defs, [[0,"#b9b2a6"],[1,"#8c857a"]], 0, 0, 0, 1)}); add(g0, "line", {x1:0, x2:w, y1:yb, y2:yb, style:"stroke:#6b655c;stroke-width:2"}); }
-  const layer = () => add(svg, "g", {});
+  const layer = () => add(svg, "g", {"clip-path":`url(#${cid})`});   // v0.5: nichts ragt über den Bildrand (z. B. der lange Steg)
   return {svg, defs, X, Y, k, yb, layer, g0, w, h};
 }
 /* Unterbau des Abwurfpunkts von xa bis xe (px), Oberkante y0, Boden yb */
 function sockel(p, defs, xa, xe, y0, yb, typ="tisch"){
   if(typ === "tisch"){ add(p, "rect", {x:xa, y:y0, width:xe - xa, height:7, rx:1.5, fill:lin(defs, [[0,"#c8945a"],[1,"#8a5a2b"]], 0, 0, 0, 1), stroke:"#5c3d1e", "stroke-width":.7});
-    [xa + 6, xe - 10].forEach(x => add(p, "rect", {x, y:y0 + 7, width:5, height:yb - y0 - 7, fill:"#7d5530"})); }
+    [xa + 6, xe - 10].forEach(x => add(p, "rect", {x, y:y0 + 7, width:5, height:Math.max(0, yb - y0 - 7), fill:"#7d5530"})); }
   else if(typ === "turm"){ add(p, "rect", {x:xa, y:y0, width:xe - xa, height:yb - y0, fill:lin(defs, [[0,"#9aa3ab"],[.5,"#dfe4e8"],[1,"#7d8790"]], 0, 0, 1, 0), stroke:"#5c656d", "stroke-width":.8});
     add(p, "rect", {x:xa, y:y0 - 4, width:xe - xa + 2, height:6, rx:1.5, fill:"#3f6f9e", stroke:"#1d3f5e", "stroke-width":.6}); }
   else if(typ === "fels"){ add(p, "path", {d:`M${xa},${yb} L${xa},${y0} L${xe - 4},${y0} Q${xe + 4},${y0 + (yb - y0)*.25} ${xe - 3},${y0 + (yb - y0)*.5} Q${xe + 8},${y0 + (yb - y0)*.8} ${xe + 2},${yb} Z`, fill:lin(defs, [[0,"#8d8170"],[1,"#5a5045"]], 0, 0, 1, 1), stroke:"#3f382f", "stroke-width":.8}); }
@@ -2685,6 +2715,175 @@ function ksxy(p, x0, y0, lx, ly, col="var(--ink)", lab=["x", "y"]){
   T(p, x0 - 6, y0 - 6, "0", "lbl-s", {"text-anchor":"end", style:st});
 }
 Object.assign(window.KIN = window.KIN || {}, {FALL, WURF, WWURF, koerper, vszene, baum, turm, brunnen, roehre, massband, ksachse, bruecke, wszene, sockel, ksxy});
+})();
+
+/* ============ v0.4 (24.12.2026, LE 2.3e): mehrphasige Bewegung und Seitenansichten ============ */
+(function(){
+"use strict";
+const {el, lin, rad, shadow} = LM.G;
+const add = (p, tag, a, k) => p.appendChild(el(tag, a, k));
+const pt = (p, d, st) => add(p, "path", {d, style:st});
+const cache = new WeakMap();
+function farben(defs){
+  if(cache.has(defs)) return cache.get(defs);
+  const P = {
+    stahl:lin(defs, [[0,"#e4e9ed"],[.45,"#aeb7bf"],[1,"#6b757e"]], 0, 0, 0, 1), karton:lin(defs, [[0,"#dcb27c"],[1,"#a9783f"]], 0, 0, 0, 1),
+    rot:lin(defs, [[0,"#ff7d70"],[.4,"#d8392e"],[1,"#8c1711"]], 0, 0, 0, 1), blau:lin(defs, [[0,"#7ab8e6"],[.45,"#2f7fbf"],[1,"#0d3b5e"]], 0, 0, 0, 1),
+    gelb:lin(defs, [[0,"#ffe08a"],[.5,"#f2b01e"],[1,"#a86f00"]], 0, 0, 0, 1), weiss:lin(defs, [[0,"#ffffff"],[1,"#c3ccd4"]], 0, 0, 0, 1),
+    holz:lin(defs, [[0,"#c8945a"],[1,"#7d5530"]], 0, 0, 0, 1), ziegel:lin(defs, [[0,"#c4755a"],[1,"#96503a"]], 0, 0, 1, 0),
+    glut:rad(defs, [[0,"#fff3b0"],[.4,"#ffb52e"],[1,"#e0481a"]], .5, .75, .7), sh:shadow(defs, 1.5, 1.5, .3)
+  };
+  cache.set(defs, P); return P;
+}
+/* Rampe (Länge sR, Beschleunigung a = g·sin φ, aus der Ruhe) → waagrechter Tisch (Länge LT, reibungsfrei) → Flug aus der Höhe h.
+   KS: Ursprung an der Tischkante, x nach rechts, y nach unten; lage(t) → {ph 1|2|3, x, y, v, vx, vy, s, rot (Grad)} */
+const RTB = o => {
+  const g = o.g || 10, a = o.a, sR = o.sR, LT = o.LT || 0, h = o.h, v0 = Math.sqrt(2*a*sR), t1 = v0/a, t2 = LT/v0, t3 = Math.sqrt(2*h/g), phi = Math.asin(a/g);
+  const w = v0*t3, vy = g*t3, T = t1 + t2 + t3;
+  const lage = t => { t = Math.max(0, Math.min(T, t));
+    if(t < t1){ const s = a*t*t/2, r = sR - s; return {ph:1, s, x:-LT - r*Math.cos(phi), y:-r*Math.sin(phi), v:a*t, rot:phi*180/Math.PI}; }
+    if(t < t1 + t2){ const u = v0*(t - t1); return {ph:2, s:sR + u, x:-LT + u, y:0, v:v0, rot:0}; }
+    const u = t - t1 - t2; return {ph:3, s:sR + LT + v0*u, tf:u, x:v0*u, y:g*u*u/2, vx:v0, vy:g*u, v:Math.hypot(v0, g*u), rot:0}; };
+  return {g, a, sR, LT, h, phi, v0, t1, t2, t3, T, w, vy, vA:Math.hypot(v0, vy), alpha:Math.atan2(vy, v0)*180/Math.PI, lage};
+};
+/* Rampe und Rolltisch im Schnitt; S = wszene (Ursprung an der Kante), hB = Höhe der Kante über dem Boden in m; blass: Stützen im Hintergrund */
+function rampe(p, defs, S, R, hB, o={}){
+  const P = farben(defs), d = Math.max(4, Math.min(8, .06*S.k)), c = Math.cos(R.phi), s = Math.sin(R.phi), xb = S.X(-R.LT), y0 = S.Y(0), xa = S.X(-R.LT - R.sR*c), ya = S.Y(-R.sR*s), yb = S.Y(hB);
+  const bein = (x, y) => { add(p, "rect", {x:x - 2.5, y, width:5, height:yb - y, fill:P.stahl, stroke:"#5c656d", "stroke-width":.6, opacity:o.blass ? .55 : 1}); add(p, "rect", {x:x - 6, y:yb - 3, width:12, height:3, fill:"#5c656d", opacity:o.blass ? .55 : 1}); };
+  bein(xa + (xb - xa)*.12, ya + (y0 - ya)*.12 + d); bein(xb - 3, y0 + d); if(R.LT*S.k > 14) bein(S.X(0) - 8, y0 + d);
+  pt(p, `M${xa},${ya} L${xb},${y0} L${xb - s*d*.2},${y0 + d*1.2} L${xa - s*d},${ya + c*d} Z`, "").setAttribute("fill", P.gelb);
+  p.lastChild.setAttribute("stroke", "#7a4f00"); p.lastChild.setAttribute("stroke-width", ".8");
+  pt(p, `M${xa - c*6},${ya - s*6} L${xa},${ya} L${xa + s*10},${ya - c*10}`, "fill:none;stroke:#5c656d;stroke-width:3;stroke-linecap:round");
+  if(R.LT > 0){ add(p, "rect", {x:xb, y:y0 + d*.55, width:S.X(0) - xb, height:d*.8, rx:1.5, fill:P.stahl, stroke:"#5c656d", "stroke-width":.7});
+    const r = Math.max(2.4, .03*S.k), n = Math.max(1, Math.round(R.LT*S.k/(2.6*r)));
+    for(let i = 0; i < n; i++) add(p, "circle", {cx:xb + (i + .5)*(S.X(0) - xb)/n, cy:y0 + r, r, fill:"#dfe4e8", stroke:"#4a535c", "stroke-width":.8}); }
+}
+/* Karton, Mitte der Unterkante bei (x, y), Breite b px */
+function paket(p, defs, x, y, b, rot=0, op=1){
+  const P = farben(defs), h = b*.72, g = add(p, "g", {transform:`translate(${x},${y}) rotate(${rot})`, opacity:op});
+  add(g, "rect", {x:-b/2, y:-h, width:b, height:h, rx:1.5, fill:P.karton, stroke:"#5c3d1e", "stroke-width":.9});
+  add(g, "rect", {x:-b*.09, y:-h, width:b*.18, height:h*.45, fill:"#f0dcb8", opacity:.9}); add(g, "rect", {x:b*.16, y:-h*.38, width:b*.24, height:h*.22, fill:"#ffffff", opacity:.85});
+  return g;
+}
+/* Fahrerloses Transportfahrzeug von der Seite: xm Mitte (px), yb Boden (px), k px je m; Behälterboden in hB m Höhe, Länge L m, Wandhöhe hW m; hW = 0: flacher Rollwagen mit Matte, genau L lang */
+function ftfS(p, defs, xm, yb, k, o={}){
+  const P = farben(defs), L = (o.L || .8)*k, hB = (o.hB || .3)*k, hW = (o.hW != null ? o.hW : .25)*k, g = add(p, "g", {transform:`translate(${xm},${yb})`}), r = hB*.27;
+  if(hW <= 0){   /* v0.5 flach: Chassis etwas kürzer als die Ladefläche, damit nur die Matte die Zielzone zeigt */
+    add(g, "ellipse", {cx:0, cy:1, rx:L*.52, ry:3, fill:"#000", opacity:.22});
+    add(g, "rect", {x:-L*.47, y:-hB*.8, width:L*.94, height:hB*.55, rx:hB*.14, fill:P.gelb, stroke:"#7a4f00", "stroke-width":.9}); add(g, "rect", {x:-L*.47, y:-hB*.42, width:L*.94, height:hB*.09, fill:"#2b3138"});
+    add(g, "rect", {x:L*.42, y:-hB*.7, width:L*.05, height:hB*.18, rx:1, fill:"#fff6c8"}); add(g, "circle", {cx:-L*.42, cy:-hB*.6, r:hB*.08, fill:"#e0483d"});
+    [-L*.32, L*.32].forEach(cx => { add(g, "circle", {cx, cy:-r, r, fill:"#22272c"}); add(g, "circle", {cx, cy:-r, r:r*.45, fill:"#aab3bb"}); });
+    add(g, "rect", {x:-L/2, y:-hB, width:L, height:hB*.2, rx:1.5, fill:P.stahl, stroke:"#3b434a", "stroke-width":.8}); add(g, "rect", {x:-L/2, y:-hB, width:L, height:Math.max(3, hB*.1), rx:1, fill:"#1d5f93"});
+    return g; }
+  add(g, "ellipse", {cx:0, cy:1, rx:L*.6, ry:3, fill:"#000", opacity:.22});
+  add(g, "rect", {x:-L*.56, y:-hB*.86, width:L*1.12, height:hB*.66, rx:hB*.2, fill:P.gelb, stroke:"#7a4f00", "stroke-width":.9});
+  add(g, "rect", {x:-L*.56, y:-hB*.4, width:L*1.12, height:hB*.1, fill:"#2b3138"}); add(g, "rect", {x:L*.5, y:-hB*.76, width:L*.05, height:hB*.2, rx:1, fill:"#fff6c8"});
+  add(g, "circle", {cx:-L*.5, cy:-hB*.62, r:hB*.09, fill:"#e0483d"});
+  [-L*.36, L*.36].forEach(cx => { add(g, "circle", {cx, cy:-r, r, fill:"#22272c"}); add(g, "circle", {cx, cy:-r, r:r*.45, fill:"#aab3bb"}); });
+  /* Behälter (offen): Rückwand hell, Seitenwände und Boden kräftig */
+  add(g, "rect", {x:-L/2, y:-hB - hW, width:L, height:hW, fill:"#7ab8e6", opacity:.35});
+  pt(g, `M${-L/2},${-hB - hW} V${-hB} H${L/2} V${-hB - hW}`, "fill:none;stroke:#1d5f93;stroke-width:3.2;stroke-linejoin:round");
+  return g;
+}
+/* Motorrad mit Fahrerin von der Seite, Fahrtrichtung rechts; (x, y) = Mitte unten (Räder), L = Länge in px (≈ 2,1 m) */
+function motorradS(p, defs, x, y, L, rot=0, op=1){
+  const P = farben(defs), s = L/64, g = add(p, "g", {transform:`translate(${x},${y}) rotate(${rot}) scale(${s})`, opacity:op});
+  const rad1 = cx => { add(g, "circle", {cx, cy:-11, r:9.6, fill:"#e6eaee", "fill-opacity":.55, stroke:"#1b1f23", "stroke-width":3.4}); for(let i = 0; i < 4; i++){ const a = i*Math.PI/4; add(g, "line", {x1:cx - 8*Math.cos(a), y1:-11 - 8*Math.sin(a), x2:cx + 8*Math.cos(a), y2:-11 + 8*Math.sin(a), stroke:"#6b757e", "stroke-width":.7}); } add(g, "circle", {cx, cy:-11, r:2.4, fill:"#8c959e", stroke:"#3b434a", "stroke-width":.6}); };
+  rad1(-21); rad1(21);
+  pt(g, "M-21,-11 L-3,-14", "stroke:#5c656d;stroke-width:3.4;stroke-linecap:round"); pt(g, "M21,-11 L13,-32", "stroke:#aeb7bf;stroke-width:3;stroke-linecap:round");
+  pt(g, "M3,-9 L-8,-8 L-27,-15", "fill:none;stroke:#c9ced3;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round");
+  pt(g, "M-7,-22 L8,-23 L11,-13 L4,-7 L-6,-8 Z", "fill:#3b434a;stroke:#1b1f23;stroke-width:.7"); [-19, -16, -13].forEach(yy => pt(g, `M-3,${yy} H8`, "stroke:#8c959e;stroke-width:1"));
+  add(g, "path", {d:"M-6,-23 L-5,-28 Q2,-35 12,-32 L15,-27 L8,-22 Z", fill:P.rot, stroke:"#6a100c", "stroke-width":.7});
+  pt(g, "M-22,-31 L-5,-28 L-6,-24 L-15,-25 Z", "fill:#22272c"); add(g, "path", {d:"M-31,-29 L-21,-32 L-14,-26 L-23,-26 Z", fill:P.rot, stroke:"#6a100c", "stroke-width":.6});
+  add(g, "path", {d:"M12,-24 Q24,-27 31,-20 L22,-23 Z", fill:P.rot, stroke:"#6a100c", "stroke-width":.6}); add(g, "circle", {cx:16.5, cy:-31, r:2.6, fill:"#fff6c8", stroke:"#5c656d", "stroke-width":.7});
+  pt(g, "M13,-32 L8,-37.5", "stroke:#22272c;stroke-width:2.2;stroke-linecap:round");
+  /* Fahrerin: Bein, Rumpf, Arm, Helm */
+  pt(g, "M-9,-30 L2,-26 L-3,-13 L1,-12", "fill:none;stroke:#2b3440;stroke-width:5;stroke-linecap:round;stroke-linejoin:round");
+  pt(g, "M-9,-31 Q-8,-41 0,-45", "fill:none;stroke:#2f7fbf;stroke-width:8.5;stroke-linecap:round"); pt(g, "M0,-45 L4,-38 L9,-37.5", "fill:none;stroke:#1d5f93;stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round");
+  add(g, "circle", {cx:3.5, cy:-51.5, r:5.6, fill:P.weiss, stroke:"#5c656d", "stroke-width":.7}); pt(g, "M5,-54.5 Q9.6,-53 9,-49.6 L4.6,-50.4 Z", "fill:#22303c");
+  return g;
+}
+/* Boot mit flachem Deck, Heck bei xh (px), Wasserlinie yw (px), k px je m, L Decklänge m, hD Deckhöhe m */
+function deckboot(p, defs, xh, yw, k, L=5, hD=.5){
+  const P = farben(defs), g = add(p, "g", {transform:`translate(${xh},${yw})`}), l = L*k, d = hD*k;
+  pt(g, `M${-.2*k},${.06*k} q${-.7*k},${-.5*k} ${-1.5*k},${.02*k} q${-.8*k},${-.25*k} ${-1.6*k},${.02*k} L${-.2*k},${.16*k} Z`, "fill:#ffffff;opacity:.85");
+  add(g, "rect", {x:-.42*k, y:-d*.75, width:.36*k, height:d*.62, rx:2, fill:"#30363c"}); add(g, "rect", {x:-.3*k, y:-d*.2, width:.12*k, height:d*.7, fill:"#5c656d"});
+  add(g, "path", {d:`M0,${-d} L${l},${-d} Q${l*.96},${.05*k} ${l*.86},${.26*k} L${.05*k},${.26*k} Z`, fill:P.weiss, stroke:"#5c656d", "stroke-width":1});
+  pt(g, `M${.01*k},${-d*.45} L${l*.975},${-d*.45} L${l*.955},${-d*.05} L${.02*k},${-d*.05} Z`, "fill:#d8392e");
+  add(g, "rect", {x:0, y:-d - 1, width:l, height:Math.max(3, .1*k), rx:1, fill:"#3f474f"});
+  pt(g, `M${l*.9},${.26*k} q${.6*k},${-.45*k} ${.95*k},${-.04*k} q${-.4*k},${-.05*k} ${-.95*k},${.04*k} Z`, "fill:#ffffff;opacity:.85");
+  return g;
+}
+/* Landungssteg: Oberkante y, von x1 bis x2 (px), Pfähle bis yu */
+function steg(p, defs, x1, x2, y, yu){
+  const P = farben(defs); for(let x = x2 - 12; x > x1; x -= 46) add(p, "rect", {x:x - 4, y:y + 5, width:8, height:yu - y - 5, fill:lin(defs, [[0,"#5b3a1a"],[.5,"#9a6a3a"],[1,"#4a2e14"]], 0, 0, 1, 0)});
+  pt(p, `M${x1},${y + 30} L${x2 - 12},${y + 30}`, "stroke:#6e4a28;stroke-width:3"); add(p, "rect", {x:x1, y, width:x2 - x1, height:8, fill:P.holz, stroke:"#4a2e14", "stroke-width":.8});
+  for(let x = x2 - 10; x > x1; x -= 10) add(p, "line", {x1:x, x2:x, y1:y, y2:y + 8, stroke:"#4a2e14", "stroke-width":.6});
+}
+/* Ziegelwand von xa bis xe, Oberkante yo, Boden yb (px) */
+function wand(p, defs, xa, xe, yo, yb){
+  const P = farben(defs); add(p, "rect", {x:xa, y:yo, width:xe - xa, height:yb - yo, fill:P.ziegel, stroke:"#6a3524", "stroke-width":.9});
+  let i = 0; for(let y = yo + 7; y < yb - 1; y += 7, i++){ add(p, "line", {x1:xa, x2:xe, y1:y, y2:y, stroke:"#e3c9bd", "stroke-width":.7}); const xm = i % 2 ? xa + (xe - xa)*.35 : xa + (xe - xa)*.7; add(p, "line", {x1:xm, x2:xm, y1:y - 7, y2:y, stroke:"#e3c9bd", "stroke-width":.7}); }
+  add(p, "rect", {x:xa - 2, y:yo - 1, width:xe - xa + 2, height:4, fill:"#9aa3ab", stroke:"#5c656d", "stroke-width":.6});
+}
+/* brennende Fläche von xa bis xe, Boden yb, Flammenhöhe h px, ph: Phase (0…1) für leichtes Flackern */
+function flammen(p, defs, xa, xe, yb, h, ph=0){
+  const P = farben(defs), g = add(p, "g", {}), n = Math.max(3, Math.round((xe - xa)/(h*.55)));
+  add(g, "rect", {x:xa, y:yb - 4, width:xe - xa, height:6, rx:3, fill:"#3a2a20"});
+  for(let i = 0; i < n; i++){ const b = (xe - xa)/n, x = xa + (i + .5)*b, hh = h*(.68 + .32*Math.abs(Math.sin(i*2.1 + ph*6.283))), q = b*.62;
+    add(g, "path", {d:`M${x - q},${yb - 2} C${x - q*1.1},${yb - hh*.5} ${x - q*.1},${yb - hh*.55} ${x + q*.1},${yb - hh} C${x + q*.35},${yb - hh*.6} ${x + q*1.15},${yb - hh*.45} ${x + q},${yb - 2} Z`, fill:P.glut, opacity:.92}); }
+  return g;
+}
+/* Drehleiterfahrzeug, Korbkante (Strahlrohr) bei (x0, y0), Boden yb, k px je m; hinten links Fahrzeug */
+function leiter(p, defs, x0, y0, yb, k){
+  const P = farben(defs), g = add(p, "g", {}), xf = x0 - 3.1*k, yf = yb - 1.55*k, xk = x0 - .75*k, yk = y0 + .75*k;
+  const dx = xk - xf, dy = yk - yf, L = Math.hypot(dx, dy), nx = -dy/L*.16*k, ny = dx/L*.16*k;
+  [[-1, "#aeb7bf"], [1, "#e4e9ed"]].forEach(([s, c]) => add(g, "line", {x1:xf + s*nx, y1:yf + s*ny, x2:xk + s*nx, y2:yk + s*ny, stroke:c, "stroke-width":3, "stroke-linecap":"round"}));
+  for(let i = 1; i < L/(.3*k); i++){ const q = i*.3*k/L; add(g, "line", {x1:xf + dx*q - nx, y1:yf + dy*q - ny, x2:xf + dx*q + nx, y2:yf + dy*q + ny, stroke:"#8c959e", "stroke-width":1.3}); }
+  add(g, "path", {d:`M${xf - 1.1*k},${yb - .4*k} V${yb - 1.45*k} H${xf + .9*k} V${yb - 1.95*k} H${xf + 1.65*k} Q${xf + 2.05*k},${yb - 1.9*k} ${xf + 2.1*k},${yb - 1.15*k} V${yb - .4*k} Z`, fill:P.rot, stroke:"#6a100c", "stroke-width":.9});
+  add(g, "path", {d:`M${xf + 1.2*k},${yb - 1.75*k} H${xf + 1.6*k} Q${xf + 1.87*k},${yb - 1.7*k} ${xf + 1.93*k},${yb - 1.2*k} H${xf + 1.2*k} Z`, fill:"#33475a"}); add(g, "rect", {x:xf - 1.1*k, y:yb - .85*k, width:3.2*k, height:.12*k, fill:"#ffffff"});
+  add(g, "rect", {x:xf + 1.3*k, y:yb - 2.1*k, width:.3*k, height:.15*k, rx:1.5, fill:"#2f7fbf"});
+  [xf - .5*k, xf + 1.4*k].forEach(cx => { add(g, "circle", {cx, cy:yb - .42*k, r:.42*k, fill:"#22272c"}); add(g, "circle", {cx, cy:yb - .42*k, r:.19*k, fill:"#aab3bb"}); });
+  /* Einsatzkraft: Jacke mit Reflexstreifen, Helm */
+  add(g, "rect", {x:xk - .13*k, y:yk - 1.18*k, width:.46*k, height:.95*k, rx:.14*k, fill:"#26364a", stroke:"#141d29", "stroke-width":.6}); add(g, "rect", {x:xk - .13*k, y:yk - .85*k, width:.46*k, height:.09*k, fill:"#ffe08a"});
+  add(g, "circle", {cx:xk + .1*k, cy:yk - 1.36*k, r:.19*k, fill:"#e9b48a", stroke:"#8a5a3a", "stroke-width":.5}); add(g, "path", {d:`M${xk - .17*k},${yk - 1.38*k} a${.26*k},${.25*k} 0 0 1 ${.52*k},0 l${.1*k},${.05*k} h${-.62*k} z`, fill:P.gelb, stroke:"#7a4f00", "stroke-width":.6});
+  add(g, "path", {d:`M${xk + .12*k},${yk - 1.05*k} L${xk + .3*k},${yk - .72*k} L${xk + .55*k},${y0}`, style:`fill:none;stroke:#31455e;stroke-width:${.17*k};stroke-linecap:round;stroke-linejoin:round`});
+  add(g, "rect", {x:xk - .45*k, y:yk - .55*k, width:1.1*k, height:.62*k, rx:2, fill:P.weiss, stroke:"#5c656d", "stroke-width":1}); add(g, "rect", {x:xk - .45*k, y:yk - .3*k, width:1.1*k, height:.12*k, fill:"#d8392e"});
+  add(g, "line", {x1:xk + .3*k, y1:y0, x2:x0, y2:y0, stroke:"#3b434a", "stroke-width":Math.max(3.5, .14*k), "stroke-linecap":"butt"});
+  return g;
+}
+/* zweimotoriges Flugzeug von der Seite, Flugrichtung rechts; (x, y) = Mitte unten, L = Länge in px */
+function flugzeugS(p, defs, x, y, L, farbe="gelb"){
+  const P = farben(defs), s = L/100, g = add(p, "g", {transform:`translate(${x},${y}) scale(${s})`});
+  add(g, "path", {d:"M-46,-14 L-54,-34 L-43,-34 L-30,-16 Z", fill:P[farbe], stroke:"#5c656d", "stroke-width":1});
+  add(g, "path", {d:"M-50,-13 Q-30,-20 8,-21 Q36,-21 48,-11 Q50,-7 44,-3 Q30,1 0,0 Q-20,-1 -50,-10 Z", fill:P[farbe], stroke:"#5c656d", "stroke-width":1});
+  pt(g, "M-48,-9 Q-20,-2 10,-2 Q34,-2 46,-6", "fill:none;stroke:#d8392e;stroke-width:2.6"); pt(g, "M27,-20 Q37,-18 42,-13 L28,-13 Z", "fill:#33475a");
+  [-14, -5, 4, 13].forEach(cx => add(g, "circle", {cx, cy:-12.5, r:2, fill:"#33475a"}));
+  add(g, "path", {d:"M-14,-23 L20,-23 Q24,-21 20,-19 L-14,-19.5 Z", fill:P.stahl, stroke:"#5c656d", "stroke-width":.8}); add(g, "rect", {x:6, y:-20, width:20, height:7, rx:3, fill:P.stahl, stroke:"#5c656d", "stroke-width":.8}); add(g, "ellipse", {cx:27, cy:-16.5, rx:1.3, ry:11, fill:"#22272c", opacity:.55});
+  add(g, "path", {d:"M-50,-16 L-34,-16 L-36,-13.5 L-50,-13.5 Z", fill:P.stahl, stroke:"#5c656d", "stroke-width":.7});
+  return g;
+}
+/* sitzende Person (Rutsche), Gesäß bei (x, y), Höhe etwa h px, um rot Grad geneigt (Blick nach rechts unten) */
+function sitzend(p, x, y, h, rot=0){
+  const g = add(p, "g", {transform:`translate(${x},${y}) rotate(${rot})`}), s = h/40, a = (d, c, w) => add(g, "path", {d, transform:`scale(${s})`, style:`fill:none;stroke:${c};stroke-width:${w};stroke-linecap:round;stroke-linejoin:round`});
+  a("M0,-4 L15,-6 L30,-3 L33,-7", "#e9b48a", 5.6); a("M-4,-24 L4,-14 L12,-9", "#d99f74", 4); a("M0,-5 L-5,-24", "#2f7fbf", 10); a("M-5,-24 L1,-13 L9,-9", "#e9b48a", 4);
+  add(g, "circle", {cx:-6*s, cy:-35*s, r:6.2*s, fill:"#e9b48a", stroke:"#8a5a3a", "stroke-width":.6}); add(g, "path", {d:`M${-12.3*s},${-34*s} a${6.4*s},${6.4*s} 0 0 1 ${12*s},${-3.5*s} q${-6*s},${-1*s} ${-12*s},${3.5*s} z`, fill:"#5b3a1a"});
+  return g;
+}
+/* v0.5 sitzende Crashtest-Puppe auf einem Schalensitz mit Gurt, Gesäß bei (x, y), Höhe etwa h px, Blick nach rechts */
+function puppe(p, x, y, h){
+  const s = h/40, g = add(p, "g", {transform:`translate(${x},${y}) scale(${s})`}), a = (d, c, w) => pt(g, d, `fill:none;stroke:${c};stroke-width:${w};stroke-linecap:round;stroke-linejoin:round`);
+  a("M-15,-27 L-9,1 L10,1", "#22303c", 4.5); a("M-16,-39 L-15,-29", "#22303c", 5.5);                                              /* Sitz mit Kopfstütze */
+  a("M-5,-5 L12,-7 L20,4 L25,3", "#7a4f00", 7.4); a("M-6,-6 L-9,-24", "#7a4f00", 12.4); a("M-8,-23 L2,-14 L12,-15", "#7a4f00", 6);  /* Umriss */
+  a("M-6,-6 L-9,-24", "#f2b01e", 10.8); a("M-5,-5 L12,-7 L20,4 L25,3", "#f2b01e", 5.8);
+  a("M-12.5,-26 L-1,-6", "#b3261e", 2.6); a("M-9,-4 L0,-9", "#b3261e", 2.4);                                                         /* Gurt */
+  a("M-8,-23 L2,-14 L12,-15", "#f2b01e", 4.4);
+  add(g, "rect", {x:-11.6, y:-32, width:4.6, height:5, fill:"#5c656d"}); add(g, "ellipse", {cx:-8.4, cy:-37, rx:6.4, ry:7, fill:"#f2b01e", stroke:"#7a4f00", "stroke-width":.9});
+  const m = (cx, cy, r) => { add(g, "circle", {cx, cy, r, fill:"#ffffff", stroke:"#22272c", "stroke-width":.7}); pt(g, `M${cx},${cy} V${cy - r} A${r},${r} 0 0 1 ${cx + r},${cy} Z M${cx},${cy} V${cy + r} A${r},${r} 0 0 1 ${cx - r},${cy} Z`, "fill:#22272c"); };
+  m(-7.4, -37.4, 3.4); m(-8, -23, 2.5); m(2, -14, 2.1); m(-5, -5, 2.6); m(12, -7, 2.4);
+  return g;
+}
+Object.assign(window.KIN, {puppe, sitzend, RTB, rampe, paket, ftfS, motorradS, deckboot, steg, wand, flammen, leiter, flugzeugS});
 })();
 
 /* */
@@ -2749,7 +2948,7 @@ window.KIN = window.KIN || {}; window.KIN.gps = gps; window.KIN.GPS_S = GPS_S; w
    KIN.strasse(host, o) zeichnet eine gerade Straße (zwei Fahrstreifen) mit Landmarken und Maßband und gibt zurück:
      {svg, defs, X(s), fzLayer, setFz(liste)}
      o = {w (viewBox-Breite, Standard 420), sMin, sMax (sichtbarer Bereich in m), tick (Teilstrich), lab (Beschriftung alle …),
-          zahlen (false: Maßband nur mit „0“ beschriften), gleis (1|2: Gleise statt Straße; Fahrzeug mit y: 77 = eingleisig), marks:[{s, typ:"ortsschild"|"baum"|"ampel"|"haus"|"tempo"|"bahnhof", txt}], nullpunkt (Ort des Ursprungs, Standard 0),
+          zahlen (false: Maßband nur mit „0“ beschriften), band (false: ohne Maßband, dazu h: 100), gleis (1|2: Gleise statt Straße; Fahrzeug mit y: 77 = eingleisig), marks:[{s, typ:"ortsschild"|"baum"|"ampel"|"haus"|"tempo"|"bahnhof", txt}], nullpunkt (Ort des Ursprungs, Standard 0),
           richtung (+1: positive Achse nach rechts, −1: nach links), aria}
    Beschriftung des Maßbands: Koordinate (Ort − nullpunkt)·richtung, also der Abstand zum gewählten Ursprung mit Vorzeichen.
    KIN.fz(p, defs, typ, x, y, dir, farbe, nr) zeichnet ein Fahrzeug in Draufsicht: typ "auto"|"lkw"|"motorrad"|"zug"|"rad",
@@ -2833,8 +3032,8 @@ function mark(p, defs, typ, x, txt){
     add(g, "rect", {x:x+3, y:40, width:6, height:12, fill:"#5c656d"});
   } else if(typ === "tempo"){
     add(g, "line", {x1:x, y1:36, x2:x, y2:52, style:"stroke:#6b7177;stroke-width:2"});
-    add(g, "circle", {cx:x, cy:24, r:12, fill:"#fff", stroke:"#d22", "stroke-width":3.5});
-    T(g, x, 28.5, txt || "100", "lbl-s", {"text-anchor":"middle", style:"fill:#111;font-weight:600"});
+    add(g, "circle", {cx:x, cy:KIN.mobil() ? 20 : 22, r:KIN.mobil() ? 16.5 : 14, fill:"#fff", stroke:"#d22", "stroke-width":3.5});
+    T(g, x, KIN.mobil() ? 25.5 : 26.5, txt || "100", "lbl-s", {"text-anchor":"middle", style:`fill:#111;font-weight:600;font-size:${KIN.mobil() ? 15.5 : 13}px`});
   } else if(typ === "bahnhof"){
     add(g, "rect", {x:x-16, y:30, width:32, height:22, fill:"#d9c7a3", stroke:"#6e4e26", "stroke-width":.7});
     add(g, "path", {d:`M${x-19},31 L${x},20 L${x+19},31 Z`, fill:"#5c656d"});
@@ -2852,7 +3051,7 @@ function strasse(host, o){
   (o.marks || []).forEach(m => mark(gm, defs, m.typ, X(m.s), m.txt));
   if(o.gleis){                                                                  // v0.2: Gleise statt Straße (o.gleis = 1 eingleisig, 2 zweigleisig)
     add(svg, "rect", {x:0, y:56, width:W, height:42, fill:"#9a9182"});
-    (o.gleis === 1 ? [77] : [SPUR.l, SPUR.r]).forEach(y => { for(let x=4;x<W;x+=9) add(svg, "rect", {x, y:y-8, width:4, height:16, fill:"#6e4e26"});
+    (o.gleis === 1 ? [77] : [SPUR.l, SPUR.r]).forEach(y => { for(let x=4;x<W-3;x+=9) add(svg, "rect", {x, y:y-8, width:4, height:16, fill:"#6e4e26"});
       [y-5, y+5].forEach(yy => add(svg, "line", {x1:0, x2:W, y1:yy, y2:yy, style:"stroke:#4a535c;stroke-width:1.6"})); });
   } else {
     add(svg, "rect", {x:0, y:56, width:W, height:42, fill:P.asphalt});
@@ -2860,7 +3059,7 @@ function strasse(host, o){
     add(svg, "line", {x1:0, x2:W, y1:77, y2:77, style:"stroke:#f4f4f4;stroke-width:1.4;stroke-dasharray:10 8"});
   }
   /* Maßband: Teilstriche, Beschriftung relativ zum gewählten Ursprung */
-  const gb = add(svg, "g", {}), yb = 104, step = o.tick || 50, lab = o.lab || 100;
+  const gb = add(svg, "g", o.band === false ? {display:"none"} : {}), yb = 104, step = o.tick || 50, lab = o.lab || 100;
   add(gb, "line", {x1:L, x2:R, y1:yb, y2:yb, style:"stroke:var(--ink);stroke-width:1.2"});
   const near = (a, b) => Math.abs(a - b) < 1e-6;
   for(let s = Math.ceil(o.sMin/step)*step; s <= o.sMax + 1e-9; s += step){
@@ -2874,10 +3073,19 @@ function strasse(host, o){
   const xa = ri > 0 ? R - 46 : L + 46, xb = ri > 0 ? R - 2 : L + 2;
   KIN.arrow(gb, xa, yb + 34, xb, yb + 34, "var(--err)", 2);
   T(gb, ri > 0 ? xa - 6 : xa + 6, yb + 39, o.achse || "s in m", "lbl-s", {"text-anchor":ri > 0 ? "end" : "start", style:"fill:var(--err)"});
-  const fzLayer = add(svg, "g", {});
+  /* v0.5 (24.12.2026): Fahrzeuge am Bildrand abgeschnitten (svg.gfx hat overflow:visible); wer außerhalb ist, erscheint als Randmarke mit Ort („▶ 700 m“) */
+  const cid = "str" + Math.random().toString(36).slice(2, 8); defs.appendChild(el("clipPath", {id:cid}, [el("rect", {x:0, y:0, width:W, height:H})]));
+  const fzLayer = add(svg, "g", {"clip-path":`url(#${cid})`});
+  const COL = {blau:"var(--blue)", rot:"var(--err)", gelb:"var(--maybe)", gruen:"var(--ok)", grau:"var(--muted)"};
+  const randmarke = (f, re, n) => { const g = add(fzLayer, "g", {}), c = COL[f.farbe] || "var(--ink)", d = re ? -1 : 1, x = re ? W - 4 : 4, y = 46 - n*18;      // am Straßenrand über der Fahrbahn
+    add(g, "path", {d:`M${x},${y} l${d*11},-7 v14 z`, style:`fill:${c}`});
+    if(o.zahlen !== false) T(g, x + d*16, y + 5, `${String(Math.round((f.s - n0)*ri)).replace("-", "−")} m`, "lbl-s", {"text-anchor":re ? "end" : "start", style:`fill:${c};font-weight:700;paint-order:stroke;stroke:var(--surface);stroke-width:4px`}); };
   return {svg, defs, X, fzLayer, W, H,
     setFz(list){ while(fzLayer.firstChild) fzLayer.removeChild(fzLayer.firstChild);
-      list.forEach(f => { const x = X(f.s); if(x < -40 || x > W + 40) return; fz(fzLayer, defs, f.typ, x, f.y || (f.dir > 0 ? SPUR.r : SPUR.l), f.dir, f.farbe, f.nr); }); }};
+      const voll = {l:0, r:0};
+      list.forEach(f => { const x = X(f.s), y = f.y || (f.dir > 0 ? SPUR.r : SPUR.l);
+        if(x < 6 || x > W - 6){ const re = x > W/2; randmarke(f, re, voll[re ? "r" : "l"]++); return; }
+        fz(fzLayer, defs, f.typ, x, y, f.dir, f.farbe, f.nr); }); }};
 }
 /* v0.3 (17.11.2026, Lehrkraft: „Immer wenn sinnvoll Abbildungen oder Simulationen/Animationen verwenden!“): Abbildungen in Lesetexten.
    KIN.film(host, o) = Filmstreifen: dieselbe Straße zu mehreren Zeitpunkten untereinander (wie Einzelbilder eines Videos).
@@ -2886,7 +3094,7 @@ function strasse(host, o){
           rows:[{t:"t = 0", fz:[{s, typ, farbe, spur:0|1 (0 = untere Spur), dir, txt (Text rechts bzw. links neben dem Fahrzeug)}]}]}
      Fahrzeuge kleiner als in KIN.strasse (nicht maßstäblich). */
 function film(host, o){
-  const W = o.w || 420, L = 70, R = W - 14, RH = 44, top = (o.marks || []).some(m => m.txt) ? 24 : 6, H = top + o.rows.length*RH + 52;
+  const W = o.w || 420, L = Math.max(70, 16 + Math.max(...o.rows.map(r => KIN.breite(r.t)))), R = W - 14, RH = 44, top = (o.marks || []).some(m => m.txt) ? 24 : 6, H = top + o.rows.length*RH + 52;
   const {svg, defs} = LM.G.svgRoot(host, W, H, o.aria || "Filmstreifen einer Bewegung"); svg.classList.add("big", "strasse");
   const X = s => L + (R - L)*(s - o.sMin)/(o.sMax - o.sMin), P = KIN.paints(defs);
   o.rows.forEach((r, i) => { const y = top + i*RH;
@@ -2914,7 +3122,7 @@ Object.assign(window.KIN = window.KIN || {}, {strasse, fz, film, SPUR});
    KIN.fluss(host, o) zeichnet einen Fluss in Draufsicht (Ufer unten und oben, Wasser, Strömungslinien nach links) und gibt zurück:
      {svg, defs, X(x), Y(y), k, layer(clip)}
      o = {w (viewBox-Breite, 420), h, b (Flussbreite in m), k (px je m; gleich in x und y, damit Winkel stimmen), x0 (px-Lage von x = 0),
-          ufer (px-Höhe der Uferstreifen, 34), vF (Strömung in m/s, nur für die Beschriftung; 0 = stilles Wasser), richtung (−1: Strömung nach links), strom ("l": Strömungspfeil links oben, sonst rechts oben),
+          ufer (px-Höhe der Uferstreifen, 34), uferO (oberer Streifen, falls anders), versatz (px: Wellen verschoben, wenn der Bildausschnitt mitfährt), vF (Strömung in m/s, nur für die Beschriftung; 0 = stilles Wasser), richtung (−1: Strömung nach links), strom ("l": Strömungspfeil links oben, sonst rechts oben; stromY: Abstand vom oberen Ufer in px),
           massstab (Länge des Maßstabsbalkens in m), aria}
      Koordinaten: x längs des Ufers (positiv nach rechts = flussaufwärts), y quer (y = 0 am unteren Ufer, y = b am oberen Ufer).
    KIN.boot(p, defs, x, y, winkel, typ, s): Boot in Draufsicht, Bug in Richtung winkel (Grad, mathematisch: 0 = nach rechts, 90 = nach oben).
@@ -2930,10 +3138,10 @@ const T = (p, x, y, txt, cls="lbl-s", extra={}) => add(p, "text", Object.assign(
 
 function fluss(host, o){
   host.innerHTML = "";
-  const W = o.w || 420, U = o.ufer != null ? o.ufer : 34, k = o.k, H = o.h || Math.round(o.b*k + 2*U + 24);
+  const W = o.w || 420, U = o.ufer != null ? o.ufer : 34, UO = o.uferO != null ? o.uferO : U, k = o.k, H = o.h || Math.round(o.b*k + U + UO + 24);
   const svg = el("svg", {viewBox:`0 0 ${W} ${H}`, role:"img", "aria-label":o.aria || "", class:"gfx big fluss"});
   const defs = el("defs"); svg.appendChild(defs); host.appendChild(svg);
-  const yu = U + o.b*k, yo = U;                                             // px: unteres und oberes Wasserufer
+  const yu = UO + o.b*k, yo = UO;                                            // px: unteres und oberes Wasserufer
   const X = x => (o.x0 != null ? o.x0 : W/2) + x*k, Y = y => yu - y*k;
   const gras = lin(defs, [[0,"#6f9e4c"],[.5,"#8dbb62"],[1,"#5e8c3e"]], 0,0,0,1);
   const wasser = lin(defs, [[0,"#2f6f9e"],[.5,"#4f93c4"],[1,"#2f6f9e"]], 0,0,0,1);
@@ -2945,8 +3153,8 @@ function fluss(host, o){
   /* Strömungslinien (kurze Wellenstriche), Dichte nach Flussbreite */
   const gw = add(svg, "g", {style:"stroke:#cfe6f7;stroke-width:1.4;fill:none;opacity:.55"}), n = Math.max(2, Math.round((yu - yo)/34));
   for(let i = 0; i < n; i++){ const yy = yo + (i + .5)*(yu - yo)/n;
-    for(let xx = (i % 2 ? 18 : 48); xx < W - 20; xx += 62) add(gw, "path", {d:`M${xx},${yy} q6,-4 12,0 t12,0`}); }
-  if(o.vF){ const d = o.richtung || -1, li = o.strom === "l", xm = li ? 36 : W - 34, ym = yo + 16;   /* Pfeil am Rand (strom: "l" links, sonst rechts), Text daneben */
+    for(let xx = ((i % 2 ? 18 : 48) + (o.versatz || 0)) % 62; xx < W - 26; xx += 62) if(xx > 1) add(gw, "path", {d:`M${xx},${yy} q6,-4 12,0 t12,0`}); }
+  if(o.vF){ const d = o.richtung || -1, li = o.strom === "l", xm = li ? 36 : W - 34, ym = yo + (o.stromY != null ? o.stromY : 16);   /* Pfeil am Rand (strom: "l" links, sonst rechts), Text daneben */
     const g = add(svg, "g", {});
     KIN.arrow(g, xm + 22*(-d), ym, xm + 22*d, ym, "#ffffff", 2.4);
     T(g, li ? xm + 30 : xm - 30, ym + 5, `Strömung ${String(o.vF).replace(".", ",")} m/s`, "lbl-s", {"text-anchor":li ? "start" : "end", style:"fill:#ffffff;font-weight:600"}); }
@@ -3010,7 +3218,7 @@ function subs(t){ const s = t.textContent; if(s.indexOf("_") < 0) return t; t.te
   return t; }
 /* Vektorpfeil mit Beschriftung (Text mit Halo, damit er auf Wasser und Gitter lesbar bleibt) */
 function vpf(p, x1, y1, x2, y2, col, lab, o={}){
-  const g = add(p, "g", {});
+  const g = add(p, "g", {class:"vpf"});   // Klasse: test.js meldet Pfeile, die aus dem Bild ragen
   if(Math.hypot(x2 - x1, y2 - y1) < 2){ add(g, "circle", {cx:x1, cy:y1, r:3.5, style:`fill:${col}`}); }
   else KIN.arrow(g, x1, y1, x2, y2, col, o.w || 2.6);
   if(lab){ const a = Math.atan2(y2 - y1, x2 - x1), dx = o.dx != null ? o.dx : Math.cos(a)*10, dy = o.dy != null ? o.dy : Math.sin(a)*10 + 5;
