@@ -1465,7 +1465,7 @@ return { SaveKit, Steps, Merke, ZxClock, G:{el, lin, rad, shadow, MAT, svgRoot, 
    Problemstellung: Klaus (wie 2.2a–2.2c), 15 m/s, Ampel 30 m, Schrecksekunde, 5 m/s²: nach 2 s richtig 5 m/s und 20 m (nicht 10 m/s, 10 m); t_B = 3 s, s_B = 22,5 m stimmen;
    mit Reaktionsweg 15 m Anhalteweg 37,5 m > 30 m (über die Haltelinie mit ≈ 8,7 m/s); 108 km/h: Bremsweg 90 m (nicht 45 m).
    Erarbeitung (Skript, Physik Aufgaben Teil I): „Hochgeschwindigkeitszug“ b (3583 m), „Zug“ (72 km/h, 875 m), „Tödliche Beschleunigungen“ (69,4 / 156 m/s²), „Vollbremsung“ (29,1 / 43,1 / 142,5 m) als Musterbeispiel und e10;
-   Übung: „Bergsteiger“ (0,405 m, 10 %), „Anhalteweg – Herleitung“ b–e (27,7 m; 13,3 m; 46,7 km/h; Aufprall ≈ 6,1 m/s ≈ 22 km/h – Skript-Lösung nennt 5,2 m/s ≈ 19 km/h, Lehrkraft prüfen).
+   Übung: „Bergsteiger“ (0,405 m, 10 %), „Anhalteweg – Herleitung“ b–e (27,7 m; 13,3 m; 46,7 km/h; Aufprall ≈ 6,1 m/s ≈ 22 km/h, Skript-Lösung seit 24.12.2026 ebenso).
    Realistisch: Pkw beim Gas geben ≲ 3 m/s², Vollbremsung trocken ≈ 8 m/s², nass ≈ 4 m/s² (Skript). */
 const U = {
   id:"lpe-2.2d", key:"lernmodul-ph-2.2d-v1",
@@ -1639,7 +1639,7 @@ const U = {
         {nr:"c)", q:"Ein Kind läuft 25 m vor dem Auto auf die Straße. Berechne die höchste Geschwindigkeit (in km/h), bei der das Auto gerade noch vor dem Kind hält ($t_R = 1,0 s$, $a = 7,0 m/s²$).", p:3, h:["Setze $s_A = 25 m$: quadratische Gleichung in $v_0$.","Mit $2a$ multiplizieren: $v_0^2 + 2 · a · t_R · v_0 − 2 · a · s = 0$; nur die positive Lösung ist sinnvoll.","Skript: $v_{0,max} = a · \\left(−t_R + \\sqrt{t_R^2 + \\dfrac{2s}{a}}\\right)$"],
           f:[{t:"$v_{0,max}$", a:46.7, tol:0.6, u:"km/h"}], sol:"$v_0^2 + 14 · v_0 − 350 = 0$ (in m/s): $v_0 = 7 m/s² · \\left(−1 s + \\sqrt{1 s² + 7,14 s²}\\right) ≈ 12,97 m/s ≈ \\boldsymbol{46,7 km/h}$"},
         {nr:"d)", q:"Das Auto fährt mit 50 km/h. Berechne, mit welcher Geschwindigkeit (in km/h) es das Kind in 25 m Entfernung erreicht.", p:2, h:["Nach dem Reaktionsweg (13,9 m) bleiben 11,1 m zum Bremsen.","$v = \\sqrt{v_0^2 − 2 · a · s}$"],
-          f:[{t:"$v$", a:22, tol:0.8, u:"km/h"}], sol:"$v = \\sqrt{(13,89 m/s)^2 − 2 · 7 m/s² · 11,11 m} = \\sqrt{37,4}\\,\\text{m/s} ≈ 6,1 m/s ≈ \\boldsymbol{22 km/h}$. (Die Skript-Lösung nennt 5,2 m/s ≈ 19 km/h; nachgerechnet ergibt sich 6,1 m/s.)"},
+          f:[{t:"$v$", a:22, tol:0.8, u:"km/h"}], sol:"$v = \\sqrt{(13,89 m/s)^2 − 2 · 7 m/s² · 11,11 m} = \\sqrt{37,4}\\,\\text{m/s} ≈ 6,1 m/s ≈ \\boldsymbol{22 km/h}$."},
         {nr:"e)", q:"Beurteile anhand deiner Ergebnisse die Forderung nach Tempo 30 vor Schulen.", p:2, h:["Vergleiche die Anhaltewege mit den 25 m.","Welcher Teil des Anhaltewegs wächst quadratisch?"],
           sol:"Mit 30 km/h steht das Auto nach 13,3 m, also deutlich vor dem Kind (1 P). Mit 50 km/h erreicht es das Kind noch mit etwa 22 km/h. Weil der Bremsweg quadratisch mit der Geschwindigkeit wächst, verkürzt Tempo 30 den Anhalteweg auf weniger als die Hälfte: Die Forderung ist physikalisch gut begründet (1 P)."}
       ]},
