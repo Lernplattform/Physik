@@ -496,13 +496,6 @@ svg.gfx .zieh{cursor:grab; touch-action:none} svg.gfx .zieh:active{cursor:grabbi
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--e-p:#7FD6A6; --e-dp:#F5A55C; --e-f:#F48CC0} }
 .drei{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px}
 @media (max-width:760px){ .drei{grid-template-columns:minmax(0,1fr); max-width:340px} }
-/* Elastischer und realer Stoß (lib_erh_elast.js), v0.1, 24.12.2026, LE 3.2c: Bewegungsenergie violett (Körper 1 dunkel, Körper 2 hell), fehlende Bewegungsenergie orange schraffiert */
-:root, svg.gfx.hell{--e-k1:#5B2E91; --e-k2:#9A5FD0; --e-vl:#A84300}
-:root[data-theme="dark"]{--e-k1:#B58CF0; --e-k2:#DCC6FF; --e-vl:#F5A55C}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--e-k1:#B58CF0; --e-k2:#DCC6FF; --e-vl:#F5A55C} }
-.sim .btn.secondary[aria-pressed="true"]{background:var(--blue); color:var(--bg); border-color:var(--blue)}
-.sim.breit .neben.dreier{grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px}
-@media (max-width:999px){ .sim.breit .neben.dreier{grid-template-columns:minmax(0,440px); justify-content:center} }
 /* Arbeit und Energie (lib_erh_energie.js), v0.1, 24.12.2026, LE 3.1a. Farben je Arbeitsform: Hub blau (wie F_G), Beschleunigung orange, Spannen grün (wie Federkraft), Reibung braun (wie F_R) */
 :root, svg.gfx.hell{--w-h:#1259B5; --w-b:#B85A00; --w-s:#25762B; --w-r:#7A4B2A}
 :root[data-theme="dark"]{--w-h:#74B6F5; --w-b:#F5A55C; --w-s:#83CE88; --w-r:#DDB08F}
@@ -2846,50 +2839,6 @@ function zeit(o){ const id = o.id, st = o.start || "▶ Start", tx = o.text || (
   go.addEventListener("click", () => { if(raf){ stop(); return; } if(o.get() >= o.max() - 1e-3) setz(0); if(LM.G.reduced()){ setz(o.max()); return; } last = 0; go.textContent = "❚❚ Pause"; raf = requestAnimationFrame(step); });
   q("0").addEventListener("click", () => { stop(); setz(0); }); R.addEventListener("input", () => { stop(); setz(+R.value); }); document.addEventListener("lm-show", stop); upd(); return {stop, upd, setz, get laeuft(){ return !!raf; }}; }
 window.ERH = {FARBE, ppfeil, impulsachse, poly, flaeche, halbsinus, ball, barriere, crashauto, plattform, zeit};
-})();
-
-/* ============ Zeichenbibliothek elastischer und realer Stoß (erweitert window.ERH), v0.1, 24.12.2026 (LE 3.2c) ============
-   Braucht DYN (lib_dyn.js) und ERH (lib_erh.js, lib_erh_stoss.js). Bewegungsenergie violett (--e-k1 | --e-k2 für Körper 1 | 2), fehlende Bewegungsenergie --e-vl schraffiert.
-   nachher(m1, v1, m2, v2, e) → [u1, u2] gerader zentraler Stoß; e = Betrag der Relativgeschwindigkeit nachher : vorher (0 vollkommen unelastisch … 1 elastisch) · ekin(m, v) = ½·m·v²
-   energiebalken(host, {w, h, vor:[E1, E2], nach:[E1, E2]|null, max, schritt, zahl, fs, titel:[vorher, nachher], achse, rest (Text für die fehlende Energie), warten, xl, aria}) gestapelte Balken, dahinter der Rest bis zum Wert vorher
-   stossgleiter(p, defs, x, y, k, {farbe:"rot"|"blau", n Zusatzscheiben, text, fahne:true}) Gleiter 0,30 m lang, x = Mitte, y = Bahnoberkante, k px je m → {l, r Enden, yp Höhe des Puffers, oben}
-   puffer(p, defs, x1, x2, y, k, {art:"feder"|"gummi"|"knete"|"kapsel" (verkleidet, verrät die Bauart nicht), L0 in m}) Puffer zwischen x1 (Halterung am Gleiter) und x2 (freies Ende), wird beim Stauchen dicker · anprall(p, defs, x, y, k) Platte am zweiten Gleiter
-   zeitanzeige(p, x, y, zeilen, {b, titel}) Anzeigegerät einer Lichtschranke
-   schlagrohr(p, defs, x1, x2, y, r) aufgeschnittenes Führungsrohr · schlagkolben(p, defs, x, y, L, r) x = Schlagfläche rechts · meissel(p, defs, x, y, L, r) x = Schlagfläche links → {spitze} */
-(function(){
-"use strict";
-const {add, T, txt, f, fz, line, M} = DYN, {el, lin} = LM.G, K1 = "var(--e-k1)", K2 = "var(--e-k2)", VL = "var(--e-vl)";
-const nachher = (m1, v1, m2, v2, e=1) => { const p = m1*v1 + m2*v2, M0 = m1 + m2, d = e*(v1 - v2); return [(p - m2*d)/M0, (p + m1*d)/M0]; }, ekin = (m, v) => m*v*v/2;
-let nr = 0;
-function schraffur(defs){ const id = "esr" + (++nr); const q = add(defs, "pattern", {id, width:7, height:7, patternUnits:"userSpaceOnUse", patternTransform:"rotate(45)"}); add(q, "rect", {width:7, height:7, style:`fill:${VL};fill-opacity:.1`}); add(q, "rect", {width:2.2, height:7, style:`fill:${VL};fill-opacity:.75`}); return `url(#${id})`; }
-function energiebalken(host, o){ host.innerHTML = ""; const W = o.w || 440, H = o.h || 270, L = 12, R = W - 24, B = H - 48, X = q => L + (R - L)*q/o.max, fs = o.fs || (v => fz(v, 2)), tit = o.titel || ["vor dem Stoß", "nach dem Stoß"];
-  const svg = el("svg", {viewBox:`0 0 ${W} ${H}`, role:"img", "aria-label":o.aria || "", class:"gfx big sdiag" + (o.xl ? " xl" : "")}), defs = el("defs"); svg.appendChild(defs); host.appendChild(svg); const n = Math.round(o.max/o.schritt), h = B/2, bh = Math.min(44, h - 46), S = schraffur(defs);
-  for(let i = 0; i <= n; i++){ const q = i*o.schritt, z = i % (o.zahl || 1) === 0; [0, 1].forEach(j => line(svg, X(q), j*h + 27, X(q), (j + 1)*h, `stroke:var(--line);stroke-width:${z ? 1 : .5}`)); if(z) T(svg, X(q), B + 18, fs(q), "lbl-s", {"text-anchor":i ? "middle" : "start"}); }
-  line(svg, L, B, R + 8, B, "stroke:var(--ink);stroke-width:1.5"); add(svg, "path", {d:`M${R + 12},${B} l-8,-4 v8 z`, style:"fill:var(--ink)"}); line(svg, L, 27, L, B, "stroke:var(--ink);stroke-width:1.5"); T(svg, R + 10, B + 38, o.achse || "Bewegungsenergie in J", "lbl-s", {"text-anchor":"end"});
-  const g0 = o.vor[0] + o.vor[1], zeile = (j, E, voll) => { const y = j*h + 27 + (h - 27 - bh)/2; txt(svg, L, j*h + 18, tit[j], "var(--muted)", "start", 700); if(!E) return y; let x = 0;
-    E.forEach((q, i) => { const a = X(x), b = X(x + q); if(b - a > .4) add(svg, "rect", {x:a, y, width:b - a, height:bh, style:`fill:${i ? K2 : K1};stroke:var(--surface);stroke-width:1`}); if(b - a > 34){ const t = txt(svg, (a + b)/2, y + bh/2 + 5, "E_" + (i + 1), "var(--surface)", "middle", 700); t.style.stroke = "none"; } x += q; });
-    const r = voll - x; if(r > voll*.004 && X(voll) - X(x) > 1){ add(svg, "rect", {x:X(x), y, width:X(voll) - X(x), height:bh, fill:S, style:`stroke:${VL};stroke-width:1.6;stroke-dasharray:5 3`}); if(o.rest){ const z = o.xl ? 9.4 : 8.6, xm = Math.min(W - 4, Math.max(X(voll), L + (tit[j].length + o.rest.length)*z + 8)); /* neben dem Titel bleiben */ txt(svg, xm, j*h + 18, o.rest, VL, "end", 700); } } return y; };
-  line(svg, X(g0), 27, X(g0), B, "stroke:var(--ink);stroke-width:1.4;stroke-dasharray:4 3"); zeile(0, o.vor, g0); const y1 = zeile(1, o.nach, g0); if(!o.nach && o.warten) txt(svg, (L + R)/2, y1 + bh/2 + 5, o.warten, "var(--muted)", "middle", 600); return {svg, X}; }
-
-/* ---------- Luftkissenbahn: Gleiter mit Puffer ---------- */
-function stossgleiter(p, defs, x, y, k, o={}){ const P = M(defs), g = add(p, "g", {}), L = .3*k, a = x - L/2, b = x + L/2, h = .062*k, far = o.farbe || "rot", R = {rot:"#7a130e", blau:"#0c3352"}[far], q = .012*k, yt = y - 2 - h; add(g, "ellipse", {cx:x, cy:y - .5, rx:L*.47, ry:1.6, fill:"#4c9fd4", opacity:.5});
-  add(g, "path", {d:`M${a},${y - 2} H${b} L${b - q},${yt + q} Q${b - q*1.2},${yt} ${b - q*2.4},${yt} H${a + q*2.4} Q${a + q*1.2},${yt} ${a + q},${yt + q} Z`, fill:P["s_" + far], stroke:R, "stroke-width":1}); add(g, "rect", {x:a + q*1.4, y:y - 2 - h*.38, width:L - q*2.8, height:Math.max(1.4, h*.09), fill:"#fff", opacity:.35});
-  const n = o.n || 0, d = .017*k; [-1, 1].forEach(s => { const xs = x + s*.095*k; add(g, "rect", {x:xs - .004*k, y:yt - .088*k, width:.008*k, height:.09*k, fill:P.q_stahl}); for(let i = 0; i < Math.ceil(n/2 + (s < 0 ? 0 : -.01)); i++) if(i*2 + (s < 0 ? 0 : 1) < n) add(g, "rect", {x:xs - .034*k, y:yt - (i + 1)*d, width:.068*k, height:d - .6, rx:1.2, fill:P.q_messing, stroke:"#5c460c", "stroke-width":.7}); });
-  let oben = yt - .088*k; if(o.fahne !== false){ const fw = .05*k, fh = .085*k; oben = yt - .145*k; add(g, "rect", {x:x - .004*k, y:oben, width:.008*k, height:.145*k, fill:"#1d2329"}); add(g, "rect", {x:x - fw/2, y:oben, width:fw, height:fh, rx:1, fill:"#1d2329"}); }
-  return {g, l:a, r:b, yp:y - 2 - h*.55, yt, oben}; }
-function puffer(p, defs, x1, x2, y, k, o={}){ const P = M(defs), g = add(p, "g", {}), L = Math.abs(x2 - x1), L0 = (o.L0 || .09)*k, s = x2 > x1 ? 1 : -1, r0 = .017*k, r = r0*Math.min(1.9, Math.sqrt(L0/Math.max(L, 1))); add(g, "rect", {x:Math.min(x1, x1 + s*.012*k), y:y - r0*1.35, width:.012*k, height:r0*2.7, rx:1, fill:P.s_dunkel});
-  if(o.art === "feder"){ DYN.feder(g, defs, x1 + s*.01*k, y, x2 - s*.008*k, y, {n:6, r:r0, w:Math.max(1.5, .0075*k), end:1}); add(g, "rect", {x:s > 0 ? x2 - .01*k : x2, y:y - r0*1.25, width:.01*k, height:r0*2.5, rx:1, fill:P.s_stahl, stroke:"#3f474f", "stroke-width":.6}); }
-  else if(o.art === "kapsel"){ const a = x1 + s*.01*k, m = a + s*Math.min(L0*.55, L - .012*k); add(g, "rect", {x:Math.min(a, x2), y:y - r0*.8, width:Math.abs(x2 - a), height:r0*1.6, rx:1.5, fill:P.s_stahl, stroke:"#3f474f", "stroke-width":.8}); add(g, "rect", {x:Math.min(a, m), y:y - r0*1.25, width:Math.abs(m - a), height:r0*2.5, rx:2, fill:P.s_messing, stroke:"#5c460c", "stroke-width":.8}); }
-  else { const kn = o.art === "knete", a = x1 + s*.012*k, c = [a, x2]; add(g, "path", {d:`M${c[0]},${y - r*.8} C${c[0] + (c[1] - c[0])*.3},${y - r*1.2} ${c[0] + (c[1] - c[0])*.7},${y - r*1.2} ${c[1]},${y - r*.85} V${y + r*.85} C${c[0] + (c[1] - c[0])*.7},${y + r*1.2} ${c[0] + (c[1] - c[0])*.3},${y + r*1.2} ${c[0]},${y + r*.8} Z`, fill:kn ? lin(defs, [[0,"#a5e3bf"],[.5,"#3fae6b"],[1,"#1b6b3b"]], 0,0,0,1) : lin(defs, [[0,"#7b868f"],[.4,"#3a4148"],[1,"#14181c"]], 0,0,0,1), stroke:kn ? "#14532d" : "#0c0f12", "stroke-width":1}); }
-  return g; }
-function anprall(p, defs, x, y, k){ const P = M(defs); add(p, "rect", {x, y:y - .006*k, width:.012*k, height:.012*k, fill:P.s_dunkel}); add(p, "rect", {x, y:y - .03*k, width:.009*k, height:.06*k, rx:1, fill:P.s_stahl, stroke:"#3f474f", "stroke-width":.7}); }
-function zeitanzeige(p, x, y, Z, o={}){ const fs = o.fs || 16, b = o.b || 108, h = Z.length*(fs + 5) + 8, g = add(p, "g", {}); add(g, "rect", {x:x - b/2 - 4, y:y - 4, width:b + 8, height:h + 8, rx:5, fill:"#59636c", stroke:"#20262c"}); add(g, "rect", {x:x - b/2, y, width:b, height:h, rx:3, fill:"#10181e"}); Z.forEach((t, i) => T(g, x, y + 4 + (i + 1)*(fs + 5) - 6, t, "lbl-s", {"text-anchor":"middle", style:`fill:#8dfc9d;font-weight:700;font-size:${fs}px`})); return h; }
-
-/* ---------- Schlagwerk ---------- */
-function schlagrohr(p, defs, x1, x2, y, r){ const P = M(defs), g = add(p, "g", {}), w = r*.42; add(g, "rect", {x:x1, y:y - r, width:x2 - x1, height:2*r, fill:lin(defs, [[0,"#cfd6dc"],[.5,"#eef2f5"],[1,"#c3cbd2"]], 0,0,0,1)}); [y - r - w, y + r].forEach(q => { add(g, "rect", {x:x1, y:q, width:x2 - x1, height:w, fill:P.s_stahl, stroke:"#4d565e", "stroke-width":.9}); for(let x = x1 + 6; x < x2 - 2; x += 9) line(g, x, q + w - 1, Math.min(x2, x + w*.8), q + 1, "stroke:#4d565e;stroke-width:.7;opacity:.55"); }); return g; }
-function schlagkolben(p, defs, x, y, L, r){ const P = M(defs), g = add(p, "g", {}); add(g, "rect", {x:x - L, y:y - r, width:L, height:2*r, rx:Math.min(4, L*.12), fill:P.s_rot, stroke:"#7a130e", "stroke-width":1}); [.18, .3].forEach(q => { if(L > 26) add(g, "rect", {x:x - L + L*q, y:y - r - .5, width:Math.min(4, L*.07), height:2*r + 1, fill:"#1d2329", opacity:.75}); }); add(g, "rect", {x:x - 3, y:y - r*.86, width:3, height:r*1.72, rx:1, fill:P.s_stahl}); return g; }
-function meissel(p, defs, x, y, L, r){ const P = M(defs), g = add(p, "g", {}), sp = Math.min(L*.32, r*3.2); add(g, "path", {d:`M${x + 2},${y - r} H${x + L - sp} L${x + L},${y - r*.16} V${y + r*.16} L${x + L - sp},${y + r} H${x + 2} Q${x},${y + r} ${x},${y + r - 2} V${y - r + 2} Q${x},${y - r} ${x + 2},${y - r} Z`, fill:P.s_blau, stroke:"#0c3352", "stroke-width":1}); add(g, "path", {d:`M${x + L - sp},${y - r} L${x + L},${y - r*.16} V${y + r*.16} L${x + L - sp},${y + r} Z`, fill:P.s_stahl, stroke:"#3f474f", "stroke-width":.8}); return {spitze:x + L, g}; }
-Object.assign(ERH, {K1, K2, VL, nachher, ekin, schraffur, energiebalken, stossgleiter, puffer, anprall, zeitanzeige, schlagrohr, schlagkolben, meissel});
 })();
 
 /* ============ Zeichenbibliothek Arbeit und Energie (erweitert window.ERH), v0.1, 24.12.2026 (LE 3.1a) ============
