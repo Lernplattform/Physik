@@ -688,7 +688,7 @@ svg.gfx .zieh{cursor:grab; touch-action:none} svg.gfx .zieh:active{cursor:grabbi
   <div id="task-u1"></div>
   <div class="stepbox">
     <h2><span class="no">★</span>Mehr üben bis zum Prüfungsniveau</h2>
-    <p>Weitere Aufgaben (ein geparkter Anhänger, fehlerhafte Kräfteskizzen verbessern, ein Lastenaufzug mit Gegengewicht, ein Schlepplift mit schrägem Seil, ein Bootsanhänger an der Winde auf Prüfungsniveau) findest du im Übungsblatt <b>„Übungen 2.4 Kräfte und Reibung“</b> (Reiter <b>Übungsaufgaben</b> der Übersicht).</p>
+    <p>Weitere Aufgaben (ein geparkter Anhänger, fehlerhafte Kräfteskizzen verbessern, ein Lastenaufzug mit Gegengewicht, ein Handwagen auf steiler Zufahrt, ein Bootsanhänger an der Winde auf Prüfungsniveau) findest du im Übungsblatt <b>„Übungen 2.4 Kräfte und Reibung“</b> (Reiter <b>Übungsaufgaben</b> der Übersicht).</p>
     <div class="row"><a class="btn secondary" href="Uebungen_2.4_Kraefte_und_Reibung.html">Zum Übungsblatt 2.4 →</a></div>
   </div>
   <div class="row"><button class="btn secondary" data-go="s5">Weiter zu Station 5 →</button></div>
@@ -1523,7 +1523,10 @@ const SK = SaveKit({
   progress:()=>({done:U.plan.filter(p=>doneFor(p[0])).length, total:U.plan.length})
 });
 S = SK.initial();
-function ensure(){ ["t","sc","dirty","tv","pt"].forEach(k => { if(!S[k] || typeof S[k] !== "object") S[k] = {}; }); Object.keys(U.tasks).forEach(id => { if(!S.t[id] || typeof S.t[id] !== "object") S.t[id] = {}; }); }
+function ensure(){ ["t","sc","dirty","tv","pt"].forEach(k => { if(!S[k] || typeof S[k] !== "object") S[k] = {}; }); if(!S.ver || typeof S.ver !== "object") S.ver = {};
+  Object.keys(U.tasks).forEach(id => { if(!S.t[id] || typeof S.t[id] !== "object") S.t[id] = {};
+    /* neu entworfene Aufgabe (ver:2 in den Aufgabendaten): alten Stand dieser Aufgabe verwerfen (24.12.2026) */
+    const n = U.tasks[id].ver; if(n && S.ver[id] !== n){ S.t[id] = {}; ["sc","pt","tv","dirty"].forEach(k => delete S[k][id]); S.ver[id] = n; } }); }
 ensure();
 function save(){ SK.changed(); renderTabs(); renderNote(); if(current===last) updateSummary(); }
 const H = {};
