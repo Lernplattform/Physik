@@ -409,6 +409,18 @@ input.err{border-color:var(--err)!important; background:var(--err-soft)}
 @media (max-width:520px){ .tbl-wrap table{min-width:0; width:100%} .tbl-wrap th, .tbl-wrap td{padding:7px 4px; font-size:15px; overflow-wrap:break-word; hyphens:auto}
   .tbl-wrap th:first-child:has(+ td){min-width:52px} .task .tbl-wrap th:not(:first-child){font-size:12px; padding:6px 2px} .task .tbl-wrap td:first-child:not(:last-child):has(~ td input){min-width:122px}
   .task table:has(select) tr{display:block} .task table:has(select) td{display:block; width:auto} .task table:has(select) th{display:inline-block; border:0; font-size:14px; padding:4px 10px 4px 4px} .task table:has(select) tr:has(select) > td:first-child{border-bottom:0; padding-bottom:0} .task table select{width:100%; min-width:0; max-width:100%} }
+/* v0.7 (25.12.2026): Ankreuztabellen am Handy als Blöcke (Zeile = Aussage, darunter je Spalte ein Kästchen mit Namen), Ablaufplan ohne Wischen, schmalere Ränder und Formeln in Lösungen */
+table.mx .mxc{display:none} table.mx td.c label{display:inline-flex; align-items:center; justify-content:center; min-width:34px; min-height:34px; cursor:pointer; font-weight:400}
+@media (max-width:520px){ table.mx tr:first-child{display:none} table.mx tr{display:block; padding:8px 0; border-bottom:1px solid var(--border)} table.mx td{display:block; border:0; padding:3px 2px; font-size:15px}
+  .task .tbl-wrap table.mx td:first-child{min-width:0; font-weight:600; padding-bottom:4px} table.mx td.c{text-align:left; padding:0 2px} table.mx td.c label{display:flex; justify-content:flex-start; gap:10px; min-height:40px} table.mx td.c input{flex:none; margin:0} table.mx .mxc{display:inline} table.mx .mxz{display:inline-block; width:22px; font-weight:700}
+  table.plan tr:first-child{display:none} table.plan tr{display:grid; grid-template-columns:1fr auto; gap:2px 10px; padding:9px 0; border-bottom:1px solid var(--border)} table.plan td{border:0; padding:0 2px} .tbl-wrap table.plan td:nth-child(3){grid-column:1 / -1; font-size:14px} table.plan td:nth-child(4){grid-column:1 / -1}
+  .task{padding:16px 13px} .upart{padding:11px 10px} .solbox{padding:9px 8px} .solbox .katex{font-size:1.02em} }
+/* Kennzeichen und Aufgabenlisten der Übungsblätter */
+.marke{display:inline-block; font-size:12px; font-weight:700; letter-spacing:0; text-transform:none; line-height:1.5; padding:1px 9px; margin-left:6px; border-radius:999px; border:1px solid var(--line); color:var(--muted); background:var(--surface2); white-space:nowrap} p:not(.tag) > .marke{margin-left:0}
+.marke.pflicht{border-color:var(--blue); background:var(--blue); color:var(--bg)} .marke.erst{border-color:var(--maybe); background:var(--maybe-soft); color:var(--ink)}
+[data-liste]{border:1px solid var(--border); border-left:4px solid var(--blue); border-radius:6px; background:var(--surface); padding:10px 14px} [data-liste]:empty{display:none} [data-liste="erst"]{border-left-color:var(--maybe)}
+[data-liste] p{margin:0 0 4px} [data-liste] ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column} [data-liste] li{display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 14px; padding:5px 0; border-top:1px solid var(--border)} [data-liste] .linkbtn{text-align:left; padding:3px 0}
+.task{scroll-margin-top:110px}
 /* Zusatz (freiwillig): Transfer mit Spielelement – Baukasten zusatz.js */
 .zx{display:flex; flex-direction:column; gap:12px; padding:18px; border:1px solid var(--border); border-left:6px solid var(--blue); border-radius:10px; background:var(--surface)}
 .zx.solved{border-left-color:var(--ok)}
@@ -1524,7 +1536,7 @@ function ensure(){ ["t","sc","dirty","tv","pt"].forEach(k => { if(!S[k] || typeo
     /* neu entworfene Aufgabe (ver:2 in den Aufgabendaten): alten Stand dieser Aufgabe verwerfen (24.12.2026) */
     const n = U.tasks[id].ver; if(n && S.ver[id] !== n){ S.t[id] = {}; ["sc","pt","tv","dirty"].forEach(k => delete S[k][id]); S.ver[id] = n; } }); }
 ensure();
-function save(){ SK.changed(); renderTabs(); renderNote(); if(current===last) updateSummary(); }
+function save(){ SK.changed(); renderTabs(); renderNote(); renderListen(); if(current===last) updateSummary(); }
 const H = {};
 
 /* ---------- Navigation ---------- */
@@ -1604,7 +1616,7 @@ function renderNote(){
   $$(".notebox").forEach(b => { const A=totals(false), n=noteOf(A.p,A.m), Z=totals(true);
     b.innerHTML = `<p class="tag">Deine Punkte und Note</p><p class="notebig">${n?`Note <b>${n.n}</b> (${n.w}) · ${pf(A.p)} von ${pf(A.m)} Punkten · ${Math.round(n.q)} %`:"Noch keine Aufgabe bewertet."}</p>
       <p class="small muted">Bewertet: ${A.n} von ${A.N} Aufgaben. Die Note bezieht sich auf die bisher bewerteten Aufgaben${Z.N?`; der Zusatz zählt nicht (Zusatz: ${pf(Z.p)} / ${pf(Z.m)} Punkte)`:""}.</p>
-      <details class="glossar"><summary>So entstehen Punkte und Note</summary><div class="small" style="padding:6px 2px"><p>Richtig ohne Hilfe: volle Punkte. <b>Jeder Tipp, den du vor dem Prüfen öffnest, halbiert die noch möglichen Punkte.</b> Die Punkte werden beim ersten Prüfen mit vollständig ausgefüllten Feldern festgelegt, anteilig nach richtigen Teilen; spätere Versuche ändern daran nichts. Die Lösung gibt es erst nach dem Prüfen. Bei Begründungen schätzt du dich nach dem Lösungsvorschlag selbst ein: Sei ehrlich, die Note ist nur zu deiner Orientierung.</p><p>Bei Übungsaufgaben (Zettel und Stift) gibt es keine Tipps; wer die Lösung vor dem Prüfen öffnet, erhält für die Teilaufgabe 0 Punkte.</p><p>Notenschlüssel linear: Note $= 6 − 5 · \\dfrac{\\text{Punkte}}{\\text{Höchstpunkte}}$, also 100 % = 1,0 · 90 % = 1,5 · 70 % = 2,5 · 50 % = 3,5 · 30 % = 4,5 · 0 % = 6,0.</p></div></details>`; });
+      <details class="glossar"><summary>So entstehen Punkte und Note</summary><div class="small" style="padding:6px 2px"><p>Richtig ohne Hilfe: volle Punkte. <b>Jeder Tipp, den du vor dem Prüfen öffnest, halbiert die noch möglichen Punkte.</b> Die Punkte werden beim ersten Prüfen mit vollständig ausgefüllten Feldern festgelegt, anteilig nach richtigen Teilen; spätere Versuche ändern daran nichts. Die Lösung gibt es erst nach dem Prüfen. Bei Begründungen schätzt du dich nach dem Lösungsvorschlag selbst ein: Sei ehrlich, die Note ist nur zu deiner Orientierung.</p><p>Bei Übungsaufgaben (Zettel und Stift) gilt das für jede Teilaufgabe einzeln: Eine falsche Eingabe oder die Lösung vor dem Lösen ergibt 0 Punkte.</p><p>Notenschlüssel linear: Note $= 6 − 5 · \\dfrac{\\text{Punkte}}{\\text{Höchstpunkte}}$, also 100 % = 1,0 · 90 % = 1,5 · 70 % = 2,5 · 50 % = 3,5 · 30 % = 4,5 · 0 % = 6,0.</p></div></details>`; });
 }
 function chipText(id){ const t=U.tasks[id], m=maxOf(t);
   if(S.pt[id]!=null) return `${pf(S.pt[id])} / ${pf(m)} Punkte`;
@@ -1683,12 +1695,14 @@ T.sort = {
   score(t,a){ const o=T.sort.order(t,a); return o.filter((k,p)=>k===p).length; },
   sol:t=>`<div class="solbox"><ol>${t.items.map(it=>`<li><span><b>${it.t}</b></span>${it.e?` – ${it.e}`:""}</li>`).join("")}</ol></div>`
 };
+/* v0.7 (25.12.2026): am Handy steht jede Zeile als Block, die Spaltennamen (.mxc) stehen als anklickbare Zeilen neben den Kästchen (engine.css, table.mx); kein waagrechtes Wischen */
+const ohneTags = c => esc(String(c).replace(/<[^>]+>/g,""));
 T.matrix = {
-  body(t,a,ck){ return `<div class="tbl-wrap"><table><tr><th>${t.rowHead||""}</th>${t.cols.map(c=>`<th style="text-align:center">${c}</th>`).join("")}</tr>${t.items.map((it,i)=>{ const r=a[i]||[], ok=T.matrix.ok(t,it,r);
-    return `<tr><td>${it.t}${ck?`<div class="small ${ok?"okmark":"errmark"}">${ok?"✓ "+(it.e||""):"✗ Zeile prüfen"}</div>`:""}</td>${t.cols.map((c,j)=>`<td class="c"><input type="checkbox" data-m="${i}:${j}" aria-label="${esc(c)}" ${r[j]?"checked":""}></td>`).join("")}</tr>`; }).join("")}</table></div>`; },
+  body(t,a,ck){ return `<div class="tbl-wrap"><table class="mx"><tr><th>${t.rowHead||""}</th>${t.cols.map(c=>`<th style="text-align:center">${c}</th>`).join("")}</tr>${t.items.map((it,i)=>{ const r=a[i]||[], ok=T.matrix.ok(t,it,r);
+    return `<tr><td>${it.t}${ck?`<div class="small ${ok?"okmark":"errmark"}">${ok?"✓ "+(it.e||""):"✗ Zeile prüfen"}</div>`:""}</td>${t.cols.map((c,j)=>`<td class="c"><label><input type="checkbox" data-m="${i}:${j}" aria-label="${ohneTags(c)}" ${r[j]?"checked":""}><span class="mxc">${c}</span></label></td>`).join("")}</tr>`; }).join("")}</table></div>`; },
   input(t,a,e){ const c=e.target.closest("[data-m]"); if(!c) return false; const [i,j]=c.dataset.m.split(":").map(Number); a[i]=a[i]||[]; a[i][j]=c.checked; return true; },
   ok:(t,it,r)=>it.v.every((v,j)=>!!v===!!(r&&r[j])),
-  sol:t=>`<div class="tbl-wrap"><table><tr><th></th>${t.cols.map(c=>`<th style="text-align:center">${c}</th>`).join("")}</tr>${t.items.map(it=>`<tr><td>${it.t}</td>${it.v.map(v=>`<td style="text-align:center">${v?"✓":"–"}</td>`).join("")}</tr>`).join("")}</table></div>`
+  sol:t=>`<div class="tbl-wrap"><table class="mx"><tr><th></th>${t.cols.map(c=>`<th style="text-align:center">${c}</th>`).join("")}</tr>${t.items.map(it=>`<tr><td>${it.t}</td>${it.v.map((v,j)=>`<td class="c${v?"":" muted"}"><span class="mxz">${v?"✓":"–"}</span><span class="mxc">${t.cols[j]}</span></td>`).join("")}</tr>`).join("")}</table></div>`
 };
 T.errors = {
   /* Markieren = blau (noch ungeprüft). Nach „Prüfen“: richtig erkannter Fehler grün, falsch markiert rot, übersehener Fehler rot gestrichelt */
@@ -1788,10 +1802,18 @@ function scoreText(id){ const t=U.tasks[id], a=S.t[id];
   if(S.dirty[id]) return "Geändert: bitte erneut prüfen.";
   const N=t.items.length, n=S.sc[id];
   return `${n} von ${N} richtig` + (t.goal ? (n>=t.goal?" · Ziel erreicht":` · Ziel: ${t.goal}`) : ""); }
+/* Kennzeichen und Aufgabenlisten der Übungsblätter (v0.7, 25.12.2026). Nur Anzeige: Punkte, Note und Speicherstände bleiben unberührt.
+   t.erst:"LE 3.1f"      → Marke „erst nach LE 3.1f“ an der Aufgabe und in <div data-liste="erst"></div>
+   U.pflicht:["g1", …]   → Marke „Pflicht“ bzw. „freiwillig“ an jeder Aufgabe und in <div data-liste="pflicht"></div> */
+function marken(id){ const t=U.tasks[id]; return (U.pflicht ? (U.pflicht.includes(id) ? ` <span class="marke pflicht">Pflicht</span>` : ` <span class="marke">freiwillig</span>`) : "") + (t.erst ? ` <span class="marke erst">erst nach ${t.erst}</span>` : ""); }
+function renderListen(){ $$("[data-liste]").forEach(h => { const pf_=h.dataset.liste==="pflicht", ids = pf_ ? (U.pflicht||[]) : Object.keys(U.tasks).filter(id=>U.tasks[id].erst), fertig = ids.filter(taskDone);
+  if(!ids.length){ h.innerHTML=""; return; }
+  h.innerHTML = `<p class="small"><b>${pf_?"Pflichtauswahl":"Erst nach "+U.tasks[ids[0]].erst}:</b> ${fertig.length} von ${ids.length} Aufgaben fertig</p><ul>${ids.map(id=>{ const t=U.tasks[id], ok=taskDone(id); return `<li><button type="button" class="linkbtn" data-zu="${id}">${t.title}</button><span class="small muted">${t.tag.replace(" · Prüfungsniveau","")} · ${pf(maxOf(t))} P.${ok?` · <span class="okmark">✓ fertig</span>`:""}</span></li>`; }).join("")}</ul>`; }); }
+document.addEventListener("click", e => { const b=e.target.closest("[data-zu]"); if(!b) return; const h=document.getElementById("task-"+b.dataset.zu); if(!h) return; show(h.closest("section.station").id); h.scrollIntoView({block:"start", behavior:"auto"}); });
 function frame(id){
   const t=U.tasks[id], host=document.getElementById("task-"+id);
   const help = !["mc","cases","ueb"].includes(t.type);
-  host.innerHTML = `<p class="tag">${t.tag}</p><h2>${t.title}</h2>${t.intro?`<p class="muted small">${t.intro}</p>`:""}${t.fig||""}<div class="tb"></div>
+  host.innerHTML = `<p class="tag">${t.tag}${marken(id)}</p><h2>${t.title}</h2>${t.intro?`<p class="muted small">${t.intro}</p>`:""}${t.fig||""}<div class="tb"></div>
     ${help?`<div class="row helpbar"><button type="button" class="btn" data-check>Prüfen</button><button type="button" class="btn secondary" data-tip>💡 Tipp</button><button type="button" class="btn secondary" data-help="sol">Lösung</button><span class="pchip"></span><span class="score" role="status"></span></div><div class="th"></div>`:`<div class="row"><span class="pchip"></span><span class="score" role="status"></span></div>`}${t.after||""}<div class="row treset"><button type="button" class="linkbtn small" data-treset>↺ Aufgabe zurücksetzen</button></div>`;
 }
 function renderTask(id){
@@ -1903,7 +1925,7 @@ const cp=$("#copy"); if(cp) cp.addEventListener("click", () => {
 function renderAll(){
   fields.forEach(f => { f.value = S[f.id] || ""; });
   Object.keys(U.tasks).forEach(renderTask);
-  renderProblemHelp(); updateSummary(); renderTabs(); renderNote();
+  renderProblemHelp(); updateSummary(); renderTabs(); renderNote(); renderListen();
   document.dispatchEvent(new CustomEvent("lm-render"));   // z. B. Zusatz nach dem Laden eines Speicherstands neu zeichnen
 }
 initTasks();
@@ -2840,7 +2862,7 @@ if(has("#po-scene")){
   const FL = 60, FB = 50, M_ = 20, SW = 4, st = {F1:40, F2:30, g:90, t:0, folge:"12", zahl:false}, hs = $("#po-scene"), ctrl = $("#ctrl-po"); let geo = null;
   const R = () => summe([{F:st.F1, w:0}, {F:st.F2, w:st.g}]), los = () => R().F >= FL - 1e-6, a = () => (R().F - FB)/M_, TE = () => los() ? Math.sqrt(2*SW/a()) : 3, weg = t => los() ? .5*a()*t*t : 0;
   function scene(){ const b = breit(), W = b ? 760 : 400, H = b ? 356 : 268, q = b ? 1 : .58, r = R(), s = weg(st.t), px = 9*q, S = szene(hs, {w:W, h:H, yb:H, art:"labor", aria:`Ponton mit zwei Schleppern: ${st.F1} kN und ${st.F2} kN, Winkel ${st.g} Grad${st.zahl ? `, F_res ${f(r.F, 1)} kN` : ""}`}), {o, svg} = S; geo = {x:b ? 330 : 152, y:b ? 272 : 200, q}; wasser(S);
-    pontonSzene(S, {cx:geo.x, cy:geo.y, q, k:b ? 1.85 : 1.1, F1:st.F1, F2:st.F2, g:st.g, fahrt:true, v:[s*px*cos(r.w), s*px*sin(r.w)]}); svg.querySelector("g").classList.add("zieh");
+    pontonSzene(S, {cx:geo.x, cy:geo.y, q, k:b ? 1.85 : 1.1, F1:st.F1, F2:st.F2, g:st.g, fahrt:true, v:[s*px*cos(r.w), s*px*sin(r.w)]}); { const P = (d, w) => `${geo.x + d*q*cos(w)},${geo.y - d*q*sin(w)}`; add(o, "path", {d:`M${P(60, st.g - 24)} L${P(370, st.g - 24)} A${370*q},${370*q} 0 0 0 ${P(370, st.g + 24)} L${P(60, st.g + 24)} z`, class:"zieh", style:"fill:transparent;stroke:none"}); }   // 25.12.2026: Greif-Zeiger nur noch über dem ziehbaren Schlepper 2, daneben scrollt die Seite
     tafel(o, W - 10, b ? 26 : 22, `Winkel γ = ${st.g}°`, {fs:b ? 17 : 18, anchor:"end"}); if(r.F < .5) tafel(o, geo.x, geo.y + (b ? 66 : 54), "F_{res} = 0", {fs:17});
     if(st.t > 0) tafel(o, b ? 12 : 8, b ? 26 : 22, los() ? `kommt frei: ${f(s, 1)} m` : "sitzt fest", {fs:b ? 17 : 18, anchor:"start", col:los() ? "#2C7A4B" : "#B3261E"}); }
   function eck(){ const c = 27, S = szene($("#po-eck"), {w:420, h:208, art:"leer", aria:"Krafteck im Maßstab 1 cm für 10 kN"}), {g, o} = S, x = 8 + 4.5*c, y = 6 + 5.5*c, r = R(), k = c/10; karo(g, 8, 6, 15, 6, c); const A = {F:st.F1, w:0, col:KF[0], lab:`${st.F1} kN`}, B = {F:st.F2, w:st.g, col:KF[1], lab:`${st.F2} kN`}, eins = st.folge === "12", flach = sin(st.g) < .06, y0 = flach ? y - 30 : y;
