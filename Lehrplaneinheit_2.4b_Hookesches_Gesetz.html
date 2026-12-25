@@ -559,7 +559,7 @@ svg.gfx .zieh{cursor:grab; touch-action:none} svg.gfx .zieh:active{cursor:grabbi
     <ul class="goals">
       <li>die <b>Dehnung</b> einer Feder von ihrer <b>Länge</b> unterscheiden,</li>
       <li>eine <b>Federkennlinie</b> aufnehmen, eine Ausgleichsgerade zeichnen und daraus die <b>Federkonstante</b> bestimmen,</li>
-      <li>mit dem <b>Hookeschen Gesetz</b> $F = D · s$ rechnen und N/cm in N/m umrechnen,</li>
+      <li>mit dem <b>hookeschen Gesetz</b> $F = D · s$ rechnen und N/cm in N/m umrechnen,</li>
       <li>erkennen, wann das Gesetz <b>nicht mehr gilt</b> und eine Feder überdehnt ist,</li>
       <li>belastete Federn und <b>Federschaltungen</b> in der Technik berechnen,</li>
       <li>falsche Kennlinien begründet ausschließen (Prüfungsniveau).</li>
@@ -615,7 +615,7 @@ svg.gfx .zieh{cursor:grab; touch-action:none} svg.gfx .zieh:active{cursor:grabbi
 <!-- STATION 2 -->
 <section class="station" id="s2" data-title="2 Gesetz und Grenzen">
   <p class="eyebrow">Station 2 · Erarbeitung · 28–46 Min.</p>
-  <h1>Das Hookesche Gesetz und seine Grenzen</h1>
+  <h1>Das hookesche Gesetz und seine Grenzen</h1>
   <details class="glossar"><summary>📖 Begriffe und Operatoren dieser Station <span class="small muted">(antippen zum Aufklappen)</span></summary><dl>
     <dt>Hookesches Gesetz</dt><dd>$F = D · s$, benannt nach Robert Hooke. Heißt auch lineares Kraftgesetz.</dd>
     <dt>Hookescher Bereich</dt><dd>Bereich, in dem die Kennlinie gerade ist.</dd>
@@ -627,8 +627,8 @@ svg.gfx .zieh{cursor:grab; touch-action:none} svg.gfx .zieh:active{cursor:grabbi
   <div class="input">
     <p class="tag">Lesetext · ca. 3 Min.</p>
     <h2>Eine Formel, zwei Einheiten, eine Grenze</h2>
-    <h3>Das Hookesche Gesetz</h3>
-    <p>Die Kennlinie ist eine Gerade durch den Ursprung mit der Steigung $D$. Ihre Gleichung ist das <b>Hookesche Gesetz</b>.</p>
+    <h3>Das hookesche Gesetz</h3>
+    <p>Die Kennlinie ist eine Gerade durch den Ursprung mit der Steigung $D$. Ihre Gleichung ist das <b>hookesche Gesetz</b>.</p>
     <div class="fbox fl"><p class="fcap">Hookesches Gesetz</p>$$F = D · s \qquad s = \frac{F}{D}$$<p class="fnote">$F$ Kraft an der Feder, $s$ Dehnung (nicht die Länge!), $D$ Federkonstante. Die Länge ist $l = l_0 + s$.</p></div>
     <h3>N/cm und N/m</h3>
     <p>In der Werkstatt sind N/cm und N/mm üblich, in der Prüfung meist N/m. Ein Meter ist $100$-mal so lang wie ein Zentimeter, dafür bräuchte man auch die $100$-fache Kraft: $1 N/cm = 100 N/m$.</p>
@@ -639,8 +639,8 @@ svg.gfx .zieh{cursor:grab; touch-action:none} svg.gfx .zieh:active{cursor:grabbi
     <div class="figure lfig"><div class="lfig2"><div id="fig-l-achse-a"></div><div id="fig-l-achse-b"></div></div><p class="small muted">Abb. 6: Dieselben zwei Federn, links $F$ über $s$, rechts $s$ über $F$.</p></div>
     <h3>Wo das Gesetz endet</h3>
     <p>Zieht man eine Feder zu weit, verlässt die Kennlinie die Gerade: Die Feder ist <b>überdehnt</b>. Der Draht wird plastisch verformt, die Kurve wird meist flacher. Beim Entlasten geht es etwa parallel zur alten Geraden zurück, und eine <b>bleibende Dehnung</b> bleibt übrig. (Zieht man noch viel weiter, bis der Draht fast gestreckt ist, wird die Kennlinie steil, denn dann wird nur noch der Draht selbst gezogen.)</p>
-    <div class="figure lfig"><div id="fig-l-grenze"></div><p class="small muted">Abb. 7: Feder mit $D = 2 N/cm$. Bis $8 N$ gilt das Hookesche Gesetz (grüner Bereich).</p></div>
-    <p>Vor jeder Rechnung heißt es deshalb: Liegt die Kraft noch im <b>Hookeschen Bereich</b>?</p>
+    <div class="figure lfig"><div id="fig-l-grenze"></div><p class="small muted">Abb. 7: Feder mit $D = 2 N/cm$. Bis $8 N$ gilt das hookesche Gesetz (grüner Bereich).</p></div>
+    <p>Vor jeder Rechnung heißt es deshalb: Liegt die Kraft noch im <b>hookeschen Bereich</b>?</p>
   </div>
   <div id="ex-laenge"></div>
   <div id="task-e3"></div>
@@ -1425,7 +1425,7 @@ const U = {
       ["Hookesches Gesetz","Kraft und Dehnung sind proportional: $F = D · s$. Die Kennlinie im $F(s)$-Diagramm ist eine Gerade durch den Ursprung."],
       ["Federkonstante $D$","Steigung der Kennlinie. Große Federkonstante = harte Feder. $1 N/cm = 100 N/m$."],
       ["Achsen","Ist $s$ über $F$ aufgetragen, gehört die <b>flache</b> Gerade zur harten Feder."],
-      ["Grenze","Das Gesetz gilt nur, solange die Kennlinie gerade ist. Eine überdehnte Feder bleibt länger. Gummi und progressive Federn sind elastisch, folgen aber nicht dem Hookeschen Gesetz."],
+      ["Grenze","Das Gesetz gilt nur, solange die Kennlinie gerade ist. Eine überdehnte Feder bleibt länger. Gummi und progressive Federn sind elastisch, folgen aber nicht dem hookeschen Gesetz."],
       ["Arbeitspunkt","Ist die Feder schon belastet, gilt für jede zusätzliche Kraft $ΔF = D · Δs$."],
       ["Schaltungen","Parallel: gleiche Dehnung, zusammen härter. In Reihe: gleiche Kraft, zusammen weicher als die weichste Feder."]
     ],
@@ -1433,7 +1433,7 @@ const U = {
   },
   problem:{
     hint:"(1) Um wie viel wird die Feder bei $30 N$ länger? (2) Berechne daraus $D$ und dann Dehnung und Länge bei $75 N$. (3) Vergleiche die Kraft mit der Angabe auf dem Schild. (4) Was bringt eine zweite, gleiche Feder daneben?",
-    sol:"<b>Klaus darf die Feder so nicht einbauen: $75 N$ überdehnen sie.</b> (1) <b>Denkfehler:</b> Klaus teilt durch die Gesamtlänge. Zählen darf nur die Dehnung: $s = 18 cm − 12 cm = 6 cm$, also $D = \\dfrac{30 N}{6 cm} = 5 N/cm = 500 N/m$. (2) <b>Bei $75 N$</b> wäre $s = \\dfrac{75 N}{5 N/cm} = 15 cm$ und die Feder $12 cm + 15 cm = 27 cm$ lang, nicht $45 cm$. (3) <b>Grenze:</b> Das Hookesche Gesetz gilt für diese Feder nur bis $60 N$, also bis $12 cm$ Dehnung. Bei $75 N$ wird sie bleibend verformt, auf $45 cm$ gezogen wäre sie zerstört. (4) <b>Lösung:</b> Zwei gleiche Federn nebeneinander. Jede zieht mit $37,5 N$ und wird nur um $7,5 cm$ gedehnt. Beide sind dann $19,5 cm$ lang und bleiben weit unter der Grenze. (Oder eine härtere Feder, die für mindestens $75 N$ zugelassen ist.)"
+    sol:"<b>Klaus darf die Feder so nicht einbauen: $75 N$ überdehnen sie.</b> (1) <b>Denkfehler:</b> Klaus teilt durch die Gesamtlänge. Zählen darf nur die Dehnung: $s = 18 cm − 12 cm = 6 cm$, also $D = \\dfrac{30 N}{6 cm} = 5 N/cm = 500 N/m$. (2) <b>Bei $75 N$</b> wäre $s = \\dfrac{75 N}{5 N/cm} = 15 cm$ und die Feder $12 cm + 15 cm = 27 cm$ lang, nicht $45 cm$. (3) <b>Grenze:</b> Das hookesche Gesetz gilt für diese Feder nur bis $60 N$, also bis $12 cm$ Dehnung. Bei $75 N$ wird sie bleibend verformt, auf $45 cm$ gezogen wäre sie zerstört. (4) <b>Lösung:</b> Zwei gleiche Federn nebeneinander. Jede zieht mit $37,5 N$ und wird nur um $7,5 cm$ gedehnt. Beide sind dann $19,5 cm$ lang und bleiben weit unter der Grenze. (Oder eine härtere Feder, die für mindestens $75 N$ zugelassen ist.)"
   },
   tasks:{
     a1:{type:"mc", tag:"Erarbeitung · Fragen zum Lesetext", title:"Länge, Dehnung, Steigung", intro:"Beantworte die Fragen mit dem Lesetext.",
@@ -1459,14 +1459,14 @@ const U = {
         {t:"Für die Steigung zeichne ich ein möglichst großes Steigungsdreieck an die Ausgleichsgerade.", f:0},
         {t:"Zu $4 N$ gehören $8 cm$ Dehnung, also ist $D = \\dfrac{8 cm}{4 N} = 2 cm/N$.", f:1, e:"Kraft durch Dehnung: $D = \\dfrac{4 N}{8 cm} = 0,5 N/cm$. Die Einheit verrät den Fehler."}
       ]},
-    e3:{type:"num", tag:"Erarbeitung 3 · Stufe 1–2", title:"Rechnen mit Federn", intro:"Beide Federn folgen dem Hookeschen Gesetz.",
+    e3:{type:"num", tag:"Erarbeitung 3 · Stufe 1–2", title:"Rechnen mit Federn", intro:"Beide Federn folgen dem hookeschen Gesetz.",
       hint:["Erst klären: Ist eine Dehnung oder eine Länge gegeben bzw. gesucht?","$D = \\dfrac{F}{s}$, $s = \\dfrac{F}{D}$, $l = l_0 + s$; $1 N/cm = 100 N/m$"],
       items:[
         {t:"$3 N$ verlängern eine Feder um $5 cm$: Federkonstante in N/cm", a:0.6, tol:0.012, u:"N/cm", w:"$D = \\dfrac{3 N}{5 cm} = 0,6 N/cm$"},
         {t:"Dieselbe Federkonstante in N/m", a:60, tol:1, u:"N/m", w:"$0,6 · 100 N/m = 60 N/m$"},
         {t:"Eine andere Feder mit $D = 0,8 N/cm$ ist entspannt $20 cm$ lang: Länge bei $2,4 N$", a:23, tol:0.2, u:"cm", w:"$s = \\dfrac{2,4 N}{0,8 N/cm} = 3 cm$, $l = 20 cm + 3 cm = 23 cm$"}
       ]},
-    e4:{type:"toggle", tag:"Erarbeitung 4 · Simulation Prüfstand", title:"Gilt hier das Hookesche Gesetz?", intro:"Sage voraus und prüfe dann im Prüfstand. „Hooke gilt“ heißt: Die Kennlinie bleibt beim Belasten auf der Anfangsgeraden.",
+    e4:{type:"toggle", tag:"Erarbeitung 4 · Simulation Prüfstand", title:"Gilt hier das hookesche Gesetz?", intro:"Sage voraus und prüfe dann im Prüfstand. „Hooke gilt“ heißt: Die Kennlinie bleibt beim Belasten auf der Anfangsgeraden.",
       opts:["Hooke gilt","elastisch, aber nicht Hooke","bleibend verformt"],
       hint:["Schau auf zwei Dinge: Verlässt die Kurve die gestrichelte Gerade? Bleibt am Ende eine Dehnung übrig?","Beim Gummiband und bei der eng/weit gewickelten Druckfeder gibt es keine Gerade, trotzdem gehen beide ganz zurück."],
       items:[
@@ -1487,12 +1487,12 @@ const U = {
       fig:`<div class="figure"><div class="vier"><div id="fig-e6-A"></div><div id="fig-e6-B"></div><div id="fig-e6-C"></div><div id="fig-e6-D"></div></div><p class="small muted">Grün: belasten, orange gestrichelt: entlasten. $s$ ist die Dehnung der Feder.</p></div>`,
       choiceLabel:"Richtig ist Diagramm …", opts:["A","B","C","D"],
       items:[
-        {t:"Zugfeder über der Grenze (4 Punkte)", p:4, d:"Eine Zugfeder ($l_0 = 10 cm$, $D = 2 N/cm$) folgt bis $8 N$ dem Hookeschen Gesetz. Sie wird mit $11 N$ belastet und wieder entlastet. Danach ist sie $11,5 cm$ lang. Entscheide, welches Diagramm den Versuch zeigt. Begründe für jedes andere Diagramm, warum es falsch ist.",
+        {t:"Zugfeder über der Grenze (4 Punkte)", p:4, d:"Eine Zugfeder ($l_0 = 10 cm$, $D = 2 N/cm$) folgt bis $8 N$ dem hookeschen Gesetz. Sie wird mit $11 N$ belastet und wieder entlastet. Danach ist sie $11,5 cm$ lang. Entscheide, welches Diagramm den Versuch zeigt. Begründe für jedes andere Diagramm, warum es falsch ist.",
           a:["C"], h:["Wo muss die Kennlinie beginnen, wenn auf der Achse die Dehnung steht?","Rechne aus, bei welcher Dehnung die $8 N$ liegen müssen. Welche Dehnung bleibt am Ende?"],
           s:"<b>Richtig ist C (1 P):</b> Gerade durch den Ursprung bis $s = \\dfrac{8 N}{2 N/cm} = 4 cm$, danach flacher; am Ende bleiben $11,5 cm − 10 cm = 1,5 cm$. <b>A ist falsch (1 P):</b> Die Kurve beginnt bei $10 cm$, aufgetragen wurde die Gesamtlänge statt der Dehnung. <b>B ist falsch (1 P):</b> Die Kennlinie bleibt bis $11 N$ gerade und geht auf demselben Weg zurück. Dann gäbe es weder eine Grenze noch eine bleibende Dehnung. <b>D ist falsch (1 P):</b> Die Grenze liegt schon bei $2 cm$. Die Steigung wäre $\\dfrac{8 N}{2 cm} = 4 N/cm$, die Feder hat aber $2 N/cm$."}
       ]},
     u1:{type:"ueb", tag:"Übung 1 · Stufe 2", title:"Expander", fig:`<div class="figure"><div id="fig-u1"></div><p class="small muted">Expander aus vier gleichen Federn, belastet mit 250 N.</p></div>`,
-      intro:"Ein Expander besteht aus vier gleichen, parallel eingehängten Federn. Er wird mit $250 N$ belastet und dabei um $30 cm$ gedehnt. Alle Federn bleiben im Hookeschen Bereich.",
+      intro:"Ein Expander besteht aus vier gleichen, parallel eingehängten Federn. Er wird mit $250 N$ belastet und dabei um $30 cm$ gedehnt. Alle Federn bleiben im hookeschen Bereich.",
       parts:[
         {nr:"a)", q:"Berechne die Federkonstante des ganzen Expanders und die einer einzelnen Feder in N/cm.", p:2, h:["Alle vier Federn haben dieselbe Dehnung, die Kräfte addieren sich."],
           f:[{t:"Expander", a:8.33, tol:0.1, u:"N/cm"},{t:"eine Feder", a:2.08, tol:0.04, u:"N/cm"}], sol:"$D_P = \\dfrac{250 N}{30 cm} = \\boldsymbol{8,33 N/cm}$ (1 P); $D = \\dfrac{D_P}{4} = \\boldsymbol{2,08 N/cm}$ (1 P)"},
@@ -2773,7 +2773,7 @@ window.DYN = {landstrasse, seilweg, umlenkrolle, schlitten, zuggewicht, rollenti
    fig-l-dehn, -reihe, -punkte, -dreieck          Lesetext 1 · fig-l-einheit, -achse-a/-b, -grenze Lesetext 2 · fig-l-arbeit, -par, -reih Lesetext 3
    fl-*  Station 1: Federlabor. Messwerte je Feder in 0,1 cm (Ablesegenauigkeit, Streuung bis 0,1 cm wie im echten Versuch), Ausgleichsgerade durch den Ursprung
    ps-*  Station 2: Prüfstand. Belasten bis s_max, dann entlasten bis F = 0, je 2 cm/s; Kennlinien siehe OB
-         Zugfedern: bis s_e linear, danach F = F_e + D·(q·x + (1 − q)·c·(1 − e^(−x/c))); Entlasten parallel zur Hookeschen Geraden → bleibende Dehnung s_max − F_max/D
+         Zugfedern: bis s_e linear, danach F = F_e + D·(q·x + (1 − q)·c·(1 − e^(−x/c))); Entlasten parallel zur hookeschen Geraden → bleibende Dehnung s_max − F_max/D
          Gummiband: elastisch, nicht linear, Entlastungskurve tiefer; Druckfeder progressiv: F = 0,8·s + 0,13·s²
    pw-*  Station 3: Pritschenwagen auf vier Druckfedern. F_G = 8000 N, je Feder ein Viertel; Zuladung 500 N/s; Anschlag bei 12 cm */
 (function(){
@@ -2953,7 +2953,7 @@ Steps($("#ex-laenge"), {
   steps:[
     {h:"Dehnung", b:"$s_1 = l_1 − l_0 = 23 cm − 15 cm = 8 cm$"},
     {h:"Federkonstante", b:"$D = \\dfrac{F_1}{s_1} = \\dfrac{24 N}{8 cm} = 3 N/cm = 300 N/m$"},
-    {h:"Grenze prüfen", b:"$36 N < 45 N$: Das Hookesche Gesetz gilt."},
+    {h:"Grenze prüfen", b:"$36 N < 45 N$: Das hookesche Gesetz gilt."},
     {h:"Neue Dehnung", b:"$s_2 = \\dfrac{F_2}{D} = \\dfrac{36 N}{3 N/cm} = 12 cm$"},
     {h:"Länge", b:"$l_2 = l_0 + s_2 = 15 cm + 12 cm = \\boldsymbol{27 cm}$"}
   ],

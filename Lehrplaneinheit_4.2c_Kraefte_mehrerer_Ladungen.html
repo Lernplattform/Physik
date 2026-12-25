@@ -599,7 +599,7 @@ svg.gfx .zieh{cursor:grab; touch-action:none} svg.gfx .zieh:active{cursor:grabbi
     <p>Die Kraft zwischen A und K hängt nur von $Q_A$, $Q_K$ und ihrem Abstand ab. Ob noch eine Kugel B in der Nähe oder sogar dazwischen steht, ändert daran nichts. <b>Keine Ladung schirmt eine andere ab.</b></p>
     <p class="small muted">In dieser Einheit sind die Kugeln aus Isolierstoff und werden wie Punktladungen behandelt. Auf Metallkugeln verschieben sich die Ladungen durch Influenz, sobald eine andere Kugel in der Nähe steht. Dann gilt die Rechnung nur näherungsweise, bei großen Abständen aber gut.</p>
     <div class="figure lfig weit"><div id="fig-l-einzeln"></div><p class="small muted">Abb. 1: Zusammen wirken genau die beiden Kräfte, die auch einzeln wirken.</p></div>
-    <div class="fbox fl"><p class="fcap">Überlagerung (Superposition)</p>$$\vec F_{res} = \vec F_A + \vec F_B + …$$<p class="fnote">Erst jede Kraft einzeln mit dem Coulombschen Gesetz, dann vektoriell addieren.</p></div>
+    <div class="fbox fl"><p class="fcap">Überlagerung (Superposition)</p>$$\vec F_{res} = \vec F_A + \vec F_B + …$$<p class="fnote">Erst jede Kraft einzeln mit dem coulombschen Gesetz, dann vektoriell addieren.</p></div>
     <h3>Auf einer Linie: Vorzeichen für die Richtung</h3>
     <p>Liegen alle Ladungen auf einer Geraden, legst du eine positive Richtung fest, zum Beispiel nach rechts. Kräfte nach rechts zählen dann positiv, Kräfte nach links negativ.</p>
     <div class="figure lfig weit"><div id="fig-l-linie"></div><p class="small muted">Abb. 2: Gleiche Richtung: Die Beträge addieren sich. Entgegengesetzt: Sie ziehen sich voneinander ab.</p></div>
@@ -638,7 +638,7 @@ svg.gfx .zieh{cursor:grab; touch-action:none} svg.gfx .zieh:active{cursor:grabbi
     <ol style="margin:6px 0 0 20px">
       <li><b>Skizze</b> mit allen Ladungen und Abständen</li>
       <li><b>Richtungen:</b> Anziehung oder Abstoßung? Pfeile an K zeichnen.</li>
-      <li><b>Beträge</b> einzeln mit dem Coulombschen Gesetz, ohne Vorzeichen</li>
+      <li><b>Beträge</b> einzeln mit dem coulombschen Gesetz, ohne Vorzeichen</li>
       <li><b>Komponenten</b> mit Vorzeichen aus der Skizze</li>
       <li><b>Summen</b> $F_x$ und $F_y$, daraus $F_{res} = \sqrt{F_x^2 + F_y^2}$ und $\tan α = \dfrac{|F_y|}{|F_x|}$</li>
     </ol></div>
@@ -1425,7 +1425,7 @@ const U = {
   merke:{title:"Kräfte mehrerer Ladungen",
     items:[
       ["Überlagerung","Jede Ladung übt ihre Kraft so aus, als wären die anderen nicht da. Keine schirmt eine andere ab."],
-      ["Erst einzeln, dann zusammen","Zuerst jede Kraft mit dem Coulombschen Gesetz, dann vektoriell addieren."],
+      ["Erst einzeln, dann zusammen","Zuerst jede Kraft mit dem coulombschen Gesetz, dann vektoriell addieren."],
       ["Auf einer Linie","Positive Richtung festlegen. Das Vorzeichen der Kraft kommt aus ihrer Richtung, nicht aus der Ladung."],
       ["Im rechten Winkel","Pythagoras für den Betrag, Tangens für den Winkel."],
       ["Schräg","In $x$- und $y$-Komponenten zerlegen, Komponenten mit Vorzeichen addieren."],
@@ -1442,7 +1442,7 @@ const U = {
     a1:{type:"mc", tag:"Erarbeitung · Fragen zum Lesetext", title:"Was bleibt, was ändert sich?", intro:"Beantworte die Fragen mit dem Lesetext und deinen Messwerten.",
       items:[
         {q:"Rechts von K steht A, dahinter B. A allein zieht K mit $2,0 mN$ nach rechts, B allein drückt K mit $0,5 mN$ nach links. Wie groß ist die Kraft auf K, wenn beide dastehen?", o:["$2,0 mN$ nach rechts, weil A die Kugel B abschirmt","$2,5 mN$ nach rechts","$1,5 mN$ nach rechts","$1,5 mN$ nach links"], a:2, h:"Beide Kräfte wirken unverändert. Welche zeigt wohin?", e:"$+2,0 mN − 0,5 mN = +1,5 mN$, also nach rechts. A ändert nichts an der Kraft von B."},
-        {q:"A und B üben beide Kräfte auf K aus. Jetzt wird die Ladung von A verdoppelt. Was passiert?", o:["$F_A$ verdoppelt sich, $F_B$ bleibt gleich.","Beide Kräfte verdoppeln sich.","$F_A$ verdoppelt sich, $F_B$ halbiert sich.","Nur die Gesamtkraft ändert sich, $F_A$ und $F_B$ nicht."], a:0, h:"Welche Ladungen stehen im Coulombschen Gesetz für $F_B$?", e:"In $F_B$ kommen nur $Q_B$ und $Q_K$ vor. Die Ladung von A spielt dafür keine Rolle."}
+        {q:"A und B üben beide Kräfte auf K aus. Jetzt wird die Ladung von A verdoppelt. Was passiert?", o:["$F_A$ verdoppelt sich, $F_B$ bleibt gleich.","Beide Kräfte verdoppeln sich.","$F_A$ verdoppelt sich, $F_B$ halbiert sich.","Nur die Gesamtkraft ändert sich, $F_A$ und $F_B$ nicht."], a:0, h:"Welche Ladungen stehen im coulombschen Gesetz für $F_B$?", e:"In $F_B$ kommen nur $Q_B$ und $Q_K$ vor. Die Ladung von A spielt dafür keine Rolle."}
       ]},
     e1:{type:"toggle", tag:"Erarbeitung 1 · Stufe 1", title:"Wohin zeigt die Gesamtkraft auf K?", fig:`<div class="figure"><div id="fig-e1"></div></div>`,
       intro:"K ist die Kugel mit dem schwarzen Ring. Ein Kästchen steht für eine Längeneinheit, die Ladungen stehen darüber. Entscheide ohne Taschenrechner.", opts:["nach links","null","nach rechts"],
@@ -1456,7 +1456,7 @@ const U = {
       ]},
     e2:{type:"num", tag:"Erarbeitung 2 · Messplatz mit drei Kugeln · Stufe 1 bis 2", title:"Drei Kugeln auf einer Linie", fig:`<div class="figure"><div id="fig-e2"></div></div>`,
       intro:"Rechne mit $\\dfrac{1}{4 · π · ε_0} = 8,99 \\cdot 10^9\\,\\dfrac{\\text{Vm}}{\\text{As}}$. Kräfte nach rechts sind positiv, Kräfte nach links negativ. Gib alle Ergebnisse <b>mit Vorzeichen</b> an. Rechne zuerst, dann miss am Messplatz nach.",
-      hint:["Lege zuerst jede Richtung fest: Anziehung oder Abstoßung? Setze dann nur Beträge in das Coulombsche Gesetz ein.","Für die Kraft auf A gilt: K wirkt mit $r = 6,0 cm$, B mit $r = 9,0 cm$.","Von K auf A wirkt die Gegenkraft zur Kraft von A auf K."],
+      hint:["Lege zuerst jede Richtung fest: Anziehung oder Abstoßung? Setze dann nur Beträge in das coulombsche Gesetz ein.","Für die Kraft auf A gilt: K wirkt mit $r = 6,0 cm$, B mit $r = 9,0 cm$.","Von K auf A wirkt die Gegenkraft zur Kraft von A auf K."],
       items:[
         {t:"Kraft von A auf K", a:2.997, tol:.07, u:"mN", w:"Anziehung, A liegt rechts: $F_A = +8,99 \\cdot 10^9\\,\\dfrac{\\text{Vm}}{\\text{As}} \\cdot \\dfrac{40 \\cdot 10^{-9}\\,\\text{C} \\cdot 30 \\cdot 10^{-9}\\,\\text{C}}{(0,060 m)^2} = +3,0 mN$"},
         {t:"Kraft von B auf K", a:-.959, tol:.025, u:"mN", w:"Abstoßung, also nach links: $F_B = −8,99 \\cdot 10^9\\,\\dfrac{\\text{Vm}}{\\text{As}} \\cdot \\dfrac{40 \\cdot 10^{-9}\\,\\text{C} \\cdot 60 \\cdot 10^{-9}\\,\\text{C}}{(0,150 m)^2} = −0,96 mN$. A dazwischen ändert daran nichts."},
@@ -1480,7 +1480,7 @@ const U = {
         {t:"B liegt K schräg gegenüber, also ist $r = 2 \\cdot 4,0 cm = 8,0 cm$.", f:1, e:"Die Diagonale ist $\\sqrt{2} \\cdot 4,0 cm = 5,7 cm$ (Pythagoras)."},
         {t:"$\\vec F_A$ und $\\vec F_D$ sind gleich groß, also heben sie sich auf.", f:1, e:"Aufheben können sie sich nur, wenn sie <b>entgegengesetzt</b> sind. Hier stehen sie senkrecht aufeinander."},
         {t:"$Q_D$ ist negativ und K positiv, also zeigt $\\vec F_D$ zu D hin, nach unten.", f:0},
-        {t:"In das Coulombsche Gesetz setze ich $−20 nC$ ein. Weil $\\vec F_D$ nach unten zeigt, kommt noch ein Minus davor. Damit ist $F_{D,y}$ positiv.", f:1, e:"Das Vorzeichen ist doppelt gezählt. Immer nur Beträge einsetzen und die Richtung aus der Skizze nehmen: $F_{D,y}$ ist negativ."},
+        {t:"In das coulombsche Gesetz setze ich $−20 nC$ ein. Weil $\\vec F_D$ nach unten zeigt, kommt noch ein Minus davor. Damit ist $F_{D,y}$ positiv.", f:1, e:"Das Vorzeichen ist doppelt gezählt. Immer nur Beträge einsetzen und die Richtung aus der Skizze nehmen: $F_{D,y}$ ist negativ."},
         {t:"$\\vec F_B$ zeigt unter $45°$ nach rechts oben, also ist $F_{B,x} = F_B · \\cos 45°$.", f:0},
         {t:"Zum Schluss addiere ich die drei Beträge.", f:1, e:"Kräfte mit verschiedenen Richtungen addiert man über ihre Komponenten."}
       ]},

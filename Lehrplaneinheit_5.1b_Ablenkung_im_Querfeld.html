@@ -547,7 +547,7 @@ svg.gfx.hell .felder{pointer-events:none}
   <h1>Ablenkung im Querfeld</h1>
   <div class="intro">
     <p class="lead">Ein Elektronenstrahl lässt sich mit zwei geladenen Platten lenken, ganz ohne bewegte Teile. <b>Die Rechnung dazu kennst du fast schon: vom waagrechten Wurf.</b></p>
-    <p>Du vergleichst eine geworfene Kugel mit einem Elektron, sagst Bahnen voraus und steuerst den Leuchtpunkt einer Braunschen Röhre.</p>
+    <p>Du vergleichst eine geworfene Kugel mit einem Elektron, sagst Bahnen voraus und steuerst den Leuchtpunkt einer braunschen Röhre.</p>
     <details class="glossar"><summary>🔁 Das brauchst du aus früheren Einheiten <span class="small muted">(antippen zum Aufklappen)</span></summary><dl>
     <dt>Waagrechter Wurf (LE 2.3d)</dt><dd>waagrecht $x = v_0 \cdot t$, senkrecht $y = \dfrac{1}{2} \cdot g \cdot t^2$ und $v_y = g \cdot t$. Beide Bewegungen stören sich nicht.</dd>
     <dt>Kraft im Plattenkondensator (LE 4.2g)</dt><dd>$F_{el} = |q| \cdot E$ mit $E = \dfrac{U}{d}$</dd>
@@ -581,7 +581,7 @@ svg.gfx.hell .felder{pointer-events:none}
       <li>die Bewegung im <b>Querfeld</b> mit dem waagrechten Wurf vergleichen und zerlegen,</li>
       <li><b>Flugzeit, Beschleunigung, Ablenkung und Austrittswinkel</b> berechnen,</li>
       <li>herleiten, warum die Ablenkung bei gleicher Beschleunigungsspannung <b>nicht von Ladung und Masse</b> abhängt,</li>
-      <li>den Aufbau einer <b>Braunschen Röhre</b> erklären und den Auftreffpunkt auf dem Schirm berechnen.</li>
+      <li>den Aufbau einer <b>braunschen Röhre</b> erklären und den Auftreffpunkt auf dem Schirm berechnen.</li>
     </ul>
     <div id="plan"></div>
     <div class="fb info small"><b>Zwei Arten von Aufgaben:</b> In den Stationen 1 bis 3 <b>erarbeitest</b> du den Stoff interaktiv mit den Simulationen. In Station 4 <b>übst</b> du mit <b>Zettel und Stift</b> und trägst nur das Ergebnis ein. Überall gibt es <b>💡 Tipps</b>: Jeder Tipp, den du vor dem Lösen öffnest, halbiert die noch möglichen Punkte. Aus allen Punkten wird laufend eine <b>Note</b> berechnet (oben rechts).</div>
@@ -677,7 +677,7 @@ svg.gfx.hell .felder{pointer-events:none}
 <!-- STATION 3 -->
 <section class="station" id="s3" data-title="3 Braunsche Röhre">
   <p class="eyebrow">Station 3 · Erarbeitung · 44–62 Min.</p>
-  <h1>Die Braunsche Röhre</h1>
+  <h1>Die braunsche Röhre</h1>
   <details class="glossar"><summary>📖 Begriffe und Operatoren dieser Station <span class="small muted">(antippen zum Aufklappen)</span></summary><dl>
     <dt>Braunsche Röhre</dt><dd>Luftleerer Glaskolben, in dem ein Elektronenstrahl erzeugt, abgelenkt und auf einem Schirm sichtbar wird.</dd>
     <dt>Leuchtschirm</dt><dd>Mit Leuchtstoff beschichtetes Glas. Es leuchtet dort, wo Elektronen auftreffen.</dd>
@@ -1517,7 +1517,7 @@ const U = {
         {q:"Elektronen verlassen die Ablenkplatten schräg nach oben. Wie geht es dahinter weiter?", o:["Die Parabel setzt sich bis zum Schirm fort.","Sie fliegen geradlinig in der Austrittsrichtung weiter.","Sie schwenken wieder in die Waagrechte ein.","Sie fallen in einem Bogen nach unten zurück."], a:1, h:"Welche Kraft wirkt hinter den Platten?", e:"Ohne Feld wirkt keine Kraft. Betrag und Richtung der Geschwindigkeit bleiben gleich."},
         {q:"$U_B$ wird vervierfacht, $U_y$ bleibt gleich. Die Zeit zwischen den Platten …", o:["bleibt gleich","sinkt auf ein Viertel","sinkt auf ein Sechzehntel","sinkt auf die Hälfte"], a:3, h:"Auf das Wievielfache steigt $v_0$?", e:"Vierfache Energie heißt doppelte Geschwindigkeit, also halbe Zeit. Die Ablenkung $y_1$ sinkt dabei auf ein Viertel."},
         {q:"Welches Paar gehört beim Vergleich mit dem waagrechten Wurf zusammen?", o:["$g$ und $a = \\dfrac{e \\cdot U_y}{m \\cdot d}$","$g$ und $v_0$","Wurfhöhe und Beschleunigungsspannung","Gewichtskraft und Eintrittsgeschwindigkeit"], a:0, h:"Was beschleunigt die Kugel, was das Elektron?", e:"In beiden Fällen ist es die konstante Beschleunigung quer zur Anfangsrichtung."},
-        {q:"In einer Braunschen Röhre steht der Leuchtpunkt zu weit unten. Was hilft?", o:["die Kathode stärker heizen","die Luft im Kolben erneuern","die obere y-Platte positiver machen","die obere y-Platte negativer machen"], a:2, h:"Wohin werden Elektronen gezogen?", e:"Die positivere obere Platte zieht die Elektronen nach oben."}
+        {q:"In einer braunschen Röhre steht der Leuchtpunkt zu weit unten. Was hilft?", o:["die Kathode stärker heizen","die Luft im Kolben erneuern","die obere y-Platte positiver machen","die obere y-Platte negativer machen"], a:2, h:"Wohin werden Elektronen gezogen?", e:"Die positivere obere Platte zieht die Elektronen nach oben."}
       ]}
   }
 };
@@ -3204,7 +3204,7 @@ window.QUER = {formel, bahn, pfad, hplatte, querfeld, kond, kanone, komponenten,
    fig-start zwei Oszilloskope · fig-l-kraft, -analog Lesetext 1 · fig-l-bahn, -gleich Lesetext 2 · fig-l-roehre, -schirm Lesetext 3 · fig-u1, fig-lsg
    wq-* Station 1: Kugel (g = 10 m/s², 0,8 m) und Elektron (l = 40 mm, d = 30 mm) in gleichen Zeitabständen, 1 ns ≙ 0,1 s
    ak-* Station 2: Ablenkkondensator, Bahn exakt (QUER.bahn = TEILCHEN.flug), Vorhersage, Messpunkte y₁(U_y), y₁(U_B)
-   br-* Station 3: Braunsche Röhre l = 40 mm, d = 20 mm, y-Platten 140 mm, x-Platten 80 mm vor dem Schirm (1 kV: 0,16 | 0,10 mm je V); Punkt oder Signal */
+   br-* Station 3: braunsche Röhre l = 40 mm, d = 20 mm, y-Platten 140 mm, x-Platten 80 mm vor dem Schirm (1 kV: 0,16 | 0,10 mm je V); Punkt oder Signal */
 (function(){
 "use strict";
 const {add, T, txt, line, f, fz, szene, breit, seg, press, pfeil, dim, M} = DYN, Te = TEILCHEN, Q = QUER, L = LADUNG, Fe = FELD, {EC, FC, UC} = Fe, $ = E.$, D1 = "#1D1D1B", GR = "#56616B", VC = "var(--blue)", {lin} = LM.G;
@@ -3294,7 +3294,7 @@ if(has("#ak-scene")){ const st = {a:"elektron", B:500, U:100, l:40, d:20, p:1, t
   dia(); ["B", "U", "l", "d"].forEach(k => q(k).addEventListener("input", alles)); q("p").addEventListener("input", () => { st.p = +q("p").value; vor(); text(F.bei(st.t)); }); q("w").addEventListener("change", () => q("ro").hidden = !q("w").checked); q("m").addEventListener("click", () => { if(st.merk.some(m => m.a === st.a && ["B", "U", "l", "d"].every(k => m[k] === st[k]))) return; st.merk.push({a:st.a, B:st.B, U:st.U, l:st.l, d:st.d}); if(st.merk.length > 3) st.merk.shift(); bauen(); bild(); punkte(); }); q("x").addEventListener("click", () => { st.merk = []; st.mess = []; bauen(); bild(); punkte(); });
   ctrl.addEventListener("click", ev => { const b = ev.target.closest("[data-ak-a]"); if(!b) return; st.a = b.dataset.akA; press(ctrl, "ak-a", st.a); alles(); }); alles(); DYN.beiBreite(() => { bauen(); bild(); }); zt = Te.zeit({id:"ak", host:$("#ak-zeit"), max:() => F.T, get:() => st.t, set:t => { st.t = t; bild(); }, lupe:() => art().lupe}); }
 
-/* ============ Simulation 3: Braunsche Röhre ============ */
+/* ============ Simulation 3: braunsche Röhre ============ */
 if(has("#br-scene")){ const st = {B:1000, y:0, x:0, m:"punkt", z:"", t:0, ts:0}, ctrl = $("#ctrl-br"), q = k => document.getElementById("br-" + k), ZI = {A:[0, 16], B:[-10, -24], C:[7.5, 12]}, l = .04, d = .02, XX = .06, XS = .18, TS = 100e-6, A0 = 200; let V = null, F = null, z1 = null, z2 = null;
   ctrl.innerHTML = `<div class="ganz">${seg("br-m", [["punkt", "Leuchtpunkt"], ["signal", "Signal anzeigen (20 kHz)"]], "punkt")}</div>` + regler("br-B", "Beschleunigungsspannung $U_B$", 500, 2500, 250, st.B) + regler("br-y", "Spannung an den y-Platten $U_y$", -250, 250, 10, 0) + regler("br-x", "Spannung an den x-Platten $U_x$", -250, 250, 10, 0) + `<div id="br-zw"><span class="small"><b>Ziel auf dem Schirm</b></span>${seg("br-z", [["", "ohne"], ["A", "Ziel A"], ["B", "Ziel B"], ["C", "Ziel C (mit 2000 V)"]], "")}</div>`;
   const v0 = () => Te.vEnd(el, st.B), flug = (Uy, Ux) => ({y:Q.bahn({UB:st.B, Uy, l, d, xe:XS}), x:Q.bahn({UB:st.B, Uy:Ux, l, d, x1:XX, xe:XS})}), ende = G => { const T = Math.min(G.y.T, G.x.T), a = G.y.bei(T), b = G.x.bei(T); return {T, x:b.y*1000, y:a.y*1000, xs:a.x*1000, pl:G.y.ende === "platte" && G.y.T <= G.x.T ? "y" : G.x.ende === "platte" ? "x" : ""}; };

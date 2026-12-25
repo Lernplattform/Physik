@@ -510,7 +510,7 @@ svg.gfx .zieh{cursor:grab; touch-action:none} svg.gfx .zieh:active{cursor:grabbi
 /* Messreihen in Simulationen */
 table.mess{width:auto; min-width:0; border-collapse:collapse; font-size:14px} table.mess th, table.mess td{padding:3px 12px 3px 0; text-align:left; border-bottom:1px solid var(--border)}
 .sim .btn:disabled{opacity:.45; cursor:default}
-/* Huygenssches Prinzip (v0.1, 25.12.2026, LE 9.2e): einfallende Front orange (--s-s), Elementarwellen blau (--blue), reflektierte Front petrol, gebrochene Front magenta */
+/* huygenssches Prinzip (v0.1, 25.12.2026, LE 9.2e): einfallende Front orange (--s-s), Elementarwellen blau (--blue), reflektierte Front petrol, gebrochene Front magenta */
 :root, svg.gfx.hell{--h-r:#0B7285; --h-b:#B0186A}
 :root[data-theme="dark"]{--h-r:#6FD3E3; --h-b:#F48CC0}
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--h-r:#6FD3E3; --h-b:#F48CC0} }
@@ -1552,7 +1552,7 @@ const U = {
       intro:"In einer Halle läuft ein Kompressor. Er brummt mit $50\\,\\text{Hz}$ und zischt mit $8,0\\,\\text{kHz}$. Das Tor steht $1,0 m$ weit offen. Draußen steht Jule seitlich neben dem Tor, außerhalb der Sichtlinie. Schall läuft in Luft mit $340 m/s$. Andere Wände, die Schall zurückwerfen, gibt es draußen nicht.",
       parts:[
         {nr:"a)", q:"Berechne beide Wellenlängen.", p:2, h:["$λ = \\dfrac{c}{f}$, $8,0\\,\\text{kHz} = 8000\\,\\text{Hz}$"], f:[{t:"Brummen", a:6.8, tol:.1, u:"m"},{t:"Zischen", a:4.25, tol:.08, u:"cm"}], sol:"$\\dfrac{340 m/s}{50\\,\\text{Hz}} = \\boldsymbol{6,8 m}$ (1 P), $\\dfrac{340 m/s}{8000\\,\\text{Hz}} = 0,0425 m = \\boldsymbol{4,3 cm}$ (1 P)"},
-        {nr:"b)", q:"Erkläre mit dem Huygensschen Prinzip, warum Jule das Brummen deutlich hört, das Zischen aber kaum.", p:2, h:["Vergleiche beide Wellenlängen mit der Breite der Öffnung."], sol:"Jeder Punkt der Öffnung sendet Elementarwellen aus. Beim Brummen ist die Öffnung viel schmaler als $λ$. Sie wirkt wie ein einzelner Punkt, der Schall läuft in alle Richtungen, auch zu Jule (1 P). Beim Zischen ist die Öffnung über $20$-mal so breit wie $λ$. Die Einhüllende bleibt fast gerade, der Schall läuft geradeaus und kommt kaum in den Schattenbereich (1 P)."},
+        {nr:"b)", q:"Erkläre mit dem huygensschen Prinzip, warum Jule das Brummen deutlich hört, das Zischen aber kaum.", p:2, h:["Vergleiche beide Wellenlängen mit der Breite der Öffnung."], sol:"Jeder Punkt der Öffnung sendet Elementarwellen aus. Beim Brummen ist die Öffnung viel schmaler als $λ$. Sie wirkt wie ein einzelner Punkt, der Schall läuft in alle Richtungen, auch zu Jule (1 P). Beim Zischen ist die Öffnung über $20$-mal so breit wie $λ$. Die Einhüllende bleibt fast gerade, der Schall läuft geradeaus und kommt kaum in den Schattenbereich (1 P)."},
         {nr:"c)", q:"Jemand schiebt das Tor halb zu und sagt: „Jetzt ist die Öffnung schmaler, also läuft auch das Brummen nur noch geradeaus.“ Nimm Stellung.", p:1, h:["Wird die Beugung stärker oder schwächer, wenn die Öffnung schmaler wird?"], sol:"Falsch. Je schmaler die Öffnung im Vergleich zu $λ$ ist, desto stärker wird gebeugt. Das Brummen läuft weiter in alle Richtungen. Es kommt nur insgesamt weniger Schall durch (1 P)."}
       ]},
     m9:{type:"ueb", tag:"Stufe 2 · zu LE 9.2d", title:"Spannung eines Zahnriemens", fig:`<div class="figure"><div id="fig-m9"></div></div>`,
