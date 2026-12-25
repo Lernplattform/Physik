@@ -405,6 +405,10 @@ input.err{border-color:var(--err)!important; background:var(--err-soft)}
 .pchip.fest.null{border-color:var(--err); color:var(--err)}
 .treset{justify-content:flex-end; margin-top:4px} .treset .linkbtn{font-size:13px; color:var(--muted)}
 .task .figure{margin:8px 0 12px}
+/* 25.12.2026: Tabellen am Handy ohne waagrechtes Wischen; Auswahlfelder stehen unter ihrer Zeile */
+@media (max-width:520px){ .tbl-wrap table{min-width:0; width:100%} .tbl-wrap th, .tbl-wrap td{padding:7px 4px; font-size:15px; overflow-wrap:break-word; hyphens:auto}
+  .tbl-wrap th:first-child:has(+ td){min-width:52px} .task .tbl-wrap th:not(:first-child){font-size:12px; padding:6px 2px} .task .tbl-wrap td:first-child:not(:last-child):has(~ td input){min-width:122px}
+  .task table:has(select) tr{display:block} .task table:has(select) td{display:block; width:auto} .task table:has(select) th{display:inline-block; border:0; font-size:14px; padding:4px 10px 4px 4px} .task table:has(select) tr:has(select) > td:first-child{border-bottom:0; padding-bottom:0} .task table select{width:100%; min-width:0; max-width:100%} }
 /* Zusatz (freiwillig): Transfer mit Spielelement – Baukasten zusatz.js */
 .zx{display:flex; flex-direction:column; gap:12px; padding:18px; border:1px solid var(--border); border-left:6px solid var(--blue); border-radius:10px; background:var(--surface)}
 .zx.solved{border-left-color:var(--ok)}
@@ -2505,7 +2509,7 @@ function zeit(o){ const id = o.id, st = o.start || "▶ Abspielen";
   const stop = () => { cancelAnimationFrame(raf); raf = 0; go.textContent = st; };
   const step = ts => { if(!last) last = ts; const t = o.get() + Math.min(.1, (ts - last)/1000)*(o.fak ? o.fak() : 1); last = ts; setz(t); if(t < o.max() - 1e-9) raf = requestAnimationFrame(step); else { stop(); if(o.ende) o.ende(); } };
   go.addEventListener("click", () => { if(raf){ stop(); return; } if(o.vor) o.vor(); if(o.get() >= o.max() - 1e-9) setz(0); if(LM.G.reduced()){ setz(o.max()); if(o.ende) o.ende(); return; } last = 0; go.textContent = "❚❚ Pause"; raf = requestAnimationFrame(step); });
-  q("0").addEventListener("click", () => { stop(); setz(0); }); R.addEventListener("input", () => { stop(); setz(+R.value); });
+  q("0").addEventListener("click", () => { stop(); setz(0); }); R.addEventListener("input", () => { stop(); const w = +R.value, m = o.max(); setz(m > .02 && w > m - .0011 ? m : w); });
   (o.knoepfe || []).forEach(([k, t, F]) => q(k).addEventListener("click", () => { stop(); setz(F()); })); document.addEventListener("lm-show", stop); upd();
   return {stop, upd, setz, get laeuft(){ return !!raf; }}; }
 /* Ziehen in viewBox-Koordinaten; svg wird je Aufruf über den Host gesucht (Szenen werden neu gezeichnet), darum Ereignisse am Host */
@@ -2856,7 +2860,7 @@ function zeit(o){ const id = o.id, st = o.start || "▶ Start", tx = o.text || (
   const upd = () => { const m = o.max(), t = o.get(); R.max = Math.max(m, .001); R.value = t; q("tv").textContent = tx(t); }, setz = t => { o.set(Math.max(0, Math.min(o.max(), t))); upd(); }, stop = () => { cancelAnimationFrame(raf); raf = 0; go.textContent = st; };
   const step = ts => { if(!last) last = ts; const t = o.get() + Math.min(.1, (ts - last)/1000)*(o.fak ? o.fak() : 1); last = ts; setz(t); if(t < o.max() - 1e-9) raf = requestAnimationFrame(step); else stop(); };
   go.addEventListener("click", () => { if(raf){ stop(); return; } if(o.get() >= o.max() - 1e-3) setz(0); if(LM.G.reduced()){ setz(o.max()); return; } last = 0; go.textContent = "❚❚ Pause"; raf = requestAnimationFrame(step); });
-  q("0").addEventListener("click", () => { stop(); setz(0); }); R.addEventListener("input", () => { stop(); setz(+R.value); }); document.addEventListener("lm-show", stop); upd(); return {stop, upd, setz, get laeuft(){ return !!raf; }}; }
+  q("0").addEventListener("click", () => { stop(); setz(0); }); R.addEventListener("input", () => { stop(); const w = +R.value, m = o.max(); setz(m > .02 && w > m - .0011 ? m : w); }); document.addEventListener("lm-show", stop); upd(); return {stop, upd, setz, get laeuft(){ return !!raf; }}; }
 window.ERH = {FARBE, ppfeil, impulsachse, poly, flaeche, halbsinus, ball, barriere, crashauto, plattform, zeit};
 })();
 
@@ -3300,8 +3304,8 @@ const prep=function prep(t, disp){
   t = t.replace(/([A-Za-z])\u0307/g, "\\dot{$1}").replace(/ṁ/g, "\\dot{m}").replace(/([A-Za-z])\u0304/g, "\\bar{$1}");   // V̇ ṁ v̄
   const SUP = {"⁰":"0","¹":"1","²":"2","³":"3","⁴":"4","⁵":"5","⁶":"6","⁷":"7","⁸":"8","⁹":"9","⁻":"-"}, SUB = {"₀":"0","₁":"1","₂":"2","₃":"3","₄":"4","₅":"5"};
   t = t.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => "^{" + [...m].map(c=>SUP[c]).join("") + "}").replace(/[₀₁₂₃₄₅]+/g, m => "_{" + [...m].map(c=>SUB[c]).join("") + "}");
-  t = t.replace(/(\d)\s+((?:[A-Za-zµ°]+(?:\^\{?-?\d+\}?)?)(?:\s?[\/·]\s?[A-Za-zµ°]+(?:\^\{?-?\d+\}?)?)*)(?![A-Za-z_({\\])/g,
-    (m,d,u) => d + put("\\," + "\\mathrm{" + u.replace(/\s/g,"").replace(/·/g,"{\\cdot}").replace(/µ/g,"\\mu{}") + "}"));             // Zahl + Einheit: aufrecht, schmaler Abstand
+  t = t.replace(/(\d)\s+((?:[A-Za-zµ°Ω]+(?:\^\{?-?\d+\}?)?)(?:\s?[\/·]\s?[A-Za-zµ°Ω]+(?:\^\{?-?\d+\}?)?)*)(?![A-Za-z_({\\])/g,
+    (m,d,u) => d + put("\\," + "\\mathrm{" + u.replace(/\s/g,"").replace(/·/g,"{\\cdot}").replace(/µ/g,"\\mu{}").replace(/Ω/g,"\\Omega{}") + "}"));             // Zahl + Einheit: aufrecht, schmaler Abstand
   t = t.replace(/µ/g, "\\mu ");
   t = t.replace(/\\[A-Za-z]+/g, m => put(m));                                       // echte Befehle schützen
   t = t.replace(/_\{([^{}\\\u0000]+)\}/g, (m,a) => "_"+put(`{\\mathrm{${a.replace(/(\d),(\d)/g,"$1{,}$2")}}}`));
