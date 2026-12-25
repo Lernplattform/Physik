@@ -93,6 +93,9 @@ button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-
 .seg button:last-child{border-radius:0 6px 6px 0; border-left:0}
 .seg button[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
 .rw-item .fb{grid-column:1 / -1}
+/* 25.12.2026: am Handy stehen die Knöpfe unter der Aussage, wenn daneben zu wenig Platz ist (vorher Textspalten von 45 px); Sortieraufgaben etwas enger, damit die Pfeile im Kasten bleiben */
+@media (max-width:520px){ .rw-item{display:flex; flex-wrap:wrap; justify-content:space-between} .rw-item > span:first-child{flex:1 1 auto; min-width:0; max-width:100%} .rw-item .seg{flex:0 1 auto; flex-wrap:wrap; gap:4px} .rw-item .seg button{border-left:1px solid var(--line); border-radius:6px} .rw-item .fb{flex:1 1 100%}
+  ol.sortl{padding-left:1.2em} .sortl li > span:first-child{min-width:0} .sortl .sbtn{flex:none} ol.sortl .sbtn .btn{padding:4px 8px} }
 
 /* Baum */
 .bank{display:flex; flex-wrap:wrap; gap:8px; min-height:44px; padding:10px; border:1px dashed var(--line); border-radius:10px}
@@ -410,17 +413,22 @@ input.err{border-color:var(--err)!important; background:var(--err-soft)}
   .tbl-wrap th:first-child:has(+ td){min-width:52px} .task .tbl-wrap th:not(:first-child){font-size:12px; padding:6px 2px} .task .tbl-wrap td:first-child:not(:last-child):has(~ td input){min-width:122px}
   .task table:has(select) tr{display:block} .task table:has(select) td{display:block; width:auto} .task table:has(select) th{display:inline-block; border:0; font-size:14px; padding:4px 10px 4px 4px} .task table:has(select) tr:has(select) > td:first-child{border-bottom:0; padding-bottom:0} .task table select{width:100%; min-width:0; max-width:100%} }
 /* v0.7 (25.12.2026): Ankreuztabellen am Handy als Blöcke (Zeile = Aussage, darunter je Spalte ein Kästchen mit Namen), Ablaufplan ohne Wischen, schmalere Ränder und Formeln in Lösungen */
-table.mx .mxc{display:none} table.mx td.c label{display:inline-flex; align-items:center; justify-content:center; min-width:34px; min-height:34px; cursor:pointer; font-weight:400}
+table.mx .okmark{white-space:normal} table.mx .mxc{display:none} table.mx td.c label{display:inline-flex; align-items:center; justify-content:center; min-width:34px; min-height:34px; cursor:pointer; font-weight:400}
 @media (max-width:520px){ table.mx tr:first-child{display:none} table.mx tr{display:block; padding:8px 0; border-bottom:1px solid var(--border)} table.mx td{display:block; border:0; padding:3px 2px; font-size:15px}
   .task .tbl-wrap table.mx td:first-child{min-width:0; font-weight:600; padding-bottom:4px} table.mx td.c{text-align:left; padding:0 2px} table.mx td.c label{display:flex; justify-content:flex-start; gap:10px; min-height:40px} table.mx td.c input{flex:none; margin:0} table.mx .mxc{display:inline} table.mx .mxz{display:inline-block; width:22px; font-weight:700}
   table.plan tr:first-child{display:none} table.plan tr{display:grid; grid-template-columns:1fr auto; gap:2px 10px; padding:9px 0; border-bottom:1px solid var(--border)} table.plan td{border:0; padding:0 2px} .tbl-wrap table.plan td:nth-child(3){grid-column:1 / -1; font-size:14px} table.plan td:nth-child(4){grid-column:1 / -1}
   .task{padding:16px 13px} .upart{padding:11px 10px} .solbox{padding:9px 8px} .solbox .katex{font-size:1.02em} }
+@media (max-width:520px){ .tbl-wrap table.vtab th, .tbl-wrap table.vtab td{padding:4px 2px; font-size:14px} .tbl-wrap table.vtab th:first-child{min-width:0} }   /* kurze Messreihen passen ohne Wischen */
+@media (max-width:380px){ .solbox .katex{font-size:.92em} .tbl-wrap table.vtab th, .tbl-wrap table.vtab td{padding:4px 1px; font-size:12.5px} }
 /* Kennzeichen und Aufgabenlisten der Übungsblätter */
 .marke{display:inline-block; font-size:12px; font-weight:700; letter-spacing:0; text-transform:none; line-height:1.5; padding:1px 9px; margin-left:6px; border-radius:999px; border:1px solid var(--line); color:var(--muted); background:var(--surface2); white-space:nowrap} p:not(.tag) > .marke{margin-left:0}
 .marke.pflicht{border-color:var(--blue); background:var(--blue); color:var(--bg)} .marke.erst{border-color:var(--maybe); background:var(--maybe-soft); color:var(--ink)}
 [data-liste]{border:1px solid var(--border); border-left:4px solid var(--blue); border-radius:6px; background:var(--surface); padding:10px 14px} [data-liste]:empty{display:none} [data-liste="erst"]{border-left-color:var(--maybe)}
 [data-liste] p{margin:0 0 4px} [data-liste] ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column} [data-liste] li{display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 14px; padding:5px 0; border-top:1px solid var(--border)} [data-liste] .linkbtn{text-align:left; padding:3px 0}
 .task{scroll-margin-top:110px}
+.nurpflicht [data-wahl="frei"], .nurpflicht .stepbox:has(+ [data-wahl="frei"]), .nurpflicht details:has(+ [data-wahl="frei"]){display:none}
+[data-nurpflicht]{display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center}
+table.plan a{color:var(--blue)}
 /* Zusatz (freiwillig): Transfer mit Spielelement – Baukasten zusatz.js */
 .zx{display:flex; flex-direction:column; gap:12px; padding:18px; border:1px solid var(--border); border-left:6px solid var(--blue); border-radius:10px; background:var(--surface)}
 .zx.solved{border-left-color:var(--ok)}
@@ -1496,16 +1504,16 @@ const U = {
     g11:{type:"ueb", tag:"Stufe 1 · zu LE 9.2f", title:"Zwei Rüttler auf einer Stahlplatte", fig:`<div class="figure"><div id="fig-g11"></div></div>`,
       intro:"Zwei Rüttler $R_1$ und $R_2$ regen eine große Stahlplatte im gleichen Takt mit $1,3\\,\\text{kHz}$ an. Auf der Platte laufen Kreiswellen mit $λ = 12 cm$. Der Schaumstoff am Rand verhindert Reflexionen.",
       parts:[
-        {nr:"a", q:"$A$ ist $30 cm$ von $R_1$ und $42 cm$ von $R_2$ entfernt, $B$ ist $43 cm$ von $R_1$ und $25 cm$ von $R_2$ entfernt. Berechne beide Gangunterschiede und gib an, ob sich die Wellen verstärken oder auslöschen.", p:2, h:["Teile den Gangunterschied durch $λ$.","Ganze Zahl: Verstärkung. Eine halbe, eineinhalb, zweieinhalb: Auslöschung."], f:[{t:"$Δs$ in $A$", a:12, tol:.1, u:"cm"},{t:"$Δs$ in $B$", a:18, tol:.1, u:"cm"}], sol:"$A$: $42 cm − 30 cm = \\boldsymbol{12 cm} = 1 · λ$, Verstärkung (1 P). $B$: $43 cm − 25 cm = \\boldsymbol{18 cm} = 1,5 · λ$, Auslöschung mit $n = 2$ (1 P)."},
-        {nr:"b", q:"$C$ ist von beiden Rüttlern $37 cm$ entfernt. Läuft nur ein Rüttler, schwingt die Platte dort mit der Amplitude $0,020 mm$. Gib die Amplitude an, wenn beide laufen.", p:1, h:["Wie groß ist $Δs$ in $C$?"], f:[{t:"Amplitude", a:.04, tol:.0005, u:"mm"}], sol:"$Δs = 0$: Berg trifft auf Berg. $2 · 0,020 mm = \\boldsymbol{0,040 mm}$ (1 P)"},
-        {nr:"c", q:"Berechne die Ausbreitungsgeschwindigkeit der Wellen in der Platte.", p:1, h:["$c = λ · f$, $λ$ in Metern, $f$ in Hertz"], f:[{t:"$c$", a:156, tol:2.5, u:"m/s"}], sol:"$c = 0,12 m · 1300\\,\\text{Hz} = \\boldsymbol{156 m/s}$ (1 P)"}
+        {nr:"a)", q:"$A$ ist $30 cm$ von $R_1$ und $42 cm$ von $R_2$ entfernt, $B$ ist $43 cm$ von $R_1$ und $25 cm$ von $R_2$ entfernt. Berechne beide Gangunterschiede und gib an, ob sich die Wellen verstärken oder auslöschen.", p:2, h:["Teile den Gangunterschied durch $λ$.","Ganze Zahl: Verstärkung. Eine halbe, eineinhalb, zweieinhalb: Auslöschung."], f:[{t:"$Δs$ in $A$", a:12, tol:.1, u:"cm"},{t:"$Δs$ in $B$", a:18, tol:.1, u:"cm"}], sol:"$A$: $42 cm − 30 cm = \\boldsymbol{12 cm} = 1 · λ$, Verstärkung (1 P). $B$: $43 cm − 25 cm = \\boldsymbol{18 cm} = 1,5 · λ$, Auslöschung mit $n = 2$ (1 P)."},
+        {nr:"b)", q:"$C$ ist von beiden Rüttlern $37 cm$ entfernt. Läuft nur ein Rüttler, schwingt die Platte dort mit der Amplitude $0,020 mm$. Gib die Amplitude an, wenn beide laufen.", p:1, h:["Wie groß ist $Δs$ in $C$?"], f:[{t:"Amplitude", a:.04, tol:.0005, u:"mm"}], sol:"$Δs = 0$: Berg trifft auf Berg. $2 · 0,020 mm = \\boldsymbol{0,040 mm}$ (1 P)"},
+        {nr:"c)", q:"Berechne die Ausbreitungsgeschwindigkeit der Wellen in der Platte.", p:1, h:["$c = λ · f$, $λ$ in Metern, $f$ in Hertz"], f:[{t:"$c$", a:156, tol:2.5, u:"m/s"}], sol:"$c = 0,12 m · 1300\\,\\text{Hz} = \\boldsymbol{156 m/s}$ (1 P)"}
       ]},
     g12:{type:"ueb", tag:"Stufe 1 · zu LE 9.2f", title:"Schall im Kühlhaus", fig:`<div class="figure"><div id="fig-g12"></div></div>`,
       intro:"In einem Kühlhaus stehen sich zwei Lautsprecher gegenüber und geben im gleichen Takt einen Ton mit $680\\,\\text{Hz}$ wieder. Ein Mikrofon wird auf der Verbindungsstrecke verschoben. Es findet fünf leise Stellen hintereinander.",
       parts:[
-        {nr:"a", q:"Von der ersten bis zur fünften leisen Stelle sind es $0,96 m$. Berechne die Wellenlänge.", p:2, h:["Wie viele Zwischenräume liegen zwischen der ersten und der fünften Stelle?","Benachbarte leise Stellen liegen $\\dfrac{λ}{2}$ auseinander."], f:[{t:"$λ$", a:.48, tol:.008, u:"m"}], sol:"Vier Zwischenräume: $\\dfrac{0,96 m}{4} = 0,24 m = \\dfrac{λ}{2}$ (1 P), also $λ = \\boldsymbol{0,48 m}$ (1 P)"},
-        {nr:"b", q:"Berechne die Schallgeschwindigkeit in der kalten Luft.", p:1, h:["$c = λ · f$"], f:[{t:"$c$", a:326, tol:6, u:"m/s"}], sol:"$c = 0,48 m · 680\\,\\text{Hz} = \\boldsymbol{326 m/s}$ (1 P). In kalter Luft ist Schall langsamer als in warmer."},
-        {nr:"c", q:"Begründe, ob es genau in der Mitte zwischen den Lautsprechern laut oder leise ist.", p:1, h:["Vergleiche die beiden Wege."], sol:"Laut: Beide Wege sind gleich lang, $Δs = 0$, Berg trifft auf Berg (1 P)."}
+        {nr:"a)", q:"Von der ersten bis zur fünften leisen Stelle sind es $0,96 m$. Berechne die Wellenlänge.", p:2, h:["Wie viele Zwischenräume liegen zwischen der ersten und der fünften Stelle?","Benachbarte leise Stellen liegen $\\dfrac{λ}{2}$ auseinander."], f:[{t:"$λ$", a:.48, tol:.008, u:"m"}], sol:"Vier Zwischenräume: $\\dfrac{0,96 m}{4} = 0,24 m = \\dfrac{λ}{2}$ (1 P), also $λ = \\boldsymbol{0,48 m}$ (1 P)"},
+        {nr:"b)", q:"Berechne die Schallgeschwindigkeit in der kalten Luft.", p:1, h:["$c = λ · f$"], f:[{t:"$c$", a:326, tol:6, u:"m/s"}], sol:"$c = 0,48 m · 680\\,\\text{Hz} = \\boldsymbol{326 m/s}$ (1 P). In kalter Luft ist Schall langsamer als in warmer."},
+        {nr:"c)", q:"Begründe, ob es genau in der Mitte zwischen den Lautsprechern laut oder leise ist.", p:1, h:["Vergleiche die beiden Wege."], sol:"Laut: Beide Wege sind gleich lang, $Δs = 0$, Berg trifft auf Berg (1 P)."}
       ]},
     m1:{type:"ueb", tag:"Stufe 2 · zu LE 9.2a", title:"Sekunden vor dem Beben", fig:`<div class="figure"><div id="fig-m1"></div></div>`,
       intro:"Bei einem Erdbeben laufen zwei Arten von Wellen durch das Gestein. Die P-Welle ist eine Längswelle und läuft hier mit $6,0 km/s$. Die S-Welle ist eine Querwelle, richtet mehr Schaden an und läuft mit $3,5 km/s$. Beide starten gleichzeitig. Ein Warnsystem stoppt Aufzüge und Maschinen, sobald es die P-Welle misst.",
@@ -1584,16 +1592,16 @@ const U = {
     m11:{type:"ueb", tag:"Stufe 2 · zu LE 9.2f", title:"Ein Umweg gegen das Brummen", fig:`<div class="figure"><div id="fig-m11"></div></div>`,
       intro:"Ein Stromaggregat brummt mit $170\\,\\text{Hz}$. Damit es leiser wird, teilt sich sein Abgasrohr in zwei Wege, einen geraden und einen Umweg. Danach laufen beide Schallwellen gleich stark wieder zusammen. Im heißen Abgas läuft der Schall mit $510 m/s$. Schall, der an den Verzweigungen zurückläuft, wird vernachlässigt.",
       parts:[
-        {nr:"a", q:"Berechne die Wellenlänge und die kleinste Strecke, um die der Umweg länger sein muss, damit sich das Brummen am Ausgang auslöscht.", p:2, h:["Beide Wellen starten an der ersten Verzweigung im gleichen Takt.","Welches $n$ gehört zum kleinsten Gangunterschied bei Auslöschung?"], f:[{t:"$λ$", a:3, tol:.04, u:"m"},{t:"$Δs$", a:1.5, tol:.02, u:"m"}], sol:"$λ = \\dfrac{510 m/s}{170\\,\\text{Hz}} = \\boldsymbol{3,0 m}$ (1 P). Auslöschung mit $n = 1$: $Δs = \\frac{1}{2} · λ = \\boldsymbol{1,5 m}$ (1 P)."},
-        {nr:"b", q:"Das Aggregat erzeugt auch einen Ton mit $340\\,\\text{Hz}$. Berechne $Δs$ geteilt durch $λ$ für diesen Ton und beurteile, ob der Umweg auch ihn leiser macht.", p:2, h:["Der Umweg bleibt gleich lang. Was ändert sich?","Ist das Ergebnis eine ganze oder eine halbe Zahl?"], f:[{t:"$Δs$ geteilt durch $λ$", a:1, tol:.02, u:""}], sol:"$λ = \\dfrac{510 m/s}{340\\,\\text{Hz}} = 1,5 m$, $\\dfrac{Δs}{λ} = \\dfrac{1,5 m}{1,5 m} = \\boldsymbol{1}$ (1 P). Nein: Am Ausgang trifft Berg auf Berg, dieser Ton wird nicht gedämpft. Der Umweg hilft nur bei bestimmten Frequenzen (1 P)."},
-        {nr:"c", q:"Kurz nach dem Start ist das Abgas kühler, der Schall läuft darin nur mit $420 m/s$. Berechne, welche Frequenz der Umweg jetzt auslöscht, und erkläre, warum das Brummen zuerst lauter ist als später.", p:2, h:["Der Gangunterschied hängt nur vom Rohr ab. Welche Wellenlänge wird also immer ausgelöscht?","$f = \\dfrac{c}{λ}$"], f:[{t:"$f$", a:140, tol:2.5, u:"Hz"}], sol:"Ausgelöscht wird weiterhin $λ = 2 · 1,5 m = 3,0 m$: $f = \\dfrac{420 m/s}{3,0 m} = \\boldsymbol{140\\,\\text{Hz}}$ (1 P). Das Aggregat brummt aber mit $170\\,\\text{Hz}$. Diese Wellenlänge ist im kühlen Abgas kürzer als $3,0 m$, $Δs$ ist nicht mehr genau $\\frac{1}{2} · λ$. Die Wellen löschen sich nicht mehr ganz aus (1 P)."}
+        {nr:"a)", q:"Berechne die Wellenlänge und die kleinste Strecke, um die der Umweg länger sein muss, damit sich das Brummen am Ausgang auslöscht.", p:2, h:["Beide Wellen starten an der ersten Verzweigung im gleichen Takt.","Welches $n$ gehört zum kleinsten Gangunterschied bei Auslöschung?"], f:[{t:"$λ$", a:3, tol:.04, u:"m"},{t:"$Δs$", a:1.5, tol:.02, u:"m"}], sol:"$λ = \\dfrac{510 m/s}{170\\,\\text{Hz}} = \\boldsymbol{3,0 m}$ (1 P). Auslöschung mit $n = 1$: $Δs = \\frac{1}{2} · λ = \\boldsymbol{1,5 m}$ (1 P)."},
+        {nr:"b)", q:"Das Aggregat erzeugt auch einen Ton mit $340\\,\\text{Hz}$. Berechne $Δs$ geteilt durch $λ$ für diesen Ton und beurteile, ob der Umweg auch ihn leiser macht.", p:2, h:["Der Umweg bleibt gleich lang. Was ändert sich?","Ist das Ergebnis eine ganze oder eine halbe Zahl?"], f:[{t:"$Δs$ geteilt durch $λ$", a:1, tol:.02, u:""}], sol:"$λ = \\dfrac{510 m/s}{340\\,\\text{Hz}} = 1,5 m$, $\\dfrac{Δs}{λ} = \\dfrac{1,5 m}{1,5 m} = \\boldsymbol{1}$ (1 P). Nein: Am Ausgang trifft Berg auf Berg, dieser Ton wird nicht gedämpft. Der Umweg hilft nur bei bestimmten Frequenzen (1 P)."},
+        {nr:"c)", q:"Kurz nach dem Start ist das Abgas kühler, der Schall läuft darin nur mit $420 m/s$. Berechne, welche Frequenz der Umweg jetzt auslöscht, und erkläre, warum das Brummen zuerst lauter ist als später.", p:2, h:["Der Gangunterschied hängt nur vom Rohr ab. Welche Wellenlänge wird also immer ausgelöscht?","$f = \\dfrac{c}{λ}$"], f:[{t:"$f$", a:140, tol:2.5, u:"Hz"}], sol:"Ausgelöscht wird weiterhin $λ = 2 · 1,5 m = 3,0 m$: $f = \\dfrac{420 m/s}{3,0 m} = \\boldsymbol{140\\,\\text{Hz}}$ (1 P). Das Aggregat brummt aber mit $170\\,\\text{Hz}$. Diese Wellenlänge ist im kühlen Abgas kürzer als $3,0 m$, $Δs$ ist nicht mehr genau $\\frac{1}{2} · λ$. Die Wellen löschen sich nicht mehr ganz aus (1 P)."}
       ]},
     m12:{type:"ueb", tag:"Stufe 2 · zu LE 9.2f", title:"Wo ist der Bass?", fig:`<div class="figure"><div id="fig-m12"></div></div>`,
       intro:"In einem Auto wurden zwei neue Lautsprecher eingebaut. Der Kopf der Fahrerin ist $0,90 m$ vom linken und $1,24 m$ vom rechten Lautsprecher entfernt. Beide geben denselben Ton wieder ($c = 340 m/s$). Reflexionen an den Scheiben werden vernachlässigt.",
       parts:[
-        {nr:"a", q:"Zuerst schwingen beide Lautsprecher im gleichen Takt. Berechne die niedrigste Frequenz, bei der sich die Schallwellen am Kopf der Fahrerin auslöschen.", p:2, h:["Niedrigste Frequenz heißt größte Wellenlänge. Welches $n$ gehört dazu?","$Δs = \\frac{1}{2} · λ$"], f:[{t:"$f$", a:500, tol:8, u:"Hz"}], sol:"$Δs = 1,24 m − 0,90 m = 0,34 m = \\frac{1}{2} · λ$, also $λ = 0,68 m$ (1 P). $f = \\dfrac{340 m/s}{0,68 m} = \\boldsymbol{500\\,\\text{Hz}}$ (1 P)"},
-        {nr:"b", q:"Beim Einbau wurde der rechte Lautsprecher verpolt, beide schwingen nun im Gegentakt. Begründe, was die Fahrerin jetzt bei $500\\,\\text{Hz}$ hört.", p:2, h:["Der rechte Lautsprecher startet mit einem Tal, wenn der linke mit einem Berg startet.","Wie weit verschiebt der längere Weg diese Welle noch zusätzlich?"], sol:"Die rechte Welle startet um eine halbe Schwingung versetzt (1 P). Der längere Weg verschiebt sie noch einmal um eine halbe Schwingung. Zusammen ist das eine ganze: Berg trifft auf Berg, der Ton ist laut (1 P)."},
-        {nr:"c", q:"Mit dem verpolten Lautsprecher fehlen vor allem die tiefen Töne. Erkläre das am Beispiel $50\\,\\text{Hz}$ mit einer Rechnung.", p:2, h:["Berechne $λ$ und vergleiche mit $Δs = 0,34 m$."], f:[{t:"$λ$ bei $50\\,\\text{Hz}$", a:6.8, tol:.1, u:"m"}], sol:"$λ = \\dfrac{340 m/s}{50\\,\\text{Hz}} = \\boldsymbol{6,8 m}$, also $Δs = 0,34 m = 0,05 · λ$ (1 P). Die beiden Wege sind im Vergleich zu $λ$ fast gleich lang. Bei Gegentakt trifft darum fast genau Berg auf Tal, die Wellen schwächen sich stark. Richtig gepolt würden sie sich fast voll verstärken (1 P)."}
+        {nr:"a)", q:"Zuerst schwingen beide Lautsprecher im gleichen Takt. Berechne die niedrigste Frequenz, bei der sich die Schallwellen am Kopf der Fahrerin auslöschen.", p:2, h:["Niedrigste Frequenz heißt größte Wellenlänge. Welches $n$ gehört dazu?","$Δs = \\frac{1}{2} · λ$"], f:[{t:"$f$", a:500, tol:8, u:"Hz"}], sol:"$Δs = 1,24 m − 0,90 m = 0,34 m = \\frac{1}{2} · λ$, also $λ = 0,68 m$ (1 P). $f = \\dfrac{340 m/s}{0,68 m} = \\boldsymbol{500\\,\\text{Hz}}$ (1 P)"},
+        {nr:"b)", q:"Beim Einbau wurde der rechte Lautsprecher verpolt, beide schwingen nun im Gegentakt. Begründe, was die Fahrerin jetzt bei $500\\,\\text{Hz}$ hört.", p:2, h:["Der rechte Lautsprecher startet mit einem Tal, wenn der linke mit einem Berg startet.","Wie weit verschiebt der längere Weg diese Welle noch zusätzlich?"], sol:"Die rechte Welle startet um eine halbe Schwingung versetzt (1 P). Der längere Weg verschiebt sie noch einmal um eine halbe Schwingung. Zusammen ist das eine ganze: Berg trifft auf Berg, der Ton ist laut (1 P)."},
+        {nr:"c)", q:"Mit dem verpolten Lautsprecher fehlen vor allem die tiefen Töne. Erkläre das am Beispiel $50\\,\\text{Hz}$ mit einer Rechnung.", p:2, h:["Berechne $λ$ und vergleiche mit $Δs = 0,34 m$."], f:[{t:"$λ$ bei $50\\,\\text{Hz}$", a:6.8, tol:.1, u:"m"}], sol:"$λ = \\dfrac{340 m/s}{50\\,\\text{Hz}} = \\boldsymbol{6,8 m}$, also $Δs = 0,34 m = 0,05 · λ$ (1 P). Die beiden Wege sind im Vergleich zu $λ$ fast gleich lang. Bei Gegentakt trifft darum fast genau Berg auf Tal, die Wellen schwächen sich stark. Richtig gepolt würden sie sich fast voll verstärken (1 P)."}
       ]},
     p1:{type:"ueb", tag:"Stufe 3 · Prüfungsniveau · 14 Punkte · zu LE 9.2a", title:"Erschütterungen beim Rammen", fig:`<div class="figure"><div id="fig-p1" class="lfig2"></div></div>`,
       intro:"Ein Rüttler mit der Drehzahl $1500 \\dfrac{1}{\\text{min}}$ treibt eine Spundwand in den Boden. Bei jeder Umdrehung stößt er den Boden einmal nach unten. Vom Ort $x = 0$ läuft eine Welle nach rechts zu einem Haus bei $x = 45 m$. Betrachtet wird nur die senkrechte Bewegung der Bodenoberfläche. Die Amplitude soll in der Umgebung des Hauses überall gleich groß sein.",
@@ -1951,12 +1959,20 @@ function scoreText(id){ const t=U.tasks[id], a=S.t[id];
   return `${n} von ${N} richtig` + (t.goal ? (n>=t.goal?" · Ziel erreicht":` · Ziel: ${t.goal}`) : ""); }
 /* Kennzeichen und Aufgabenlisten der Übungsblätter (v0.7, 25.12.2026). Nur Anzeige: Punkte, Note und Speicherstände bleiben unberührt.
    t.erst:"LE 3.1f"      → Marke „erst nach LE 3.1f“ an der Aufgabe und in <div data-liste="erst"></div>
-   U.pflicht:["g1", …]   → Marke „Pflicht“ bzw. „freiwillig“ an jeder Aufgabe und in <div data-liste="pflicht"></div> */
+   U.pflicht:["g1", …]   → Marke „Pflicht“ bzw. „freiwillig“ an jeder Aufgabe und in <div data-liste="pflicht"></div>;
+                           <div data-nurpflicht></div> = Knopf, der die freiwilligen Aufgaben aller Stufen aus- und wieder einblendet (wird nicht gespeichert) */
 function marken(id){ const t=U.tasks[id]; return (U.pflicht ? (U.pflicht.includes(id) ? ` <span class="marke pflicht">Pflicht</span>` : ` <span class="marke">freiwillig</span>`) : "") + (t.erst ? ` <span class="marke erst">erst nach ${t.erst}</span>` : ""); }
+let nurPflicht = false;
+function renderFilter(){ if(!U.pflicht) return; document.body.classList.toggle("nurpflicht", nurPflicht); const F=Object.keys(U.tasks).filter(id=>!U.pflicht.includes(id));
+  F.forEach(id=>{ const h=document.getElementById("task-"+id); if(h) h.dataset.wahl="frei"; });
+  $$("[data-nurpflicht]").forEach(h=>{ const s=h.closest("section.station"), n=$$('[data-wahl="frei"]',s).length; h.innerHTML=`<button type="button" class="btn small secondary" aria-pressed="${nurPflicht}">${nurPflicht?"Alle Aufgaben zeigen":"Nur Pflichtaufgaben zeigen"}</button><span class="small muted">${nurPflicht?`${n} freiwillige Aufgaben dieser Stufe sind ausgeblendet.`:`${n} Aufgaben dieser Stufe sind freiwillig.`}</span>`; }); }
+document.addEventListener("click", e => { const b=e.target.closest("[data-nurpflicht] button"); if(!b) return; const h=b.parentElement; nurPflicht=!nurPflicht; renderFilter(); h.querySelector("button").focus(); });
 function renderListen(){ $$("[data-liste]").forEach(h => { const pf_=h.dataset.liste==="pflicht", ids = pf_ ? (U.pflicht||[]) : Object.keys(U.tasks).filter(id=>U.tasks[id].erst), fertig = ids.filter(taskDone);
   if(!ids.length){ h.innerHTML=""; return; }
-  h.innerHTML = `<p class="small"><b>${pf_?"Pflichtauswahl":"Erst nach "+U.tasks[ids[0]].erst}:</b> ${fertig.length} von ${ids.length} Aufgaben fertig</p><ul>${ids.map(id=>{ const t=U.tasks[id], ok=taskDone(id); return `<li><button type="button" class="linkbtn" data-zu="${id}">${t.title}</button><span class="small muted">${t.tag.replace(" · Prüfungsniveau","")} · ${pf(maxOf(t))} P.${ok?` · <span class="okmark">✓ fertig</span>`:""}</span></li>`; }).join("")}</ul>`; }); }
-document.addEventListener("click", e => { const b=e.target.closest("[data-zu]"); if(!b) return; const h=document.getElementById("task-"+b.dataset.zu); if(!h) return; show(h.closest("section.station").id); h.scrollIntoView({block:"start", behavior:"auto"}); });
+  h.innerHTML = `<p class="small"><b>${pf_?"Pflichtauswahl":"Erst nach "+U.tasks[ids[0]].erst}:</b> ${fertig.length} von ${ids.length} Aufgaben fertig</p><ul>${ids.map(id=>{ const t=U.tasks[id], ok=taskDone(id); return `<li><button type="button" class="linkbtn" data-zu="${id}">${t.title}</button><span class="small muted">${t.tag.replace(/ · (Grundlagen|Anwendung|Prüfungsniveau|\d+ Punkte)/g,"")} · ${pf(maxOf(t))} P.${ok?` · <span class="okmark">✓ fertig</span>`:""}</span></li>`; }).join("")}</ul>`; }); }
+document.addEventListener("click", e => { const b=e.target.closest("[data-zu]"); if(!b) return; const h=document.getElementById("task-"+b.dataset.zu); if(!h) return; show(h.closest("section.station").id);
+  const v=h.previousElementSibling, z = v && v.classList.contains("stepbox") ? v : h, kopf=$("header.top");   // Stufe 3: Kasten „Aufgabe n“ gehört dazu
+  z.style.scrollMarginTop = (kopf ? kopf.offsetHeight : 100) + 10 + "px"; z.scrollIntoView({block:"start", behavior:"auto"}); h.tabIndex=-1; h.focus({preventScroll:true}); });
 function frame(id){
   const t=U.tasks[id], host=document.getElementById("task-"+id);
   const help = !["mc","cases","ueb"].includes(t.type);
@@ -1965,10 +1981,13 @@ function frame(id){
 }
 function renderTask(id){
   const t=U.tasks[id], host=document.getElementById("task-"+id); if(!host) return;
+  /* v0.7: Das Neuzeichnen ersetzt das bediente Element; der Fokus kommt zurück auf dasselbe Bedienelement (Tastatur) */
+  const ae=document.activeElement, fk = ae && host.contains(ae) && ae.matches("button,select,input[type=checkbox]") ? [...ae.attributes].filter(x=>/^data-/.test(x.name)).map(x=>`[${x.name}="${CSS.escape(x.value)}"]`).join("") : "";
   $(".tb",host).innerHTML = T[t.type].body(t, S.t[id], ckd(id));
   $$("[data-fig]",host).forEach(d => { const f = window.LM_FIG && window.LM_FIG[d.dataset.fig]; if(f) f(d); });   // Zeichnung für „Grafik beschriften“
   $(".score",host).textContent = scoreText(id);
   renderHelp(id);
+  if(fk){ let n=$(fk,host) || $(fk.slice(0, fk.indexOf("]")+1),host); if(n && n.disabled){ n=n.closest(".upart,.mc,.case") || host; n.tabIndex=-1; } if(n) n.focus({preventScroll:true}); }   // gesperrter Knopf (z. B. letzter Tipp): Fokus auf die Teilaufgabe
 }
 function renderHelp(id){
   const t=U.tasks[id], host=document.getElementById("task-"+id), th=$(".th",host);
@@ -2075,7 +2094,7 @@ function renderAll(){
   renderProblemHelp(); updateSummary(); renderTabs(); renderNote(); renderListen();
   document.dispatchEvent(new CustomEvent("lm-render"));   // z. B. Zusatz nach dem Laden eines Speicherstands neu zeichnen
 }
-initTasks();
+initTasks(); renderFilter();
 renderAll();
 SK.init();
 /* ---------- Das Wichtigste auf einen Blick (U.merke) → LM.Merke in common.js ---------- */
@@ -3481,6 +3500,8 @@ function eng(d){const w=d.clientWidth;if(!w||W.get(d)===w)return;W.set(d,w);d.qu
 if(!zu(d))return;d.classList.add("eng");const f=parseFloat(getComputedStyle(d).fontSize),kl=m=>{const q=Math.max(m,Math.min(1,.98*d.clientWidth/d.scrollWidth));d.style.fontSize=(f*q).toFixed(1)+"px";};
 if(zu(d))kl(.9);if(zu(d)){d.style.fontSize="";d.querySelectorAll(".fbr").forEach(b=>{const s=b.closest(".base");if(s&&s.nextElementSibling)s.after(Object.assign(document.createElement("br"),{className:"fb"}));});}
 if(zu(d))kl(.82);if(zu(d))k.style.whiteSpace="normal";}
+/* 25.12.2026: Die eingebetteten Schriften laden erst bei Gebrauch; danach sind Formeln breiter, also neu messen (betraf LE 3.1f, 2.6e, 9.2b, 9.2c) */
+if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener("loadingdone",()=>document.querySelectorAll(".katex-display").forEach(d=>{W.delete(d);eng(d);}));
 const see=r=>{if(r.querySelectorAll)r.querySelectorAll(".katex-display").forEach(d=>RO.observe(d));};see(document.body);
 new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1){if(n.matches(".katex-display"))RO.observe(n);see(n);}}))).observe(document.body,{childList:true,subtree:true});
 window.LM_TEX=fix;})();</script>

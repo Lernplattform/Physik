@@ -93,6 +93,9 @@ button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-
 .seg button:last-child{border-radius:0 6px 6px 0; border-left:0}
 .seg button[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
 .rw-item .fb{grid-column:1 / -1}
+/* 25.12.2026: am Handy stehen die Knöpfe unter der Aussage, wenn daneben zu wenig Platz ist (vorher Textspalten von 45 px); Sortieraufgaben etwas enger, damit die Pfeile im Kasten bleiben */
+@media (max-width:520px){ .rw-item{display:flex; flex-wrap:wrap; justify-content:space-between} .rw-item > span:first-child{flex:1 1 auto; min-width:0; max-width:100%} .rw-item .seg{flex:0 1 auto; flex-wrap:wrap; gap:4px} .rw-item .seg button{border-left:1px solid var(--line); border-radius:6px} .rw-item .fb{flex:1 1 100%}
+  ol.sortl{padding-left:1.2em} .sortl li > span:first-child{min-width:0} .sortl .sbtn{flex:none} ol.sortl .sbtn .btn{padding:4px 8px} }
 
 /* Baum */
 .bank{display:flex; flex-wrap:wrap; gap:8px; min-height:44px; padding:10px; border:1px dashed var(--line); border-radius:10px}
